@@ -383,3 +383,10 @@ Best greedy val (step of best) / final, Sokoban v2 val 300, curriculum + rotatio
   Progress-only material removed (status line, pilot/diagnostic charts, PushPush panels).
 - build_site.py: adds final-run replays, mean learning curves for A and B, failure breakdowns, per-seed
   test values, best-checkpoint step and curriculum stage. Published as version 12 of the project page.
+
+## 2026-12-02 15:10 - Project pushed to GitHub
+- User created git@github.com:AllenDevaraj/Solving-Sokoban.git (empty) and asked to push the project.
+  `git init`, one initial commit on main (19,901 files, ~460 MB): code, configs, tests, datasets,
+  archive, all per-run metrics/evals/logs, LOG.md, final report. Excluded via .gitignore: .venv,
+  caches, and all model checkpoints (*.pt, 13.8 GB; largest 56 MB). README gained a scope note and a
+  final results table; pyproject description fixed (said PushWorld).
