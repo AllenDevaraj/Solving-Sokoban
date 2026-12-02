@@ -1,0 +1,49 @@
+{
+  "env": "pushworld",
+  "dataset": "v1",
+  "seed": 0,
+  "counts": {
+    "train": 11699,
+    "val": 300,
+    "test": 510
+  },
+  "test_tiers": {
+    "in_range": 360,
+    "larger": 100,
+    "level1": 50
+  },
+  "sha256": {
+    "train": "27423d6653d99af3197c657dfbb27eaa6f22ec71f60d979ab7cb771723c0f4b1",
+    "val": "21f2dbd3fc624379a9a973208a26100583de1c880b95e9b6958a63d1f1e5eb3b",
+    "test": "69f37c499273df93b3b591b8bb8df009255695b10ea3bdceaa86128f2524678a"
+  },
+  "built": "2026-12-01 15:49:35",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "obs_hw": [
+    14,
+    14
+  ],
+  "max_goals": 2,
+  "dedup": {
+    "dup_removed": 1,
+    "unsolvable_removed": 0,
+    "test_dups_of_train_removed": 0
+  },
+  "train_variants": [
+    "base",
+    "walls",
+    "obstacles",
+    "shapes",
+    "goals",
+    "all"
+  ],
+  "held_out_axis": "size",
+  "sources": {
+    "pushworld": "103043f78ad0ba70a055efe336aaeb29d96896a6"
+  },
+  "astar_budget": {
+    "level0": 200000,
+    "level1": 500000
+  }
+}

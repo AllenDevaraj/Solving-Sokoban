@@ -1,0 +1,17 @@
+# Budget probe (plan §9: "if validation curves show the budget is insufficient, extend for all methods").
+# One seed each of Double DQN and PPO (tuned) for 2M transitions on the full Sokoban v2 training set,
+# to see where learning curves bend before fixing the main-benchmark budget.
+experiment: probe_sokoban_v2
+algo_preset: double_dqn
+env:
+  name: sokoban
+  obs_hw: [10, 10]
+  max_steps: 120
+  reward: hand
+  reward_kwargs: {}
+  value_range: [-10.0, 40.0]
+  train_puzzles: {dataset: v2, split: train}
+  eval_puzzles: {dataset: v2, split: val}
+train: {total_steps: 2000000, seed: 0, device: auto, log_every: 20000}
+eval: {every: 100000, action_limit: 120, batch: 100}
+checkpoint: {every: 500000}

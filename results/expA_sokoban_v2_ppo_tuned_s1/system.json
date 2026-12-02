@@ -1,0 +1,27 @@
+{
+  "python": "3.12.13",
+  "platform": "Linux-6.8.0-111-generic-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "cpu_count": 24,
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "cudnn": 91900,
+  "numpy": "2.5.5",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "argv": [
+    "/home/the2xman/Desktop/drl/pushbench/training/train.py",
+    "--config",
+    "configs/experiments/expA_sokoban_v2.yaml",
+    "--algo",
+    "ppo_tuned",
+    "--run-name",
+    "expA_sokoban_v2_ppo_tuned_s1",
+    "--override",
+    "train.seed=1"
+  ],
+  "gymnasium": "1.4.0",
+  "git_commit": null,
+  "num_parameters": 1716165,
+  "device": "cuda"
+}

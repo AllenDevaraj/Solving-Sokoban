@@ -1,0 +1,70 @@
+run_name: recipe_screen_sokoban_v2_ppo_tuned_d4cur_s1
+results_dir: results
+algo_preset: ppo_tuned
+algo:
+  type: ppo
+  name: ppo_tuned
+  gamma: 0.99
+  gae_lambda: 0.95
+  lr: 0.001
+  adam_eps: 1.0e-05
+  anneal_lr: true
+  num_envs: 16
+  num_steps: 128
+  update_epochs: 8
+  num_minibatches: 8
+  clip_coef: 0.2
+  clip_vloss: true
+  ent_coef: 0.001
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  norm_adv: true
+  target_kl: null
+  eval_sample: false
+  conv_channels:
+  - 64
+  - 64
+  - 64
+  hidden: 256
+env:
+  name: sokoban
+  obs_hw:
+  - 10
+  - 10
+  max_steps: 120
+  reward: hand
+  reward_kwargs: {}
+  value_range:
+  - -10.0
+  - 40.0
+  env_kwargs: {}
+  train_puzzles:
+    dataset: v2
+    split: train
+  eval_puzzles:
+    dataset: v2
+    split: val
+  augment_d4: true
+train:
+  total_steps: 1000000
+  seed: 1
+  device: auto
+  log_every: 20000
+  save_replay: false
+eval:
+  every: 100000
+  action_limit: 120
+  batch: 100
+  max_puzzles: null
+checkpoint:
+  every: 500000
+experiment: recipe_screen_sokoban_v2
+curriculum:
+  enabled: true
+  key: n_boxes
+  levels:
+  - 1
+  - 2
+  - 3
+  threshold: 0.5
+  window: 200

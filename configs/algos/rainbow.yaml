@@ -1,0 +1,33 @@
+# Rainbow: Double + Dueling + PER + 3-step + C51 + Noisy nets (Hessel et al. 2018)
+algo:
+  type: dqn
+  name: rainbow
+  double: true
+  dueling: true
+  prioritized: true
+  per_weight_norm: batch   # see LOG.md 2026-12-01: buffer-max normalisation collapsed IS weights to ~0.003
+  n_step: 3
+  distributional: true
+  noisy: true
+  gamma: 0.99
+  lr: 1.0e-4
+  adam_eps: 1.5e-4
+  batch_size: 64
+  buffer_size: 200000
+  learning_starts: 10000
+  train_freq: 4
+  gradient_steps: 1
+  target_update: 2000
+  grad_clip: 10.0
+  eps_start: 1.0
+  eps_end: 0.05
+  eps_fraction: 0.2
+  conv_channels: [64, 64, 64]
+  hidden: 256
+  num_envs: 8
+  per_alpha: 0.5
+  per_beta0: 0.4
+  n_atoms: 51
+  v_min: null   # null -> env.value_range from the experiment config
+  v_max: null
+  noisy_sigma0: 0.5

@@ -1,0 +1,73 @@
+run_name: expA_sokoban_v2_dueling_double_dqn_s2
+results_dir: results
+algo_preset: dueling_double_dqn
+algo:
+  type: dqn
+  name: dueling_double_dqn
+  double: true
+  dueling: true
+  prioritized: false
+  n_step: 1
+  distributional: false
+  noisy: false
+  gamma: 0.99
+  lr: 0.0001
+  adam_eps: 0.00015
+  batch_size: 64
+  buffer_size: 200000
+  learning_starts: 10000
+  train_freq: 4
+  gradient_steps: 1
+  target_update: 2000
+  grad_clip: 10.0
+  eps_start: 1.0
+  eps_end: 0.05
+  eps_fraction: 0.2
+  conv_channels:
+  - 64
+  - 64
+  - 64
+  hidden: 256
+  num_envs: 8
+env:
+  name: sokoban
+  obs_hw:
+  - 10
+  - 10
+  max_steps: 120
+  reward: hand
+  reward_kwargs: {}
+  value_range:
+  - -10.0
+  - 40.0
+  env_kwargs: {}
+  train_puzzles:
+    dataset: v2
+    split: train
+  eval_puzzles:
+    dataset: v2
+    split: val
+  augment_d4: true
+train:
+  total_steps: 2000000
+  seed: 2
+  device: auto
+  log_every: 20000
+  save_replay: false
+eval:
+  every: 50000
+  action_limit: 120
+  batch: 100
+  max_puzzles: null
+checkpoint:
+  every: 500000
+experiment: expA_sokoban_v2
+curriculum:
+  enabled: true
+  key: n_boxes
+  levels:
+  - 1
+  - 2
+  - 3
+  threshold: 0.5
+  window: 200

@@ -1,0 +1,7 @@
+start probe_sokoban_v2_ppo_tuned_s0
+end   probe_sokoban_v2_ppo_tuned_s0 ok after 510s
+{"elapsed_s": 510, "failed": []}
+start probe_sokoban_v2_double_dqn_s0
+end   probe_sokoban_v2_double_dqn_s0 ok after 1255s
+{"elapsed_s": 1255, "failed": []}
+PROBE_DONE

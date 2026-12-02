@@ -1,0 +1,60 @@
+{
+  "env": "pushpush",
+  "dataset": "v1",
+  "seed": 0,
+  "counts": {
+    "train": 15659,
+    "val": 300,
+    "test": 500
+  },
+  "test_tiers": {
+    "in_range": 300,
+    "gen_large": 200
+  },
+  "sha256": {
+    "train": "441efa7ef69d6802527e8c9bdefc1405a0b86ac0dc636cecb8190dd39ca8b706",
+    "val": "7f771ccd0f10e5fad307fada2c0c33a2db6ca141f93da5378a40dd7bbbdd9dea",
+    "test": "9b66d25d8213ac6f13f8a163c8db794055c5c1f3844ba25b1060b67e106ab0e9"
+  },
+  "built": "2026-12-01 16:17:36",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "obs_hw": [
+    10,
+    10
+  ],
+  "generator": {
+    "rules": "push one box; it slides until the next cell is wall or box; targets do not stop it",
+    "small": {
+      "h": "7-8",
+      "w": "7-8",
+      "boxes": "1:0.25,2:0.4,3:0.35",
+      "floor_frac": "0.5-0.7",
+      "min_opt_len": 4,
+      "raw": 60000
+    },
+    "large": {
+      "h": 10,
+      "w": 10,
+      "boxes": "3,4",
+      "raw": 4000
+    },
+    "astar_budget": 300000,
+    "reverse_play": {
+      "n_walks": 20,
+      "walk_len": 300,
+      "p_pull": 0.5,
+      "score": "displacement + reverse pushes"
+    }
+  },
+  "dedup": {
+    "dup_removed": 707,
+    "rejects": {
+      "small:generator": 36976,
+      "small:too_short": 6058,
+      "large:generator": 3349
+    },
+    "kept_small": 16966,
+    "kept_large": 651
+  }
+}

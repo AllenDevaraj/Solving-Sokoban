@@ -1,0 +1,62 @@
+{
+  "args": {
+    "env": "sokoban",
+    "dataset": "v2",
+    "split": "test",
+    "budget": 50000,
+    "weight": 1.0,
+    "action_limit": 120,
+    "workers": 8,
+    "solver": "push"
+  },
+  "summary": {
+    "in_range": {
+      "n": 300,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0002,
+      "median_expanded": 10.0
+    },
+    "ALL": {
+      "n": 550,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0017,
+      "median_expanded": 57.5
+    },
+    "gen_large": {
+      "n": 100,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.01065,
+      "median_expanded": 255.5
+    },
+    "boxoban_unfiltered": {
+      "n": 50,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.049600000000000005,
+      "median_expanded": 1739.0
+    },
+    "boxoban_medium": {
+      "n": 50,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.03335,
+      "median_expanded": 1893.0
+    },
+    "boxoban_hard": {
+      "n": 50,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.03765,
+      "median_expanded": 2152.0
+    }
+  }
+}

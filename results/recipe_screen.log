@@ -1,0 +1,52 @@
+recipe screen start 2026-12-01T17:31:28-07:00 EXTRA_OVERRIDE=''
+start recipe_screen_sokoban_v2_double_dqn_base_s0
+end   recipe_screen_sokoban_v2_double_dqn_base_s0 ok after 620s
+start recipe_screen_sokoban_v2_double_dqn_base_s1
+end   recipe_screen_sokoban_v2_double_dqn_base_s1 ok after 615s
+{"elapsed_s": 1235, "failed": []}
+start recipe_screen_sokoban_v2_ppo_tuned_base_s0
+end   recipe_screen_sokoban_v2_ppo_tuned_base_s0 ok after 200s
+start recipe_screen_sokoban_v2_ppo_tuned_base_s1
+end   recipe_screen_sokoban_v2_ppo_tuned_base_s1 ok after 210s
+{"elapsed_s": 410, "failed": []}
+start recipe_screen_sokoban_v2_double_dqn_d4cur_s0
+end   recipe_screen_sokoban_v2_double_dqn_d4cur_s0 ok after 610s
+start recipe_screen_sokoban_v2_double_dqn_d4cur_s1
+end   recipe_screen_sokoban_v2_double_dqn_d4cur_s1 ok after 605s
+{"elapsed_s": 1215, "failed": []}
+start recipe_screen_sokoban_v2_ppo_tuned_d4cur_s0
+end   recipe_screen_sokoban_v2_ppo_tuned_d4cur_s0 ok after 200s
+start recipe_screen_sokoban_v2_ppo_tuned_d4cur_s1
+end   recipe_screen_sokoban_v2_ppo_tuned_d4cur_s1 ok after 205s
+{"elapsed_s": 405, "failed": []}
+start recipe_screen_sokoban_v2_double_dqn_step_s0
+end   recipe_screen_sokoban_v2_double_dqn_step_s0 ok after 605s
+start recipe_screen_sokoban_v2_double_dqn_step_s1
+end   recipe_screen_sokoban_v2_double_dqn_step_s1 ok after 605s
+{"elapsed_s": 1210, "failed": []}
+start recipe_screen_sokoban_v2_ppo_tuned_step_s0
+end   recipe_screen_sokoban_v2_ppo_tuned_step_s0 ok after 200s
+start recipe_screen_sokoban_v2_ppo_tuned_step_s1
+end   recipe_screen_sokoban_v2_ppo_tuned_step_s1 ok after 200s
+{"elapsed_s": 400, "failed": []}
+start recipe_screen_sokoban_v2_double_dqn_cur_s0
+end   recipe_screen_sokoban_v2_double_dqn_cur_s0 ok after 605s
+start recipe_screen_sokoban_v2_double_dqn_cur_s1
+end   recipe_screen_sokoban_v2_double_dqn_cur_s1 ok after 605s
+{"elapsed_s": 1210, "failed": []}
+start recipe_screen_sokoban_v2_ppo_tuned_cur_s0
+end   recipe_screen_sokoban_v2_ppo_tuned_cur_s0 ok after 200s
+start recipe_screen_sokoban_v2_ppo_tuned_cur_s1
+end   recipe_screen_sokoban_v2_ppo_tuned_cur_s1 ok after 200s
+{"elapsed_s": 400, "failed": []}
+start recipe_screen_sokoban_v2_double_dqn_d4_s0
+end   recipe_screen_sokoban_v2_double_dqn_d4_s0 ok after 610s
+start recipe_screen_sokoban_v2_double_dqn_d4_s1
+end   recipe_screen_sokoban_v2_double_dqn_d4_s1 ok after 605s
+{"elapsed_s": 1215, "failed": []}
+start recipe_screen_sokoban_v2_ppo_tuned_d4_s0
+end   recipe_screen_sokoban_v2_ppo_tuned_d4_s0 ok after 200s
+start recipe_screen_sokoban_v2_ppo_tuned_d4_s1
+end   recipe_screen_sokoban_v2_ppo_tuned_d4_s1 ok after 205s
+{"elapsed_s": 405, "failed": []}
+RECIPE_DONE

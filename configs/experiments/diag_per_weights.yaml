@@ -1,0 +1,15 @@
+# Diagnostic: effective IS-weight scale under buffer-max vs batch-max normalisation (Sokoban, hand reward).
+experiment: diag_per_weights
+algo_preset: double_dqn_per
+env:
+  name: sokoban
+  obs_hw: [10, 10]
+  max_steps: 120
+  reward: hand
+  reward_kwargs: {}
+  value_range: [-10.0, 40.0]
+  train_puzzles: {dataset: v2, split: train}
+  eval_puzzles: {dataset: v2, split: val}
+train: {total_steps: 40000, seed: 0, device: auto, log_every: 5000}
+eval: {every: 40000, action_limit: 120, batch: 100}
+checkpoint: {every: 40000}

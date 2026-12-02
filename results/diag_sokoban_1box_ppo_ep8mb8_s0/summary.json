@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/diag_sokoban_1box_ppo_ep8mb8_s0",
+  "final_val_success": 0.02,
+  "best_val_success": 0.03,
+  "best_val_step": 176128,
+  "env_steps": 198656,
+  "grad_updates": 6208,
+  "wall_time": 69.52695066400338,
+  "eval_time": 4.4122064860130195,
+  "sps": 2857.251729045718,
+  "episodes": 1826,
+  "train_success_rate": 0.15443592552026286,
+  "train_components_mean": {
+    "success": 1.5443592552026286,
+    "step": -1.0826286966046268,
+    "shaping": 4.592842278203734
+  },
+  "final_eval": {
+    "n": 100,
+    "success_rate": 0.02,
+    "timeout_rate": 0.98,
+    "mean_steps_success": 4.0,
+    "mean_pushes_success": 2.0,
+    "success_rate_stochastic": 0.14
+  },
+  "best_eval": {
+    "n": 100,
+    "success_rate": 0.03,
+    "timeout_rate": 0.97,
+    "mean_steps_success": 4.666666666666667,
+    "mean_pushes_success": 2.6666666666666665,
+    "success_rate_stochastic": 0.2
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.12
+    },
+    {
+      "env_steps": 26624,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.13
+    },
+    {
+      "env_steps": 51200,
+      "success_rate": 0.01,
+      "success_rate_stochastic": 0.15
+    },
+    {
+      "env_steps": 75776,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.12
+    },
+    {
+      "env_steps": 100352,
+      "success_rate": 0.02,
+      "success_rate_stochastic": 0.14
+    },
+    {
+      "env_steps": 126976,
+      "success_rate": 0.01,
+      "success_rate_stochastic": 0.14
+    },
+    {
+      "env_steps": 151552,
+      "success_rate": 0.01,
+      "success_rate_stochastic": 0.14
+    },
+    {
+      "env_steps": 176128,
+      "success_rate": 0.03,
+      "success_rate_stochastic": 0.2
+    },
+    {
+      "env_steps": 198656,
+      "success_rate": 0.02,
+      "success_rate_stochastic": 0.14
+    }
+  ],
+  "num_parameters": 1716165,
+  "max_gpu_mem_mb": 84.287109375
+}

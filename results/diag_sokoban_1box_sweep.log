@@ -1,0 +1,5 @@
+start diag_sokoban_1box_double_dqn_s0
+end   diag_sokoban_1box_double_dqn_s0 ok after 120s
+start diag_sokoban_1box_ppo_s0
+end   diag_sokoban_1box_ppo_s0 ok after 30s
+{"elapsed_s": 150, "failed": []}

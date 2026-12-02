@@ -1,0 +1,105 @@
+{
+ "run": "expB_sokoban_v2_ppo_tuned_s0",
+ "algo": "ppo_tuned",
+ "seed": 0,
+ "split": "test",
+ "checkpoint_step": 1900544,
+ "val_success": 0.41333333333333333,
+ "greedy": {
+  "in_range": {
+   "n": 300,
+   "success_rate": 0.4266666666666667
+  },
+  "gen_large": {
+   "n": 100,
+   "success_rate": 0.0
+  },
+  "boxoban_unfiltered": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_medium": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_hard": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "ALL": {
+   "n": 550,
+   "success_rate": 0.23272727272727273
+  }
+ },
+ "stochastic": {
+  "in_range": {
+   "n": 300,
+   "success_rate": 0.5766666666666667
+  },
+  "gen_large": {
+   "n": 100,
+   "success_rate": 0.03
+  },
+  "boxoban_unfiltered": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_medium": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_hard": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "ALL": {
+   "n": 550,
+   "success_rate": 0.32
+  }
+ },
+ "greedy_summary": {
+  "n": 550,
+  "success_rate": 0.23272727272727273,
+  "timeout_rate": 0.7672727272727272,
+  "mean_steps_success": 7.3125,
+  "mean_pushes_success": 4.578125,
+  "by_tier": {
+   "boxoban_hard": {
+    "n": 50,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "boxoban_medium": {
+    "n": 50,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "boxoban_unfiltered": {
+    "n": 50,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "gen_large": {
+    "n": 100,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "in_range": {
+    "n": 300,
+    "success_rate": 0.4266666666666667,
+    "timeout_rate": 0.5733333333333334,
+    "mean_steps_success": 7.3125,
+    "mean_pushes_success": 4.578125
+   }
+  }
+ },
+ "seconds": 5.249472927011084
+}

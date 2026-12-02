@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/pilot_sokoban_v1_ppo_s0",
+  "final_val_success": 0.0,
+  "best_val_success": 0.0,
+  "best_val_step": 0,
+  "env_steps": 98304,
+  "grad_updates": 768,
+  "wall_time": 55.18444620599621,
+  "eval_time": 4.941491848003352,
+  "sps": 1781.3715051709357,
+  "episodes": 837,
+  "train_success_rate": 0.053763440860215055,
+  "train_components_mean": {
+    "success": 0.5376344086021505,
+    "step": -1.1652927120669225,
+    "shaping": 5.5662962962963105
+  },
+  "final_eval": {
+    "n": 300,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+  },
+  "best_eval": {
+    "n": 300,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 26624,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 51200,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 75776,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 98304,
+      "success_rate": 0.0
+    }
+  ],
+  "num_parameters": 1716165,
+  "max_gpu_mem_mb": 122.697265625
+}

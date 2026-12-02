@@ -1,0 +1,19 @@
+start diag_sokoban_1box_double_dqn_lr2.5e-4_s0
+end   diag_sokoban_1box_double_dqn_lr2.5e-4_s0 ok after 125s
+{"elapsed_s": 125, "failed": []}
+start diag_sokoban_1box_double_dqn_lr5e-4_s0
+end   diag_sokoban_1box_double_dqn_lr5e-4_s0 ok after 125s
+{"elapsed_s": 125, "failed": []}
+start diag_sokoban_1box_double_dqn_tu1000_s0
+end   diag_sokoban_1box_double_dqn_tu1000_s0 ok after 125s
+{"elapsed_s": 125, "failed": []}
+start diag_sokoban_1box_double_dqn_lr2.5e-4_tu1000_s0
+end   diag_sokoban_1box_double_dqn_lr2.5e-4_tu1000_s0 ok after 125s
+{"elapsed_s": 125, "failed": []}
+start diag_sokoban_1box_double_dqn_tf2_s0
+end   diag_sokoban_1box_double_dqn_tf2_s0 ok after 225s
+{"elapsed_s": 225, "failed": []}
+start diag_sokoban_1box_double_dqn_bs128_s0
+end   diag_sokoban_1box_double_dqn_bs128_s0 ok after 175s
+{"elapsed_s": 175, "failed": []}
+DQN_TUNE_DONE

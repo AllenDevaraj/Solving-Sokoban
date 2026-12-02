@@ -1,0 +1,181 @@
+expA start 2026-12-01T19:48:12-07:00
+start expA_sokoban_v2_double_dqn_s0
+end   expA_sokoban_v2_double_dqn_s0 ok after 1245s
+{"elapsed_s": 1245, "failed": []}
+start expA_sokoban_v2_ppo_tuned_s0
+end   expA_sokoban_v2_ppo_tuned_s0 ok after 410s
+{"elapsed_s": 410, "failed": []}
+start expA_sokoban_v2_dqn_s0
+end   expA_sokoban_v2_dqn_s0 ok after 1075s
+{"elapsed_s": 1075, "failed": []}
+start expA_sokoban_v2_dueling_double_dqn_s0
+end   expA_sokoban_v2_dueling_double_dqn_s0 ok after 1295s
+{"elapsed_s": 1295, "failed": []}
+start expA_sokoban_v2_double_dqn_per_s0
+end   expA_sokoban_v2_double_dqn_per_s0 ok after 1335s
+{"elapsed_s": 1335, "failed": []}
+start expA_sokoban_v2_double_dueling_per_s0
+end   expA_sokoban_v2_double_dueling_per_s0 ok after 1415s
+{"elapsed_s": 1415, "failed": []}
+queue start 2026-12-01T21:41:16-07:00
+skip expA_sokoban_v2_double_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_ppo_tuned_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dueling_double_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_double_dqn_per_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_double_dueling_per_s0 (done)
+{"elapsed_s": 0, "failed": []}
+start expA_sokoban_v2_rainbow_s0
+end   expA_sokoban_v2_rainbow_s0 ok after 2185s
+{"elapsed_s": 2185, "failed": []}
+queue (sokoban) start 2026-12-01T22:17:45-07:00
+skip expA_sokoban_v2_double_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_ppo_tuned_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dueling_double_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_double_dqn_per_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_double_dueling_per_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_rainbow_s0 (done)
+{"elapsed_s": 0, "failed": []}
+SEED_DONE 0 2026-12-01T22:17:45-07:00
+start expA_sokoban_v2_double_dqn_s1
+end   expA_sokoban_v2_double_dqn_s1 ok after 2655s
+{"elapsed_s": 2655, "failed": []}
+queue (sokoban v2) start 2026-12-01T23:02:10-07:00
+start diag_sokoban_1box_double_dueling_per_s0
+end   diag_sokoban_1box_double_dueling_per_s0 ok after 140s
+{"elapsed_s": 140, "failed": []}
+start diag_sokoban_1box_rainbow_noper_s0
+end   diag_sokoban_1box_rainbow_noper_s0 ok after 205s
+{"elapsed_s": 205, "failed": []}
+start diag_sokoban_1box_rainbow_nodueling_s0
+end   diag_sokoban_1box_rainbow_nodueling_s0 ok after 195s
+{"elapsed_s": 195, "failed": []}
+RAINBOW_DIAG2_DONE 2026-12-01T23:11:10-07:00
+skip expA_sokoban_v2_double_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_ppo_tuned_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dueling_double_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_double_dqn_per_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_double_dueling_per_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_rainbow_s0 (done)
+{"elapsed_s": 0, "failed": []}
+SEED_DONE 0 2026-12-01T23:11:10-07:00
+skip expA_sokoban_v2_double_dqn_s1 (done)
+{"elapsed_s": 0, "failed": []}
+start expA_sokoban_v2_ppo_tuned_s1
+end   expA_sokoban_v2_ppo_tuned_s1 ok after 405s
+{"elapsed_s": 405, "failed": []}
+start expA_sokoban_v2_dqn_s1
+end   expA_sokoban_v2_dqn_s1 ok after 1075s
+{"elapsed_s": 1075, "failed": []}
+start expA_sokoban_v2_dueling_double_dqn_s1
+end   expA_sokoban_v2_dueling_double_dqn_s1 ok after 1290s
+{"elapsed_s": 1290, "failed": []}
+start expA_sokoban_v2_double_dqn_per_s1
+end   expA_sokoban_v2_double_dqn_per_s1 ok after 1310s
+{"elapsed_s": 1310, "failed": []}
+start expA_sokoban_v2_double_dueling_per_s1
+end   expA_sokoban_v2_double_dueling_per_s1 ok after 1420s
+{"elapsed_s": 1420, "failed": []}
+start expA_sokoban_v2_rainbow_s1
+end   expA_sokoban_v2_rainbow_s1 ok after 2165s
+{"elapsed_s": 2165, "failed": []}
+SEED_DONE 1 2026-12-02T01:18:56-07:00
+start expA_sokoban_v2_double_dqn_s2
+end   expA_sokoban_v2_double_dqn_s2 ok after 1220s
+{"elapsed_s": 1220, "failed": []}
+start expA_sokoban_v2_ppo_tuned_s2
+end   expA_sokoban_v2_ppo_tuned_s2 ok after 415s
+{"elapsed_s": 415, "failed": []}
+start expA_sokoban_v2_dqn_s2
+end   expA_sokoban_v2_dqn_s2 ok after 1140s
+{"elapsed_s": 1140, "failed": []}
+queue (sokoban v3) start 2026-12-02T02:05:18-07:00
+skip expA_sokoban_v2_double_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_ppo_tuned_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dueling_double_dqn_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_double_dqn_per_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_double_dueling_per_s0 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_rainbow_s0 (done)
+{"elapsed_s": 0, "failed": []}
+SEED_DONE 0 2026-12-02T02:05:18-07:00
+skip expA_sokoban_v2_double_dqn_s1 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_ppo_tuned_s1 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dqn_s1 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dueling_double_dqn_s1 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_double_dqn_per_s1 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_double_dueling_per_s1 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_rainbow_s1 (done)
+{"elapsed_s": 0, "failed": []}
+SEED_DONE 1 2026-12-02T02:05:18-07:00
+skip expA_sokoban_v2_double_dqn_s2 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_ppo_tuned_s2 (done)
+{"elapsed_s": 0, "failed": []}
+skip expA_sokoban_v2_dqn_s2 (done)
+{"elapsed_s": 0, "failed": []}
+start expA_sokoban_v2_dueling_double_dqn_s2
+end   expA_sokoban_v2_dueling_double_dqn_s2 ok after 1320s
+{"elapsed_s": 1320, "failed": []}
+start expA_sokoban_v2_double_dqn_per_s2
+end   expA_sokoban_v2_double_dqn_per_s2 ok after 1335s
+{"elapsed_s": 1335, "failed": []}
+start expA_sokoban_v2_double_dueling_per_s2
+end   expA_sokoban_v2_double_dueling_per_s2 ok after 1400s
+{"elapsed_s": 1400, "failed": []}
+start expA_sokoban_v2_rainbow_s2
+end   expA_sokoban_v2_rainbow_s2 ok after 2215s
+{"elapsed_s": 2215, "failed": []}
+SEED_DONE 2 2026-12-02T03:49:49-07:00
+EXPA_DONE 2026-12-02T03:49:49-07:00
+start expB_sokoban_v2_double_dqn_s0
+end   expB_sokoban_v2_double_dqn_s0 ok after 1235s
+{"elapsed_s": 1235, "failed": []}
+start expB_sokoban_v2_ppo_tuned_s0
+end   expB_sokoban_v2_ppo_tuned_s0 ok after 375s
+{"elapsed_s": 375, "failed": []}
+start expB_sokoban_v2_double_dqn_s1
+end   expB_sokoban_v2_double_dqn_s1 ok after 1200s
+{"elapsed_s": 1200, "failed": []}
+start expB_sokoban_v2_ppo_tuned_s1
+end   expB_sokoban_v2_ppo_tuned_s1 ok after 380s
+{"elapsed_s": 380, "failed": []}
+start expB_sokoban_v2_double_dqn_s2
+end   expB_sokoban_v2_double_dqn_s2 ok after 1195s
+{"elapsed_s": 1195, "failed": []}
+start expB_sokoban_v2_ppo_tuned_s2
+end   expB_sokoban_v2_ppo_tuned_s2 ok after 380s
+{"elapsed_s": 380, "failed": []}
+EXPB_SPARSE_DONE 2026-12-02T05:09:14-07:00
+QUEUE_END 2026-12-02T05:09:14-07:00

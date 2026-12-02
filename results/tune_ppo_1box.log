@@ -1,0 +1,19 @@
+start diag_sokoban_1box_ppo_lr1e-3_s0
+end   diag_sokoban_1box_ppo_lr1e-3_s0 ok after 30s
+{"elapsed_s": 30, "failed": []}
+start diag_sokoban_1box_ppo_lr1e-3_gn10_s0
+end   diag_sokoban_1box_ppo_lr1e-3_gn10_s0 ok after 50s
+{"elapsed_s": 50, "failed": []}
+start diag_sokoban_1box_ppo_ep8mb8_s0
+end   diag_sokoban_1box_ppo_ep8mb8_s0 ok after 85s
+{"elapsed_s": 85, "failed": []}
+start diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_s0
+end   diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_s0 ok after 80s
+{"elapsed_s": 80, "failed": []}
+start diag_sokoban_1box_ppo_lr1e-3_ent001_s0
+end   diag_sokoban_1box_ppo_lr1e-3_ent001_s0 ok after 55s
+{"elapsed_s": 55, "failed": []}
+start diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_ent001_s0
+end   diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_ent001_s0 ok after 60s
+{"elapsed_s": 60, "failed": []}
+TUNE_DONE

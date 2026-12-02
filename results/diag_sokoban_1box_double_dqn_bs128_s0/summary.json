@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/diag_sokoban_1box_double_dqn_bs128_s0",
+  "final_val_success": 0.21,
+  "best_val_success": 0.23,
+  "best_val_step": 175000,
+  "env_steps": 200000,
+  "grad_updates": 47501,
+  "wall_time": 169.41109989699908,
+  "eval_time": 1.8700607129721902,
+  "sps": 1180.5601883323984,
+  "episodes": 2144,
+  "train_success_rate": 0.2835820895522388,
+  "train_components_mean": {
+    "success": 2.8358208955223883,
+    "step": -0.9307416044776273,
+    "shaping": 4.5798274253731295
+  },
+  "final_eval": {
+    "n": 100,
+    "success_rate": 0.21,
+    "timeout_rate": 0.79,
+    "mean_steps_success": 6.333333333333333,
+    "mean_pushes_success": 4.333333333333333,
+    "success_rate_stochastic": 0.34
+  },
+  "best_eval": {
+    "n": 100,
+    "success_rate": 0.23,
+    "timeout_rate": 0.77,
+    "mean_steps_success": 6.0,
+    "mean_pushes_success": 4.0,
+    "success_rate_stochastic": 0.32
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.03
+    },
+    {
+      "env_steps": 25000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.02
+    },
+    {
+      "env_steps": 50000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.02
+    },
+    {
+      "env_steps": 75000,
+      "success_rate": 0.04,
+      "success_rate_stochastic": 0.14
+    },
+    {
+      "env_steps": 100000,
+      "success_rate": 0.1,
+      "success_rate_stochastic": 0.2
+    },
+    {
+      "env_steps": 125000,
+      "success_rate": 0.16,
+      "success_rate_stochastic": 0.23
+    },
+    {
+      "env_steps": 150000,
+      "success_rate": 0.19,
+      "success_rate_stochastic": 0.23
+    },
+    {
+      "env_steps": 175000,
+      "success_rate": 0.23,
+      "success_rate_stochastic": 0.32
+    },
+    {
+      "env_steps": 200000,
+      "success_rate": 0.21,
+      "success_rate_stochastic": 0.34
+    }
+  ],
+  "num_parameters": 1715908,
+  "max_gpu_mem_mb": 69.5849609375
+}

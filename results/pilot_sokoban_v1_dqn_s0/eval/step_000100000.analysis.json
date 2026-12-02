@@ -1,0 +1,24 @@
+{
+  "ALL": {
+    "n": 300,
+    "success_rate": 0.013333333333333334,
+    "deadlock_rate": 0.07333333333333333,
+    "timeout_solvable_rate": 0.9133333333333333,
+    "unknown_rate": 0.0,
+    "mean_noop_frac": 0.7860833333333332,
+    "mean_revisit_frac": 0.9679166666666666,
+    "median_fatal_step": 2.5,
+    "fatal_by_push_frac": 1.0
+  },
+  "in_range": {
+    "n": 300,
+    "success_rate": 0.013333333333333334,
+    "deadlock_rate": 0.07333333333333333,
+    "timeout_solvable_rate": 0.9133333333333333,
+    "unknown_rate": 0.0,
+    "mean_noop_frac": 0.7860833333333332,
+    "mean_revisit_frac": 0.9679166666666666,
+    "median_fatal_step": 2.5,
+    "fatal_by_push_frac": 1.0
+  }
+}

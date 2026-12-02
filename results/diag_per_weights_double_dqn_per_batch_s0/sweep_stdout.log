@@ -1,0 +1,49 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/diag_per_weights_double_dqn_per_batch_s0",
+  "final_val_success": 0.0033333333333333335,
+  "best_val_success": 0.0033333333333333335,
+  "best_val_step": 40000,
+  "env_steps": 40000,
+  "grad_updates": 7501,
+  "wall_time": 20.940368207986467,
+  "eval_time": 1.4111499399878085,
+  "sps": 1910.1860866393154,
+  "episodes": 332,
+  "train_success_rate": 0.02108433734939759,
+  "train_components_mean": {
+    "success": 0.21084337349397592,
+    "step": -1.18596385542168,
+    "shaping": 5.9114457831325415
+  },
+  "final_eval": {
+    "n": 300,
+    "success_rate": 0.0033333333333333335,
+    "timeout_rate": 0.9966666666666667,
+    "mean_steps_success": 4.0,
+    "mean_pushes_success": 4.0,
+    "success_rate_stochastic": 0.01
+  },
+  "best_eval": {
+    "n": 300,
+    "success_rate": 0.0033333333333333335,
+    "timeout_rate": 0.9966666666666667,
+    "mean_steps_success": 4.0,
+    "mean_pushes_success": 4.0,
+    "success_rate_stochastic": 0.01
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.01
+    },
+    {
+      "env_steps": 40000,
+      "success_rate": 0.0033333333333333335,
+      "success_rate_stochastic": 0.01
+    }
+  ],
+  "num_parameters": 1715908,
+  "max_gpu_mem_mb": 60.68798828125
+}

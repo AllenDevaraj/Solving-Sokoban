@@ -1,0 +1,21 @@
+# Training-recipe screen: does a shared recipe (D4 augmentation and/or a box-count curriculum)
+# raise success for the same budget? Variants base | d4 | cur | d4cur, each for Double DQN and tuned
+# PPO, seeds 0-1 (scripts/recipe_screen.sh). Identical to probe_sokoban_v2 except 1M steps.
+# The recipe is switched on per variant with overrides (env.augment_d4=true, curriculum.enabled=true);
+# whatever wins is applied to every algorithm in the main benchmark, so the comparison stays fair.
+experiment: recipe_screen_sokoban_v2
+algo_preset: double_dqn
+env:
+  name: sokoban
+  obs_hw: [10, 10]
+  max_steps: 120
+  reward: hand
+  reward_kwargs: {}
+  value_range: [-10.0, 40.0]
+  train_puzzles: {dataset: v2, split: train}
+  eval_puzzles: {dataset: v2, split: val}
+  augment_d4: false
+curriculum: {enabled: false, key: n_boxes, levels: [1, 2, 3], threshold: 0.5, window: 200}
+train: {total_steps: 1000000, seed: 0, device: auto, log_every: 20000}
+eval: {every: 100000, action_limit: 120, batch: 100}
+checkpoint: {every: 500000}

@@ -1,0 +1,54 @@
+{
+  "env": "sokoban",
+  "dataset": "v1",
+  "seed": 0,
+  "counts": {
+    "train": 26904,
+    "val": 300,
+    "test": 500
+  },
+  "test_tiers": {
+    "in_range": 300,
+    "gen_large": 100,
+    "boxoban_unfiltered": 50,
+    "boxoban_medium": 50
+  },
+  "sha256": {
+    "train": "a447c6fce4e93984369404a2060f8469c89733b421b082af90bd1060f10b77a5",
+    "val": "69cc907b79ceacaa678e860cadb70758faee8d67990138aafb1ce1940b28c835",
+    "test": "ee747c5792eedc9e4f207be06e2d74b20eafe14b187afcac37faee7b1ee52f75"
+  },
+  "built": "2026-12-01 15:47:09",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "obs_hw": [
+    10,
+    10
+  ],
+  "generator": {
+    "small": {
+      "h": "7-8",
+      "w": "7-8",
+      "boxes": "1:0.25,2:0.4,3:0.35",
+      "floor_frac": "0.5-0.7",
+      "min_opt_len": 4,
+      "raw": 40000
+    },
+    "large": {
+      "h": 10,
+      "w": 10,
+      "boxes": "3,4",
+      "raw": 400
+    },
+    "astar_budget": {
+      "generated": 300000,
+      "boxoban": 500000
+    }
+  },
+  "dedup": {
+    "dup_removed": 890
+  },
+  "sources": {
+    "boxoban": "78011d8c86ad423bfb2e1005012393b4c3c24409"
+  }
+}

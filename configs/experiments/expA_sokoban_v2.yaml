@@ -1,0 +1,22 @@
+# Experiment A (plan §5): 7 methods x 5 seeds, fixed hand reward, Sokoban v2.
+# Shared training recipe chosen by the recipe screen (LOG.md 2026-12-01 19:50): box-count curriculum +
+# random D4 rotations/reflections of training puzzles, identical for every method.
+# Budget 2M env steps: under the recipe tuned PPO is still rising at 1M and the curriculum had not
+# unlocked 3-box puzzles (plan §9: extend the budget for all methods when curves are still rising).
+# Eval every 50k on the full val set (greedy = primary, sampled = secondary); best.pt = best greedy val.
+experiment: expA_sokoban_v2
+algo_preset: double_dqn
+env:
+  name: sokoban
+  obs_hw: [10, 10]
+  max_steps: 120
+  reward: hand
+  reward_kwargs: {}
+  value_range: [-10.0, 40.0]
+  train_puzzles: {dataset: v2, split: train}
+  eval_puzzles: {dataset: v2, split: val}
+  augment_d4: true
+curriculum: {enabled: true, key: n_boxes, levels: [1, 2, 3], threshold: 0.5, window: 200}
+train: {total_steps: 2000000, seed: 0, device: auto, log_every: 20000}
+eval: {every: 50000, action_limit: 120, batch: 100}
+checkpoint: {every: 500000}

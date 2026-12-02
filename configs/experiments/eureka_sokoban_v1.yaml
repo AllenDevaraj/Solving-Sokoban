@@ -1,0 +1,24 @@
+# Eureka-style reward search base config (plan §5): Double DQN learner, validation split only.
+# The search overrides env.reward (generated candidate), train.total_steps and train.seed.
+experiment: eureka_sokoban_v1
+algo_preset: double_dqn
+env:
+  name: sokoban
+  obs_hw: [10, 10]
+  max_steps: 120
+  reward: hand              # placeholder, replaced per candidate
+  reward_kwargs: {}
+  value_range: [-10.0, 40.0]
+  train_puzzles: {dataset: v1, split: train}
+  eval_puzzles: {dataset: v1, split: val}
+train:
+  total_steps: 100000
+  seed: 0
+  device: auto
+  log_every: 10000
+eval:
+  every: 25000
+  action_limit: 120
+  batch: 100
+checkpoint:
+  every: 100000

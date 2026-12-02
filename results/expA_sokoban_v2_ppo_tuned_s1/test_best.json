@@ -1,0 +1,105 @@
+{
+ "run": "expA_sokoban_v2_ppo_tuned_s1",
+ "algo": "ppo_tuned",
+ "seed": 1,
+ "split": "test",
+ "checkpoint_step": 1851392,
+ "val_success": 0.48333333333333334,
+ "greedy": {
+  "in_range": {
+   "n": 300,
+   "success_rate": 0.48
+  },
+  "gen_large": {
+   "n": 100,
+   "success_rate": 0.01
+  },
+  "boxoban_unfiltered": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_medium": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_hard": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "ALL": {
+   "n": 550,
+   "success_rate": 0.2636363636363636
+  }
+ },
+ "stochastic": {
+  "in_range": {
+   "n": 300,
+   "success_rate": 0.6266666666666667
+  },
+  "gen_large": {
+   "n": 100,
+   "success_rate": 0.02
+  },
+  "boxoban_unfiltered": {
+   "n": 50,
+   "success_rate": 0.02
+  },
+  "boxoban_medium": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_hard": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "ALL": {
+   "n": 550,
+   "success_rate": 0.3472727272727273
+  }
+ },
+ "greedy_summary": {
+  "n": 550,
+  "success_rate": 0.2636363636363636,
+  "timeout_rate": 0.7363636363636363,
+  "mean_steps_success": 7.593103448275862,
+  "mean_pushes_success": 4.6482758620689655,
+  "by_tier": {
+   "boxoban_hard": {
+    "n": 50,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "boxoban_medium": {
+    "n": 50,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "boxoban_unfiltered": {
+    "n": 50,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "gen_large": {
+    "n": 100,
+    "success_rate": 0.01,
+    "timeout_rate": 0.99,
+    "mean_steps_success": 11.0,
+    "mean_pushes_success": 6.0
+   },
+   "in_range": {
+    "n": 300,
+    "success_rate": 0.48,
+    "timeout_rate": 0.52,
+    "mean_steps_success": 7.569444444444445,
+    "mean_pushes_success": 4.638888888888889
+   }
+  }
+ },
+ "seconds": 5.785095961007755
+}

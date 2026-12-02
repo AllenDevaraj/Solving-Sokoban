@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/pilot_sokoban_v1_double_dueling_per_s1",
+  "final_val_success": 0.0,
+  "best_val_success": 0.0,
+  "best_val_step": 0,
+  "env_steps": 100000,
+  "grad_updates": 22501,
+  "wall_time": 249.09096889800276,
+  "eval_time": 4.526554893993307,
+  "sps": 401.4597576235202,
+  "episodes": 838,
+  "train_success_rate": 0.015513126491646777,
+  "train_components_mean": {
+    "success": 0.15513126491646778,
+    "step": -1.1889618138425,
+    "shaping": 6.150274463007174
+  },
+  "final_eval": {
+    "n": 300,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+  },
+  "best_eval": {
+    "n": 300,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 25000,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 50000,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 75000,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 100000,
+      "success_rate": 0.0
+    }
+  ],
+  "num_parameters": 1716165,
+  "max_gpu_mem_mb": 60.6953125
+}

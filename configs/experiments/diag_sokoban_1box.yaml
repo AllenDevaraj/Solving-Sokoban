@@ -1,0 +1,24 @@
+# Diagnostic (plan §13 "tiny solvable puzzles as end-to-end learning checks"):
+# can the learners solve 1-box Sokoban (median optimal length 6) with the hand reward?
+experiment: diag_sokoban_1box
+algo_preset: double_dqn
+env:
+  name: sokoban
+  obs_hw: [10, 10]
+  max_steps: 120
+  reward: hand
+  reward_kwargs: {}
+  value_range: [-10.0, 40.0]
+  train_puzzles: {dataset: v1, split: train, meta_filter: {n_boxes: [1]}}
+  eval_puzzles: {dataset: v1, split: val, meta_filter: {n_boxes: [1]}}
+train:
+  total_steps: 200000
+  seed: 0
+  device: auto
+  log_every: 10000
+eval:
+  every: 25000
+  action_limit: 120
+  batch: 100
+checkpoint:
+  every: 100000

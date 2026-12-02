@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/diag_sokoban_1box_double_dueling_per_s0",
+  "final_val_success": 0.05,
+  "best_val_success": 0.15,
+  "best_val_step": 125000,
+  "env_steps": 200000,
+  "grad_updates": 47501,
+  "wall_time": 130.91564901999664,
+  "eval_time": 1.979496339103207,
+  "sps": 1527.7012450165612,
+  "episodes": 1865,
+  "train_success_rate": 0.1485254691689008,
+  "train_components_mean": {
+    "success": 1.4852546916890081,
+    "step": -1.0695764075067271,
+    "shaping": 4.631747989276158
+  },
+  "final_eval": {
+    "n": 100,
+    "success_rate": 0.05,
+    "timeout_rate": 0.95,
+    "mean_steps_success": 6.4,
+    "mean_pushes_success": 4.4,
+    "success_rate_stochastic": 0.15
+  },
+  "best_eval": {
+    "n": 100,
+    "success_rate": 0.15,
+    "timeout_rate": 0.85,
+    "mean_steps_success": 6.2,
+    "mean_pushes_success": 4.2,
+    "success_rate_stochastic": 0.21
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.03
+    },
+    {
+      "env_steps": 25000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.01
+    },
+    {
+      "env_steps": 50000,
+      "success_rate": 0.01,
+      "success_rate_stochastic": 0.02
+    },
+    {
+      "env_steps": 75000,
+      "success_rate": 0.01,
+      "success_rate_stochastic": 0.05
+    },
+    {
+      "env_steps": 100000,
+      "success_rate": 0.05,
+      "success_rate_stochastic": 0.12
+    },
+    {
+      "env_steps": 125000,
+      "success_rate": 0.15,
+      "success_rate_stochastic": 0.21
+    },
+    {
+      "env_steps": 150000,
+      "success_rate": 0.09,
+      "success_rate_stochastic": 0.17
+    },
+    {
+      "env_steps": 175000,
+      "success_rate": 0.07,
+      "success_rate_stochastic": 0.16
+    },
+    {
+      "env_steps": 200000,
+      "success_rate": 0.05,
+      "success_rate_stochastic": 0.15
+    }
+  ],
+  "num_parameters": 1716165,
+  "max_gpu_mem_mb": 60.6953125
+}

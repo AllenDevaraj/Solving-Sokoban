@@ -1,0 +1,25 @@
+# Stage-2 pilot (plan §9): 100k transitions, 3 seeds, PushPush v1 splits.
+# Run one algorithm/seed:  python -m pushbench.training.train --config configs/experiments/pilot_pushpush_v1.yaml \
+#                              --algo double_dqn --override train.seed=1
+experiment: pilot_pushpush_v1
+algo_preset: double_dqn
+env:
+  name: pushpush
+  obs_hw: [10, 10]
+  max_steps: 120            # same action limit as Sokoban; PushPush v1 train opt_len max is 30
+  reward: hand              # Experiment A holds the hand-designed reward fixed
+  reward_kwargs: {}
+  value_range: [-10.0, 40.0]  # C51 support for the hand reward (+10 success, PBRS telescopes to ~ +distance)
+  train_puzzles: {dataset: v1, split: train}
+  eval_puzzles: {dataset: v1, split: val}
+train:
+  total_steps: 100000
+  seed: 0
+  device: auto
+  log_every: 10000
+eval:
+  every: 25000
+  action_limit: 120
+  batch: 100
+checkpoint:
+  every: 50000

@@ -1,0 +1,29 @@
+# Tiny inline Sokoban puzzles for smoke tests and runtime checks (not a benchmark).
+experiment: smoke_sokoban
+algo_preset: double_dqn
+env:
+  name: sokoban
+  obs_hw: [5, 7]
+  max_steps: 50
+  reward: sparse
+  value_range: [0.0, 1.0]
+  train_puzzles:
+    tier: smoke
+    inline:
+      - "#######\n#@    #\n#  $ .#\n#     #\n#######"
+      - "#######\n#.    #\n# $   #\n#   @ #\n#######"
+      - "#######\n#  @  #\n#  $  #\n#  .  #\n#######"
+train:
+  total_steps: 20000
+  seed: 0
+  log_every: 5000
+eval:
+  every: 10000
+checkpoint:
+  every: 10000
+algo_by_type:
+  dqn:
+    learning_starts: 2000
+    target_update: 500
+  ppo:
+    num_steps: 64

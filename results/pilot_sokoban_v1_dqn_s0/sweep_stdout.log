@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/pilot_sokoban_v1_dqn_s0",
+  "final_val_success": 0.013333333333333334,
+  "best_val_success": 0.013333333333333334,
+  "best_val_step": 100000,
+  "env_steps": 100000,
+  "grad_updates": 22501,
+  "wall_time": 209.65192837099312,
+  "eval_time": 4.038734438945539,
+  "sps": 476.9810646484649,
+  "episodes": 844,
+  "train_success_rate": 0.026066350710900472,
+  "train_components_mean": {
+    "success": 0.26066350710900477,
+    "step": -1.181635071090065,
+    "shaping": 6.011315165876795
+  },
+  "final_eval": {
+    "n": 300,
+    "success_rate": 0.013333333333333334,
+    "timeout_rate": 0.9866666666666667,
+    "mean_steps_success": 5.25,
+    "mean_pushes_success": 4.25
+  },
+  "best_eval": {
+    "n": 300,
+    "success_rate": 0.013333333333333334,
+    "timeout_rate": 0.9866666666666667,
+    "mean_steps_success": 5.25,
+    "mean_pushes_success": 4.25
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 25000,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 50000,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 75000,
+      "success_rate": 0.0033333333333333335
+    },
+    {
+      "env_steps": 100000,
+      "success_rate": 0.013333333333333334
+    }
+  ],
+  "num_parameters": 1715908,
+  "max_gpu_mem_mb": 60.68798828125
+}

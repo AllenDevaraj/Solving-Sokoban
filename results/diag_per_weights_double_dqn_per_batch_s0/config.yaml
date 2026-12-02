@@ -1,0 +1,66 @@
+run_name: diag_per_weights_double_dqn_per_batch_s0
+results_dir: results
+algo_preset: double_dqn_per
+algo:
+  type: dqn
+  name: double_dqn_per
+  double: true
+  dueling: false
+  prioritized: true
+  n_step: 1
+  distributional: false
+  noisy: false
+  gamma: 0.99
+  lr: 0.0001
+  adam_eps: 0.00015
+  batch_size: 64
+  buffer_size: 200000
+  learning_starts: 10000
+  train_freq: 4
+  gradient_steps: 1
+  target_update: 2000
+  grad_clip: 10.0
+  eps_start: 1.0
+  eps_end: 0.05
+  eps_fraction: 0.2
+  conv_channels:
+  - 64
+  - 64
+  - 64
+  hidden: 256
+  num_envs: 8
+  per_alpha: 0.6
+  per_beta0: 0.4
+  per_weight_norm: batch
+env:
+  name: sokoban
+  obs_hw:
+  - 10
+  - 10
+  max_steps: 120
+  reward: hand
+  reward_kwargs: {}
+  value_range:
+  - -10.0
+  - 40.0
+  env_kwargs: {}
+  train_puzzles:
+    dataset: v2
+    split: train
+  eval_puzzles:
+    dataset: v2
+    split: val
+train:
+  total_steps: 40000
+  seed: 0
+  device: auto
+  log_every: 5000
+  save_replay: false
+eval:
+  every: 40000
+  action_limit: 120
+  batch: 100
+  max_puzzles: null
+checkpoint:
+  every: 40000
+experiment: diag_per_weights

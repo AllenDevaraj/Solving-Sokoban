@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/pilot_sokoban_v1_rainbow_s2",
+  "final_val_success": 0.0,
+  "best_val_success": 0.0,
+  "best_val_step": 0,
+  "env_steps": 100000,
+  "grad_updates": 22501,
+  "wall_time": 217.49097231097403,
+  "eval_time": 3.3971714660001453,
+  "sps": 459.7891992363596,
+  "episodes": 840,
+  "train_success_rate": 0.02023809523809524,
+  "train_components_mean": {
+    "success": 0.20238095238095238,
+    "step": -1.184988095238113,
+    "shaping": 6.067690476190494
+  },
+  "final_eval": {
+    "n": 300,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+  },
+  "best_eval": {
+    "n": 300,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 25000,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 50000,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 75000,
+      "success_rate": 0.0
+    },
+    {
+      "env_steps": 100000,
+      "success_rate": 0.0
+    }
+  ],
+  "num_parameters": 3484606,
+  "max_gpu_mem_mb": 109.05908203125
+}

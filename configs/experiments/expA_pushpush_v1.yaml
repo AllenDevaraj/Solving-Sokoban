@@ -1,0 +1,19 @@
+# Experiment A on PushPush (secondary game, reduced scope): DQN, Double DQN, Rainbow, tuned PPO x 3 seeds
+# x 2M, same recipe as Sokoban (curriculum + rotations, hand reward). No PushPush pilot was run; seed 0
+# doubles as the check that learning happens at all.
+experiment: expA_pushpush_v1
+algo_preset: double_dqn
+env:
+  name: pushpush
+  obs_hw: [10, 10]
+  max_steps: 120
+  reward: hand
+  reward_kwargs: {}
+  value_range: [-10.0, 40.0]
+  train_puzzles: {dataset: v1, split: train}
+  eval_puzzles: {dataset: v1, split: val}
+  augment_d4: true
+curriculum: {enabled: true, key: n_boxes, levels: [1, 2, 3], threshold: 0.5, window: 200}
+train: {total_steps: 2000000, seed: 0, device: auto, log_every: 20000}
+eval: {every: 50000, action_limit: 120, batch: 100}
+checkpoint: {every: 500000}

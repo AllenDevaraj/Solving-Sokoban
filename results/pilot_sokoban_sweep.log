@@ -1,0 +1,43 @@
+start pilot_sokoban_v1_dqn_s0
+start pilot_sokoban_v1_dqn_s1
+start pilot_sokoban_v1_dqn_s2
+start pilot_sokoban_v1_double_dqn_s0
+end   pilot_sokoban_v1_dqn_s1 ok after 215s
+end   pilot_sokoban_v1_double_dqn_s0 ok after 215s
+start pilot_sokoban_v1_double_dqn_s1
+start pilot_sokoban_v1_double_dqn_s2
+end   pilot_sokoban_v1_dqn_s0 ok after 220s
+end   pilot_sokoban_v1_dqn_s2 ok after 220s
+start pilot_sokoban_v1_dueling_double_dqn_s0
+start pilot_sokoban_v1_dueling_double_dqn_s1
+end   pilot_sokoban_v1_double_dqn_s2 ok after 240s
+start pilot_sokoban_v1_dueling_double_dqn_s2
+end   pilot_sokoban_v1_double_dqn_s1 ok after 245s
+start pilot_sokoban_v1_double_dqn_per_s0
+end   pilot_sokoban_v1_dueling_double_dqn_s0 ok after 245s
+start pilot_sokoban_v1_double_dqn_per_s1
+end   pilot_sokoban_v1_dueling_double_dqn_s1 ok after 250s
+start pilot_sokoban_v1_double_dqn_per_s2
+end   pilot_sokoban_v1_dueling_double_dqn_s2 ok after 230s
+start pilot_sokoban_v1_double_dueling_per_s0
+end   pilot_sokoban_v1_double_dqn_per_s0 ok after 230s
+start pilot_sokoban_v1_double_dueling_per_s1
+end   pilot_sokoban_v1_double_dqn_per_s1 ok after 235s
+end   pilot_sokoban_v1_double_dqn_per_s2 ok after 230s
+start pilot_sokoban_v1_double_dueling_per_s2
+start pilot_sokoban_v1_rainbow_s0
+end   pilot_sokoban_v1_double_dueling_per_s0 ok after 250s
+start pilot_sokoban_v1_rainbow_s1
+end   pilot_sokoban_v1_double_dueling_per_s1 ok after 255s
+start pilot_sokoban_v1_rainbow_s2
+end   pilot_sokoban_v1_double_dueling_per_s2 ok after 260s
+start pilot_sokoban_v1_ppo_s0
+end   pilot_sokoban_v1_rainbow_s0 ok after 300s
+start pilot_sokoban_v1_ppo_s1
+end   pilot_sokoban_v1_ppo_s0 ok after 60s
+start pilot_sokoban_v1_ppo_s2
+end   pilot_sokoban_v1_ppo_s1 ok after 60s
+end   pilot_sokoban_v1_ppo_s2 ok after 55s
+end   pilot_sokoban_v1_rainbow_s1 ok after 230s
+end   pilot_sokoban_v1_rainbow_s2 ok after 225s
+{"elapsed_s": 1170, "failed": []}

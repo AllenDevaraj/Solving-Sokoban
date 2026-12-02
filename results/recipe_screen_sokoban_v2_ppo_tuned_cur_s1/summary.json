@@ -1,0 +1,95 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/recipe_screen_sokoban_v2_ppo_tuned_cur_s1",
+  "final_val_success": 0.3233333333333333,
+  "best_val_success": 0.3233333333333333,
+  "best_val_step": 901120,
+  "env_steps": 999424,
+  "grad_updates": 31232,
+  "wall_time": 191.38251631800085,
+  "eval_time": 5.837239850952756,
+  "sps": 5222.1280147626385,
+  "episodes": 14657,
+  "train_success_rate": 0.4963498669577676,
+  "train_components_mean": {
+    "success": 4.963498669577676,
+    "step": -0.6814027427167928,
+    "shaping": 4.967174728798654
+  },
+  "final_eval": {
+    "n": 300,
+    "success_rate": 0.3233333333333333,
+    "timeout_rate": 0.6766666666666666,
+    "mean_steps_success": 6.144329896907217,
+    "mean_pushes_success": 3.9381443298969074,
+    "success_rate_stochastic": 0.48
+  },
+  "best_eval": {
+    "n": 300,
+    "success_rate": 0.3233333333333333,
+    "timeout_rate": 0.6766666666666666,
+    "mean_steps_success": 6.164948453608248,
+    "mean_pushes_success": 3.9381443298969074,
+    "success_rate_stochastic": 0.44666666666666666
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.09333333333333334
+    },
+    {
+      "env_steps": 100352,
+      "success_rate": 0.03,
+      "success_rate_stochastic": 0.1
+    },
+    {
+      "env_steps": 200704,
+      "success_rate": 0.09666666666666666,
+      "success_rate_stochastic": 0.16
+    },
+    {
+      "env_steps": 301056,
+      "success_rate": 0.10333333333333333,
+      "success_rate_stochastic": 0.24666666666666667
+    },
+    {
+      "env_steps": 401408,
+      "success_rate": 0.14333333333333334,
+      "success_rate_stochastic": 0.28
+    },
+    {
+      "env_steps": 501760,
+      "success_rate": 0.19666666666666666,
+      "success_rate_stochastic": 0.33666666666666667
+    },
+    {
+      "env_steps": 600064,
+      "success_rate": 0.25333333333333335,
+      "success_rate_stochastic": 0.38
+    },
+    {
+      "env_steps": 700416,
+      "success_rate": 0.2966666666666667,
+      "success_rate_stochastic": 0.4033333333333333
+    },
+    {
+      "env_steps": 800768,
+      "success_rate": 0.30666666666666664,
+      "success_rate_stochastic": 0.4533333333333333
+    },
+    {
+      "env_steps": 901120,
+      "success_rate": 0.3233333333333333,
+      "success_rate_stochastic": 0.44666666666666666
+    },
+    {
+      "env_steps": 999424,
+      "success_rate": 0.3233333333333333,
+      "success_rate_stochastic": 0.48
+    }
+  ],
+  "num_parameters": 1716165,
+  "curriculum_final_level": 2,
+  "max_gpu_mem_mb": 84.287109375
+}

@@ -1,0 +1,38 @@
+{
+  "args": {
+    "env": "pushpush",
+    "dataset": "v1",
+    "split": "test",
+    "budget": 50000,
+    "weight": 1.0,
+    "action_limit": 120,
+    "workers": 8,
+    "solver": "push"
+  },
+  "summary": {
+    "in_range": {
+      "n": 300,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0001,
+      "median_expanded": 6.0
+    },
+    "ALL": {
+      "n": 500,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0002,
+      "median_expanded": 14.0
+    },
+    "gen_large": {
+      "n": 200,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0014,
+      "median_expanded": 79.5
+    }
+  }
+}

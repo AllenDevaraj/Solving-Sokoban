@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sokoban RL Benchmark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the final exhibit report of a controlled RL benchmark, read by collaborators and reviewers
+   IDEA the puzzle boards themselves: every claim sits next to the numbers or a board you can watch
+   PICTURE the headline result as seven measured bars with seed dots and intervals, then live replays of one test puzzle
+   COLOUR white ground, slate walls, amber crates, green for success and the leading method, red for failure
+   TYPE Space Grotesk display + Inter text
+   LAYOUT finding as title with key figures beside it, the result chart full width beneath; phone: title, figures, chart */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#15181d,#e8ebf0);--mute:light-dark(#596070,#9aa3b2);--rule:light-dark(#e2e5ea,#272c35);--panel:light-dark(#f5f6f8,#161a21);--wall:light-dark(#2f3641,#465061);--floor:light-dark(#efede7,#1d222a);--crate:#d9822b;--crate2:#a95f16;--ok:#1f9467;--player:light-dark(#2d6ee0,#5b8ff0);--bad:#d2452f;--c2:light-dark(#4f5d75,#a3b1c8);--c3:#4f9aa0;--c4:#8b78b8;--c5:#a08257}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,46px);font-weight:700}
+h2{font-size:clamp(23px,2.5vw,29px);font-weight:600;margin-bottom:.45em}
+h3{font-size:18px;font-weight:600;margin-bottom:.3em}
+p{margin:.45em 0}
+.band{padding-block:clamp(26px,3.6vw,54px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel);border-block:1px solid var(--rule)}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lede{font-size:17px;color:var(--mute);max-width:66ch;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.figs div{background:var(--bg);padding:12px 14px}
+.figs b{display:block;font:600 clamp(24px,2.6vw,32px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+.hero{margin-top:clamp(22px,3vw,36px)}
+.hhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.mrow{display:grid;grid-template-columns:minmax(8em,12em) minmax(0,1fr) 7.5em;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.mrow.axis{border:0;padding-top:2px;color:var(--mute);font-size:12px}
+.mtrack{position:relative;height:24px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(100%/6))}
+.mtrack .bar{position:absolute;left:0;top:4px;bottom:4px;background:color-mix(in srgb,var(--mute) 38%,transparent);border-radius:0 2px 2px 0}
+.mrow.lead .bar{background:var(--ok)}
+.mtrack .ci{position:absolute;top:50%;height:2px;background:var(--ink);transform:translateY(-50%)}
+.mtrack .sd{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.6px solid var(--ink);transform:translate(-4.5px,-50%)}
+.axis .mtrack{background:none;height:16px}.axis .mtrack s{position:absolute;transform:translateX(-50%);text-decoration:none}
+.mv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.mv b{font-weight:600}.mv span{color:var(--mute);font-size:13px}
+.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(18px,3vw,40px)}
+.finds div{border-top:2px solid var(--ink);padding-top:10px}
+.finds b{display:block;font:600 18px/1.25 "Space Grotesk",sans-serif;margin-bottom:6px}
+.finds p{margin:0;font-size:15px}
+.boards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:16px}
+.board{display:flex;flex-direction:column;gap:8px}
+.board .sv{aspect-ratio:1/1;background:var(--floor);border-radius:6px;overflow:hidden}
+.board .sv svg{width:100%;height:100%;display:block}
+.cap{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cap b{color:var(--ink);font-weight:600;font-size:14px}
+.chip{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;align-self:flex-start}
+.chip.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.chip.mid{background:color-mix(in srgb,var(--crate) 18%,transparent);color:var(--crate2)}
+.note{font-size:14px;color:var(--mute)}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+button{font:500 14px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--mute)}button:focus-visible{outline:2px solid var(--player);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.hard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:10px}
+.hard p{margin:0;font-size:15px}.hard b{display:block;font-size:15px}
+.tier{display:grid;grid-template-columns:minmax(9em,1.1fr) minmax(0,2fr) 4.2em;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.tier .nm b{display:block;font-weight:600;font-size:15px}.tier .nm span{color:var(--mute);font-size:13px}
+.track{position:relative;height:16px;background:color-mix(in srgb,var(--mute) 10%,transparent);border-radius:3px}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--crate);border-radius:3px}
+.track em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.track s{position:absolute;left:calc(var(--x) + 6px);top:-1px;font-size:12px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lgnd{font-size:13px;color:var(--mute);margin-top:8px}
+.scroll{overflow-x:auto}
+figure{margin:0}figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.arch svg{min-width:920px;width:100%;height:auto;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.proto td:first-child{font-weight:600;width:11em}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.frow{display:grid;grid-template-columns:minmax(8em,11em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.strip{display:flex;height:22px;border-radius:3px;overflow:hidden}
+.strip i{display:block;height:100%}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+ul.plain{padding-left:1.1em;margin:8px 0 0}ul.plain li{margin:0 0 8px}
+.tag{font-size:12px;font-weight:600;color:var(--bad);white-space:nowrap}
+code{font-size:13px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;font-size:13px;overflow-x:auto;margin:8px 0}
+.alt code,.alt pre{background:var(--bg)}
+@media(max-width:900px){.top,.two,.res{grid-template-columns:minmax(0,1fr)}.boards{grid-template-columns:repeat(2,minmax(0,1fr))}.finds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.finds,.hard{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(6.5em,8.5em) minmax(0,1fr) 5.2em;gap:8px;font-size:14px}.mv span{display:block}.frow{grid-template-columns:minmax(6.5em,8em) minmax(0,1fr) 4.5em}.tier{grid-template-columns:minmax(7.5em,1fr) minmax(0,1.4fr) 3.6em}table{font-size:13px}th,td{padding:6px 4px}.proto td:first-child{width:7.5em}}
+@media(prefers-reduced-motion:reduce){.board .sv *{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>PPO solves half of unseen small Sokoban puzzles. No method transfers to Boxoban.</h1>
+      <p class="lede">Final report of a controlled benchmark. Seven deep reinforcement-learning methods were trained with one shared recipe on generated Sokoban puzzles (7–8 cell rooms, 1–3 boxes) and tested once on 550 held-out puzzles in five difficulty tiers: 27 runs of 2M steps, 3 seeds per configuration, greedy success on puzzles never seen in training.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="hero">
+    <div class="hhead"><h3 style="margin:0">Success on 300 unseen in-range test puzzles</h3><span class="note">bar = mean of 3 seeds · line = 95% interval · circles = individual seeds</span></div>
+    <div id="main"></div>
+    <p class="lgnd">Push-level A* solves 100% of these puzzles, off this scale. Same recipe, reward, budget and seeds for every method; each run's checkpoint was chosen on the validation set before testing.</p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>What the benchmark shows</h2>
+  <div class="finds" id="finds"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>One unseen 3-box puzzle, three players</h2>
+  <p class="note" style="max-width:80ch">Test puzzles replayed in the browser from the stored action strings of the frozen seed-0 checkpoints. The fourth board is a different test puzzle where PPO pushes a box into a dead end.</p>
+  <div class="boards" id="boards"></div>
+  <div class="ctrl"><button id="play">Pause</button><button id="restart">Restart</button><button id="stepb">Step</button></div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2>The test ladder: solutions get longer faster than RL can explore</h2>
+    <p class="note">Bar = median optimal moves, tick = longest, on a 0–120 scale (the episode limit). Right column: share solved by our push-level A* (it proves every optimum, median 0.04 s on Boxoban).</p>
+    <div id="tiers"></div>
+    <p class="lgnd" id="countsline"></p>
+  </div>
+  <div>
+    <h2>Why Sokoban is hard for RL</h2>
+    <div class="hard" id="hard"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Method: one protocol for every method</h2>
+  <div class="scroll"><table class="proto"><tbody id="proto"></tbody></table></div>
+  <p style="max-width:86ch;margin-top:14px"><b>What is new here.</b> No new learning algorithm. The training recipe combines known techniques: curriculum learning, symmetry augmentation and potential-based reward shaping (Ng, Harada and Russell, 1999). The benchmark adds a single protocol applied identically to seven methods, a push-level A* that proves the optimal length of every test puzzle and labels every failed episode as a proven dead end or a still-solvable timeout, and the findings above.</p>
+  <figure class="arch" style="margin-top:22px"><div class="scroll">
+  <svg viewBox="0 0 1200 440" role="img" aria-label="Data pipeline feeds the environment; the reward plug-in and learner train through a vector env; evaluation and failure analysis write to the registry; the Eureka loop, built but not run, generates reward code that is checked, trained and scored before being frozen into the reward plug-in.">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+      <text x="20" y="28" font-weight="600" opacity=".6">Data</text>
+      <text x="20" y="168" font-weight="600" opacity=".6">Train and evaluate</text>
+      <text x="20" y="338" font-weight="600" opacity=".6">LLM reward search (built and tested, not run)</text>
+    </g>
+    <g id="nodes"></g>
+  </svg></div>
+  <figcaption>Evaluation runs on separate environments and never touches training replay. Failure analysis proves dead ends with exhaustive search. The reward-search loop needs an API key and spend approval, so Experiment B has no LLM-designed reward arm.</figcaption></figure>
+</div></section>
+
+<section class="band alt"><div class="wrap res">
+  <div>
+    <h2>Experiment A: PPO keeps improving, every DQN variant peaks early</h2>
+    <p class="note">Greedy validation success during training, mean of 3 seeds, evaluated every 50k steps on 300 validation puzzles. Labels give the value at 2M steps.</p>
+    <div class="fig" id="cA" style="min-height:320px"></div>
+  </div>
+  <div>
+    <h3>Per-method detail</h3>
+    <div class="scroll"><table id="expa"></table></div>
+    <p class="lgnd">Best val = validation success of the chosen checkpoint. Sampled = test in-range with ε = 0.05 (or sampled PPO actions): noise breaks loops, so every method gains. Stage = curriculum level reached per seed (3 = all box counts unlocked).</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Experiment C: success collapses beyond the training distribution</h2>
+  <p class="note">Each run's frozen checkpoint, greedy, on every test tier; mean of 3 seeds. The first three columns split the in-range tier by box count (100 puzzles each).</p>
+  <div class="scroll"><table id="expc"></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Experiment B: the shaped reward helps PPO slightly and hurts Double DQN</h2>
+  <p class="note" style="max-width:86ch">Same recipe, budget and seeds; sparse reward (1 on solve, else 0) against the hand reward of Experiment A. Intervals overlap at 3 seeds in both cases, so the direction is a lead to test with more seeds, not an established effect.</p>
+  <div class="scroll"><table id="expb"></table></div>
+  <div class="res" style="margin-top:22px">
+    <div><h3>Double DQN, validation success during training</h3><div class="fig" id="cB1" style="min-height:240px"></div></div>
+    <div><h3>PPO, validation success during training</h3><div class="fig" id="cB2" style="min-height:240px"></div></div>
+  </div>
+  <p style="max-width:86ch">With the sparse reward, Double DQN's best checkpoint moves from about 200k steps to about 2M and its late decline disappears. Under the shaped reward a wasted move still nets about +0.03 to +0.05 (shaping gain minus the 0.01 step cost), so the values of pushing and dithering barely differ and small value errors make the greedy policy dither. PPO learns its policy directly and is barely affected.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>How the learners fail: loops, not dead ends</h2>
+    <p class="note">In-range test episodes of the seed-0 checkpoints, classified by exhaustive search from the final state.</p>
+    <div id="fails"></div>
+    <p class="lgnd" id="flegend"></p>
+  </div>
+  <div>
+    <h3>Reading</h3>
+    <p id="ftext"></p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap res">
+  <div>
+    <h2>How the recipe was chosen</h2>
+    <p class="note">Screen before Experiment A: 1M steps, mean of 2 seeds, greedy validation success. Curriculum = start on 1-box puzzles, add 2 then 3 boxes once training success passes 50%; rotations = random rotation or reflection of each training puzzle; step 0.1 = ten times the step cost.</p>
+    <h3>PPO</h3>
+    <div class="fig" id="c3" style="min-height:220px"></div>
+    <h3 style="margin-top:12px">Double DQN</h3>
+    <div class="fig" id="c4" style="min-height:220px"></div>
+  </div>
+  <div>
+    <h3>Every experiment run, in order</h3>
+    <div class="scroll"><table id="ledger"></table></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Limitations</h2>
+    <ul class="plain" id="limits"></ul>
+  </div>
+  <div>
+    <h2>Other negative results and fixes</h2>
+    <ul class="plain" id="neg"></ul>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Reproduce</h2>
+  <p>Repository <code>~/Desktop/drl</code> (package <code>pushbench</code>, own PyTorch implementations). Chronological record of every decision and result in <code>LOG.md</code>; every run attempt, failed or not, in <code>results/registry.jsonl</code>; per-run test results in <code>results/expA_sokoban_v2_test_best.csv</code> and <code>results/expB_sokoban_v2_test_best.csv</code>.</p>
+  <pre>.venv/bin/python scripts/build_datasets.py --env sokoban --dataset v2 --boxoban-hard-n 50
+.venv/bin/python scripts/run_sweep.py --config configs/experiments/expA_sokoban_v2.yaml \
+    --algos dqn double_dqn dueling_double_dqn double_dqn_per double_dueling_per rainbow ppo_tuned --seeds 0 1 2 --workers 1
+.venv/bin/python scripts/run_sweep.py --config configs/experiments/expB_sokoban_v2.yaml --algos double_dqn ppo_tuned --seeds 0 1 2 --workers 1
+.venv/bin/python scripts/eval_test.py expA_sokoban_v2 &amp;&amp; .venv/bin/python scripts/eval_test.py expB_sokoban_v2
+.venv/bin/python scripts/analyse_failures.py results/expA_sokoban_v2_double_dqn_s0/eval/test_best.jsonl
+.venv/bin/python scripts/build_site.py</pre>
+  <p class="note" id="built"></p>
+</div></section>
+
+<script>
+{
+const D=/*__DATA__*/{};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=x=>x==null?"–":(100*x).toFixed(x<0.1&&x>0?1:0)+"%";
+const p1=x=>x==null?"–":(100*x).toFixed(1)+"%";
+const LBL={ppo_tuned:"PPO",dqn:"DQN",double_dqn:"Double DQN",dueling_double_dqn:"Dueling Double DQN",double_dqn_per:"Double DQN + PER",double_dueling_per:"Double + Dueling + PER",rainbow:"Rainbow"};
+const ORDER=Object.keys(LBL);const byOrder=(a,b)=>ORDER.indexOf(a.algo)-ORDER.indexOf(b.algo);
+const XCs=(D.expC||[]).slice().sort(byOrder);const XC=Object.fromEntries(XCs.map(c=>[c.algo,c]));
+const XBT=Object.fromEntries((D.expBtest||[]).map(c=>[c.algo,c]));
+const XA=(D.expA||[]).slice().sort(byOrder);const XAm=Object.fromEntries(XA.map(a=>[a.algo,a]));
+const XB=Object.fromEntries((D.expB||[]).map(a=>[a.algo,a]));
+const FF=D.fail_final||{};
+const ir=c=>c?c.tiers.in_range:null;
+
+/* ---------- key figures ---------- */
+const ppo=XC.ppo_tuned,vb=XCs.filter(c=>c.algo!=="ppo_tuned").sort((a,b)=>ir(b)-ir(a))[0];
+const boxMax=Math.max(0,...XCs.flatMap(c=>["boxoban_unfiltered","boxoban_medium","boxoban_hard"].map(k=>c.tiers[k]||0)));
+$("figs").innerHTML=[[p1(ir(ppo)),`PPO on unseen in-range puzzles (± ${ppo?(100*ppo.in_range_ci).toFixed(1):"–"}, 3 seeds)`],[p1(ir(vb)),`best value-based method (${vb?LBL[vb.algo]:"–"})`],[pct(boxMax),"on Boxoban, every method and seed; A* solves all"],[`${p1(ir(XC.double_dqn))} → ${p1(ir(XBT.double_dqn))}`,"Double DQN, shaped reward → sparse reward"]]
+  .map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+/* ---------- headline chart ---------- */
+const SC=0.6,L=v=>`${Math.min(100,100*v/SC).toFixed(2)}%`;
+$("main").innerHTML=XCs.map(c=>{const m=ir(c),h=c.in_range_ci||0;
+  return`<div class="mrow${c.algo==="ppo_tuned"?" lead":""}"><div>${esc(LBL[c.algo]||c.algo)}</div><div class="mtrack"><i class="bar" style="width:${L(m)}"></i><i class="ci" style="left:${L(Math.max(0,m-h))};width:calc(${L(Math.min(SC,m+h))} - ${L(Math.max(0,m-h))})"></i>${(c.seed_in_range||[]).map(v=>`<i class="sd" style="left:${L(v)}"></i>`).join("")}</div><div class="mv"><b>${p1(m)}</b> <span>± ${(100*h).toFixed(1)}</span></div></div>`}).join("")
+  +`<div class="mrow axis"><div></div><div class="mtrack">${[0,10,20,30,40,50,60].map(v=>`<s style="left:${L(v/100)}">${v}%</s>`).join("")}</div><div></div></div>`;
+
+/* ---------- findings ---------- */
+const bx=(c,k)=>c&&c.boxes?c.boxes[k]:null;
+const vbAlgos=XCs.filter(c=>c.algo!=="ppo_tuned"&&c.algo!=="dqn"&&c.algo!=="rainbow").map(ir);
+const dqRuns=XA.filter(a=>!["ppo_tuned","rainbow"].includes(a.algo)).flatMap(a=>a.runs.filter(r=>r.best_step!=null));const earlyN=dqRuns.filter(r=>r.best_step<=250000).length;
+const FIND=[
+ ["PPO beats every value-based method about five to one.",`PPO solves ${p1(ir(ppo))} of unseen in-range puzzles; the best value-based method, ${vb?LBL[vb.algo]:"–"}, solves ${p1(ir(vb))}, and the intervals do not overlap. PPO was still improving at 2M steps, while ${earlyN} of ${dqRuns.length} runs of the DQN variants other than Rainbow had their best checkpoint by 250k steps and ended lower.`],
+ ["The DQN extensions add nothing here.",`Double, Dueling, prioritised replay and their combinations land at ${p1(Math.min(...vbAlgos))}–${p1(Math.max(...vbAlgos))}, within noise of plain DQN. Rainbow is lowest (${p1(ir(XC.rainbow))}) and never passed the 1-box stage of the curriculum. It solves toy puzzles, so this is not an implementation fault; in ablations its wide distributional value range under the shaped reward and its noisy-net exploration each broke it.`],
+ ["The number of boxes is the wall.",`PPO solves ${pct(bx(ppo,"1"))} of 1-box, ${pct(bx(ppo,"2"))} of 2-box and ${pct(bx(ppo,"3"))} of 3-box test puzzles. The best value-based method on 3-box puzzles reaches ${pct(Math.max(...XCs.filter(c=>c.algo!=="ppo_tuned").map(c=>bx(c,"3")||0)))}.`],
+ ["Nothing generalises beyond the training rooms.",`On 10×10 rooms with 3–4 boxes PPO solves ${p1(ppo?ppo.tiers.gen_large:null)} and every other method 0%. On Boxoban, DeepMind's standard RL levels, every method and seed scores ${pct(boxMax)}, although push-level A* solves all 550 test puzzles optimally.`],
+ ["Reward shaping cuts both ways.",`Replacing the shaped reward with a sparse one moves Double DQN from ${p1(ir(XC.double_dqn))} to ${p1(ir(XBT.double_dqn))} and removes its late decline, while PPO moves from ${p1(ir(ppo))} to ${p1(ir(XBT.ppo_tuned))}. At 3 seeds the intervals overlap, so this is the most promising lead rather than a result.`],
+ ["Failures are loops, not dead ends.",`${FF.ddqn_hand?pct(FF.ddqn_hand.timeout_solvable_rate):"–"} of Double DQN's in-range test episodes end on a puzzle that is still solvable, and ${FF.ddqn_hand?pct(FF.ddqn_hand.mean_noop_frac):"–"} of its moves change nothing. Proven dead ends are ${FF.ddqn_hand?pct(FF.ddqn_hand.deadlock_rate):"–"}. Sampling actions instead of acting greedily lifts PPO to ${ppo?pct(ppo.stoch_in_range):"–"} because the noise breaks the loops.`]];
+$("finds").innerHTML=FIND.map(([b,p])=>`<div><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join("");
+
+/* ---------- puzzle engine (mirrors pushbench/environments) ---------- */
+const DIR={U:[-1,0],D:[1,0],L:[0,-1],R:[0,1]};
+function parse(t){const Ls=t.replace(/\n+$/,"").split("\n");const h=Ls.length,w=Math.max(...Ls.map(l=>l.length));const wall=[],tg=new Set(),bxs=new Set();let p=null;
+  for(let r=0;r<h;r++){wall.push([]);for(let c=0;c<w;c++){const ch=Ls[r][c]??"#";wall[r].push(ch==="#");const k=r*w+c;if(".*+".includes(ch))tg.add(k);if("$*".includes(ch))bxs.add(k);if("@+".includes(ch))p=[r,c]}}
+  return{h,w,wall,tg,bx:bxs,p}}
+function step(P,s,a){const[dr,dc]=DIR[a];const[r,c]=s.p,nr=r+dr,nc=c+dc,w=P.w;if(P.wall[nr][nc])return s;const k=nr*w+nc;
+  if(s.bx.has(k)){const br=nr+dr,bc=nc+dc;if(P.wall[br][bc]||s.bx.has(br*w+bc))return s;const b=new Set(s.bx);b.delete(k);b.add(br*w+bc);return{p:[nr,nc],bx:b}}
+  return{p:[nr,nc],bx:s.bx}}
+function frames(R){const P=parse(R.text);let s={p:P.p,bx:P.bx};const F=[s];for(const a of R.actions){s=step(P,s,a);F.push(s)}return{P,F}}
+const solved=(P,s)=>[...s.bx].every(k=>P.tg.has(k));
+function boardSVG(P){const n=Math.max(P.h,P.w);let g="";
+  for(let r=0;r<P.h;r++)for(let c=0;c<P.w;c++){if(P.wall[r][c])g+=`<rect x="${c+.04}" y="${r+.04}" width=".92" height=".92" rx=".12" fill="var(--wall)"/>`;else if(P.tg.has(r*P.w+c))g+=`<circle cx="${c+.5}" cy="${r+.5}" r=".2" fill="none" stroke="var(--ok)" stroke-width=".09"/>`}
+  return`<svg viewBox="${(P.w-n)/2} ${(P.h-n)/2} ${n} ${n}" role="img" aria-label="Sokoban board replay">${g}<g class="dyn"></g></svg>`}
+function drawState(svg,P,s){let g="";for(const k of s.bx){const r=Math.floor(k/P.w),c=k%P.w,on=P.tg.has(k);
+    g+=`<rect x="${c+.1}" y="${r+.1}" width=".8" height=".8" rx=".1" fill="${on?"var(--ok)":"var(--crate)"}"/><rect x="${c+.24}" y="${r+.24}" width=".52" height=".52" rx=".05" fill="none" stroke="${on?"#0d5e40":"var(--crate2)"}" stroke-width=".06"/>`}
+  const[r,c]=s.p;g+=`<circle cx="${c+.5}" cy="${r+.5}" r=".32" fill="var(--player)"/><circle cx="${c+.4}" cy="${r+.43}" r=".05" fill="#fff"/><circle cx="${c+.6}" cy="${r+.43}" r=".05" fill="#fff"/>`;
+  svg.querySelector(".dyn").innerHTML=g}
+const players=[];
+function mount(el,R,title,note,kind){const{P,F}=frames(R);el.innerHTML=`<div class="sv">${boardSVG(P)}</div><div class="cap"><b>${esc(title)}</b><span class="ct"></span></div><span class="chip"></span><span class="note">${esc(note)}</span>`;
+  const o={el,P,F,i:0,hold:0,kind,svg:el.querySelector("svg"),ct:el.querySelector(".ct"),chip:el.querySelector(".chip"),R};players.push(o);render(o);return o}
+function render(o){const s=o.F[o.i];drawState(o.svg,o.P,s);o.ct.textContent=`move ${o.i}/${o.F.length-1}`;const done=o.i===o.F.length-1,ok=solved(o.P,s);
+  let t,cl;if(ok){t="solved";cl="ok"}else if(o.kind==="dead"&&o.R.analysis&&o.i>=o.R.analysis.fatal_step){t=`unsolvable since move ${o.R.analysis.fatal_step}`;cl="bad"}else if(done){t="move limit, still solvable";cl="bad"}else{t="playing";cl="mid"}
+  o.chip.textContent=t;o.chip.className="chip "+cl}
+let playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tick(){for(const o of players){if(o.i<o.F.length-1)o.i++;else if(++o.hold>8){o.i=0;o.hold=0}render(o)}}
+setInterval(()=>{if(playing)tick()},240);
+$("play").textContent=playing?"Pause":"Play";
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play"};
+$("restart").onclick=()=>{players.forEach(o=>{o.i=0;o.hold=0;render(o)})};
+$("stepb").onclick=()=>{playing=false;$("play").textContent="Play";tick()};
+const R=D.replays||{};const B=$("boards");
+const mk=()=>{const d=document.createElement("div");d.className="board";B.appendChild(d);return d};
+if(R.sok)mount(mk(),R.sok,"A*, optimal",`3 boxes; the shortest solution is ${R.sok.actions.length} moves.`,"opt");
+if(R.ppo)mount(mk(),R.ppo,"PPO",`Solves it in ${R.ppo.actions.length} moves.`,"ppo");
+if(R.loop)mount(mk(),R.loop,"Double DQN",`Never solves it: ${pct(R.loop.analysis.noop_frac)} of its moves change nothing, and the puzzle is still solvable at the limit.`,"loop");
+if(R.dead)mount(mk(),R.dead,"PPO, another puzzle",`Move ${R.dead.analysis.fatal_step} pushes a box where it can never reach a target.`,"dead");
+
+/* ---------- tiers ---------- */
+const NAMES={in_range:["In-range","7–8 cell rooms, as in training"],gen_large:["Large rooms","10×10 generated"],boxoban_unfiltered:["Boxoban","DeepMind levels"],boxoban_medium:["Boxoban medium","filtered against agents"],boxoban_hard:["Boxoban hard","filtered harder"]};
+const sokT=(D.tiers&&D.tiers.sokoban)||[];
+$("tiers").innerHTML=sokT.map(t=>{const[n,sub]=NAMES[t.tier]||[t.tier,""];return`<div class="tier"><div class="nm"><b>${esc(n)}</b><span>${t.n} puzzles · ${t.boxes.length>1?t.boxes[0]+"–"+t.boxes[t.boxes.length-1]:t.boxes[0]} boxes · ${esc(sub)}</span></div>
+  <div class="track"><i style="width:${(100*t.opt_med/120).toFixed(1)}%"></i><em style="left:${(100*t.opt_max/120).toFixed(1)}%"></em><s style="--x:${(100*t.opt_med/120).toFixed(1)}%">${t.opt_med}</s></div><div class="num">${pct(t.astar)}</div></div>`}).join("");
+const CN=(D.counts||{}).sokoban;if(CN)$("countsline").textContent=`${CN.train.toLocaleString()} training, ${CN.val} validation and ${CN.test} test puzzles, deduplicated across splits under rotation and reflection. Training uses in-range puzzles only.`;
+const HARD=[["Irreversible pushes","A box pushed into a corner can never reach a target, and the rest of the episode is wasted."],["Sparse, distant reward","Success comes only at the end, up to 111 optimal moves away; random play almost never gets there."],["Late credit","A fatal push early on shows up as failure up to 120 moves later."],["Interacting boxes","Order matters: one box can block another, and boxes sometimes have to leave targets."],["A new layout every episode","This tests generalisation: test layouts never appear in training, even rotated or mirrored."],["Wasted moves",`Walking into a wall or a stuck box changes nothing. ${FF.ddqn_hand?pct(FF.ddqn_hand.mean_noop_frac):"Most"} of greedy Double DQN's test moves were such no-ops.`]];
+$("hard").innerHTML=HARD.map(([b,p])=>`<p><b>${esc(b)}</b>${esc(p)}</p>`).join("");
+
+/* ---------- protocol ---------- */
+const PROTO=[["Game","Sokoban: 4 moves (up, down, left, right); observation = four binary 10×10 planes (wall, target, box, player); episode limit 120 moves."],
+ ["Data",`Puzzles generated by reverse play, plus Boxoban levels for testing. ${CN?`${CN.train.toLocaleString()} train / ${CN.val} validation / ${CN.test} test`:""}; every test puzzle's optimal length is proven by push-level A*.`],
+ ["Methods","DQN; Double DQN; Dueling Double DQN; Double DQN + prioritised replay (PER); Double + Dueling + PER; Rainbow (adds 3-step returns, C51 distributional values, noisy nets); PPO. Same network body for all: 3 conv layers of 64 channels, 256 hidden units."],
+ ["Hyperparameters","DQN family shares one set: Adam lr 1e-4, batch 64, replay 200k, target sync every 2,000 updates, ε from 1 to 0.05 over the first 20% of training; a 6-variant sweep found nothing better. PPO: lr 1e-3 annealed, 16 envs × 128 steps, 8 epochs × 8 minibatches, clip 0.2, entropy 0.001; the default PPO settings failed to learn 1-box puzzles, so PPO was tuned on that diagnostic."],
+ ["Training recipe","Identical for all methods. Box-count curriculum: train on 1-box puzzles until rolling training success on the newest level reaches 50% over 200 episodes, then add 2-box, then 3-box puzzles, sampling uniformly over unlocked levels. Every training puzzle is randomly rotated or reflected (8 symmetries)."],
+ ["Rewards","Shaped (Experiments A and C): 10 on solve, −0.01 per move, plus γΦ(s′) − Φ(s), where Φ = −(minimum-cost assignment of boxes to targets in push distance). Sparse (Experiment B): 1 on solve, else 0."],
+ ["Budget","2M environment steps per run, seeds 0, 1, 2: 21 runs for Experiment A and 6 for the sparse arm of B, one at a time on one laptop GPU (about 9 GPU-hours in total)."],
+ ["Selection","Greedy success on 300 validation puzzles every 50k steps; the best checkpoint is frozen and evaluated once on the test set. No decision used test results."],
+ ["Metrics","Primary: greedy success (fixed before the runs). Secondary: success with ε = 0.05 (or sampled PPO actions). ± = 95% t-interval over 3 seeds."]];
+$("proto").innerHTML=PROTO.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("");
+
+/* ---------- architecture ---------- */
+const N=[[30,44,190,"Generators","reverse play"],[30,98,190,"Boxoban levels","DeepMind, 4 boxes"],[270,70,200,"Push-level A*","optimal length, proofs"],[520,70,200,"Splits","D4-deduplicated"],
+  [30,184,190,"Env","Sokoban"],[30,244,190,"Reward plug-in","sparse | shaped | generated"],[270,214,170,"VecEnv","auto-reset, counts steps"],[490,214,190,"Learner","DQN family | PPO"],[730,184,190,"Greedy evaluation","separate envs"],[730,244,190,"Failure analysis","A* dead-end proofs"],[970,214,200,"Registry + LOG","every run, incl. failures"],
+  [30,354,190,"LLM","K reward programs"],[270,354,190,"Sandbox + smoke test","reject bad code"],[510,354,190,"Train Double DQN","100k steps each"],[750,354,190,"Validation score","+ component stats"],[970,354,200,"Frozen reward","best by re-check seeds"]];
+const box=([x,y,w,a,b])=>`<rect x="${x}" y="${y}" width="${w}" height="44" rx="6" fill="var(--bg)" stroke="currentColor" stroke-opacity=".35"/><text x="${x+12}" y="${y+19}" font-weight="600">${a}</text><text x="${x+12}" y="${y+36}" opacity=".65" font-size="12">${b}</text>`;
+const E=[[220,66,270,92,""],[220,120,270,92,""],[470,92,520,92,""],[220,206,270,236,"obs"],[220,266,270,236,"reward"],[440,236,490,236,"batches"],[680,236,730,206,"policy"],[825,228,825,244,""],[920,266,970,236,"records"],[220,376,270,376,"code"],[460,376,510,376,"valid"],[700,376,750,376,"curves"],[940,376,970,376,"best"]];
+const arrow=([x1,y1,x2,y2,l])=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar)"/>${l?`<text x="${(x1+x2)/2+6}" y="${(y1+y2)/2-6}" font-size="12" opacity=".7">${l}</text>`:""}`;
+const loop=`<path d="M845 398 V422 H125 V402" fill="none" stroke="var(--crate)" stroke-width="1.6" marker-end="url(#ar)"/><text x="470" y="417" font-size="12" fill="var(--crate2)">reflection: scores + component curves back to the LLM (3 rounds)</text>
+  <path d="M1070 354 V318 H125 V292" fill="none" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#ar)"/><text x="600" y="312" font-size="12" fill="var(--ok)">frozen winner becomes a reward option</text>
+  <path d="M620 114 V150 H125 V180" fill="none" stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar)"/><text x="300" y="145" font-size="12" opacity=".7">train / val / test puzzles</text>`;
+$("nodes").innerHTML=`<g font-family="Inter,sans-serif" font-size="13" fill="currentColor">${E.map(arrow).join("")}${loop}${N.map(box).join("")}</g>`;
+
+/* ---------- Experiment A table ---------- */
+const mean=xs=>xs.length?xs.reduce((s,x)=>s+x,0)/xs.length:null;
+$("expa").innerHTML=`<tr><th>Method</th><th class="n">Best val</th><th class="n">Final val</th><th class="n">Sampled</th><th class="n">Best at (k steps)</th><th class="n">Stage</th></tr>`+XA.map(a=>{const r=a.runs.filter(x=>x.best!=null),c=XC[a.algo];
+  return`<tr><td>${esc(LBL[a.algo]||a.algo)}</td><td class="n">${p1(mean(r.map(x=>x.best)))}</td><td class="n">${p1(mean(r.map(x=>x.final)))}</td><td class="n">${c?p1(c.stoch_in_range):"–"}</td><td class="n">${r.map(x=>x.best_step!=null?50*Math.round(x.best_step/50000):"–").join(", ")}</td><td class="n">${r.map(x=>x.level??"–").join(" ")}</td></tr>`}).join("");
+
+/* ---------- Experiment C table ---------- */
+const TC=[["1 box",c=>bx(c,"1")],["2 boxes",c=>bx(c,"2")],["3 boxes",c=>bx(c,"3")],["Large rooms",c=>c.tiers.gen_large],["Boxoban",c=>c.tiers.boxoban_unfiltered],["Boxoban medium",c=>c.tiers.boxoban_medium],["Boxoban hard",c=>c.tiers.boxoban_hard]];
+const cell=v=>v==null?`<td class="n">–</td>`:`<td class="n" style="background:color-mix(in srgb,var(--ok) ${Math.round(100*Math.min(1,v))}%,transparent)">${pct(v)}</td>`;
+$("expc").innerHTML=`<tr><th>Method</th>${TC.map(t=>`<th class="n">${t[0]}</th>`).join("")}<th class="n">All 550</th></tr>`+XCs.map(c=>`<tr><td>${esc(LBL[c.algo]||c.algo)}</td>${TC.map(t=>cell(t[1](c))).join("")}<td class="n">${p1(c.tiers.ALL)}</td></tr>`).join("")
+  +`<tr><td>Push-level A*</td>${sokT.length?[1,1,1].map(()=>cell(sokT[0].astar)).join("")+sokT.slice(1).map(t=>cell(t.astar)).join(""):""}<td class="n">100%</td></tr>`;
+
+/* ---------- Experiment B table ---------- */
+const tcell=c=>c?`<b>${p1(ir(c))}</b> ± ${(100*(c.in_range_ci||0)).toFixed(1)}`:"–";
+$("expb").innerHTML=`<tr><th>Method</th><th>Reward</th><th class="n">Best val</th><th class="n">Test in-range</th><th class="n">1 / 2 / 3 boxes</th><th class="n">Best at (k steps)</th></tr>`+["ppo_tuned","double_dqn"].map(k=>[["sparse",XB[k],XBT[k]],["shaped",XAm[k],XC[k]]].map(([rw,a,c],i)=>{const r=a?a.runs.filter(x=>x.best!=null):[];
+  return`<tr><td>${i?"":esc(LBL[k])}</td><td>${rw}</td><td class="n">${p1(mean(r.map(x=>x.best)))}</td><td class="n">${tcell(c)}</td><td class="n">${c?["1","2","3"].map(b=>pct(c.boxes[b])).join(" / "):"–"}</td><td class="n">${r.map(x=>x.best_step!=null?50*Math.round(x.best_step/50000):"–").join(", ")}</td></tr>`}).join("")).join("")
+  +`<tr><td></td><td>LLM-designed</td><td colspan="4" class="note">not run: needs an API key and spend approval</td></tr>`;
+
+/* ---------- failures ---------- */
+const FR=[["PPO, shaped","ppo_hand"],["PPO, sparse","ppo_sparse"],["Double DQN, shaped","ddqn_hand"],["Double DQN, sparse","ddqn_sparse"]].filter(([,k])=>FF[k]);
+const PARTS=[["solved","success_rate","var(--ok)"],["proven dead end","deadlock_rate","var(--bad)"],["move limit, still solvable","timeout_solvable_rate","var(--crate)"],["unresolved","unknown_rate","var(--mute)"]];
+$("fails").innerHTML=`<div class="frow" style="color:var(--mute);font-size:13px"><div></div><div>outcome of each episode</div><div class="mv">no-op moves</div></div>`+FR.map(([n,k])=>{const f=FF[k];return`<div class="frow"><div>${esc(n)}</div><div class="strip">${PARTS.filter(p=>f[p[1]]>0).map(p=>`<i style="width:${100*f[p[1]]}%;background:${p[2]}" title="${esc(p[0])} ${pct(f[p[1]])}"></i>`).join("")}</div><div class="mv">${pct(f.mean_noop_frac)}</div></div>`}).join("");
+$("flegend").innerHTML=PARTS.slice(0,3).map(p=>`<span style="color:${p[2]}">■</span> ${esc(p[0])}`).join(" &nbsp; ");
+const fd=FF.ddqn_hand,fp=FF.ppo_hand,fs=FF.ddqn_sparse;
+if(fd&&fp)$("ftext").textContent=`Most failed episodes end with the puzzle still solvable: the agent is not trapped, it is wandering. Shaped Double DQN times out on a solvable puzzle in ${pct(fd.timeout_solvable_rate)} of episodes and ${pct(fd.mean_noop_frac)} of its moves are no-ops; a greedy policy that picks a no-op in some state repeats it until the limit. PPO fails less often and more of its failures are real dead ends (${pct(fp.deadlock_rate)}), usually from an early push (median at move ${fp.median_fatal_step}). ${fs?`The sparse reward lowers Double DQN's no-op share to ${pct(fs.mean_noop_frac)}, which fits the action-gap explanation in Experiment B, but looping remains its main failure.`:""}`;
+
+/* ---------- ledger, limits, negatives ---------- */
+const LEDGER=[["Pilot","7 methods × 3 seeds × 100k steps","Every method ≤ 2% validation success: far too little training."],["1-box diagnostic","Double DQN and PPO on 1-box puzzles, 200k","Both can learn (Double DQN 22–30%). Default PPO did not; tuned PPO reached 20% (38% sampled)."],["DQN tuning sweep","6 variants of lr, target sync, batch, update rate","None beat the defaults; defaults kept for the whole DQN family."],["Budget probe","Double DQN and PPO, 2M, all of Sokoban, no recipe","PPO 33% and rising. Double DQN peaked at 8% around 500k, then fell to 0%."],["Recipe screen","5 variants × 2 methods × 2 seeds × 1M","Curriculum took PPO from 8% to 31% (34% with rotations); a 10× step cost did not help. Chosen: curriculum + rotations."],["Rainbow diagnosis","Component ablations on 1-box and toy puzzles","Solves toy puzzles; removing any single component did not rescue it on Sokoban."],["Experiment A","7 methods × 3 seeds × 2M, shaped reward","Reported above."],["Experiment B","Sparse reward, Double DQN and PPO × 3 seeds × 2M","Reported above. The LLM-designed reward arm was not run."],["Experiment C","Frozen checkpoints of A and B on 550 test puzzles","Reported above."],["Not run","PPO for 10M steps; training on PushPush (a sliding-box variant)","Dropped for GPU time and to keep the focus on Sokoban. Code, data and configs are kept."]];
+$("ledger").innerHTML=`<tr><th>Stage</th><th>Design</th><th>Outcome</th></tr>`+LEDGER.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("");
+const LIM=["Three seeds per configuration. The gap between PPO and the DQN family is clear; the differences among DQN variants and the effect of the reward are not resolved.","A 2M-step budget. PPO was still improving at the end, so its numbers understate what it reaches with more training. The planned 10M-step run was dropped.","Training covers only 7–8 cell rooms with up to 3 boxes. The Boxoban and large-room scores measure transfer, not what a method could learn if trained on those puzzles.","One hyperparameter set for the whole DQN family, tuned only on 1-box puzzles, against a PPO tuned on the same diagnostic. Rainbow's value range and exploration were not tuned, so its score reflects this protocol rather than its best case.","Greedy evaluation punishes deterministic loops hard; sampled scores are reported next to it and are higher for every method.","Experiment B lacks its LLM-designed reward arm, and the second game (PushPush) was built but not trained.","All runs on one laptop GPU; throughput numbers are specific to it."];
+$("limits").innerHTML=LIM.map(x=>`<li>${esc(x)}</li>`).join("");
+const NEG=[["bug","Prioritised replay divided importance weights by the largest weight in the whole buffer, shrinking every update by over 1000×. Fixed by per-batch normalisation before Experiment A."],["bug","The reward sandbox blocked NumPy's internal imports, so any generated reward using arr.sum() crashed. Fixed and tested."],["negative","Double DQN gets worse with more training under the shaped reward: best 8% at 500k steps, 0% at 2M."],["negative","A 10× step cost did not help PPO (6%), though it stopped Double DQN's late decline."],["solver","Naive move-level A* left 28–30% of Boxoban unresolved; push-level A* with deadlock pruning solves all 550 test puzzles."],["mistake","A different game (PushWorld) was built first from the written plan; it was archived when the second game was confirmed as PushPush."],["perf","Several runs sharing the GPU were slower in total than one run at a time, and a CPU job alongside slowed GPU training 3×; runs were made sequential."]];
+$("neg").innerHTML=NEG.map(([t,s])=>`<li><span class="tag">${esc(t)}</span> ${esc(s)}</li>`).join("");
+$("built").textContent=`Page built ${D.updated||""} from results/ by scripts/build_site.py.`;
+
+/* ---------- curves ---------- */
+function chart(el,S,ymax,xmax){if(!el)return;const draw=()=>{const W=el.clientWidth,H=el.clientHeight,nw=W<520,m={l:40,r:nw?92:128,t:12,b:28};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const X=x=>m.l+iw*x/xmax,Y=y=>m.t+ih*(1-y/ymax);let g="";
+  for(const v of [0,ymax/2,ymax])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${Math.round(v*100)}%</text>`;
+  for(const v of [0,xmax/2,xmax])g+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${v>=1e6?(v/1e6)+"M":v?(v/1e3)+"k":"0"}</text>`;
+  const ends=[];for(const s of S){const pts=k=>s.steps.map((x,i)=>(s[k]||[])[i]==null?null:`${X(x).toFixed(1)},${Y(Math.min(ymax,s[k][i])).toFixed(1)}`).filter(Boolean).join(" ");
+    if((s.stoch||[]).length)g+=`<polyline points="${pts("stoch")}" fill="none" stroke="${s.color}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>`;
+    g+=`<polyline points="${pts("greedy")}" fill="none" stroke="${s.color}" stroke-width="${s.name==="PPO"?3:2.2}"/>`;
+    const li=s.greedy.length-1;if(li>=0)ends.push({y:Y(Math.min(ymax,s.greedy[li])),s,v:s.greedy[li]})}
+  ends.sort((a,b)=>a.y-b.y);const ys=[];ends.forEach((e,i)=>ys.push(i?Math.max(e.y,ys[i-1]+15):e.y));
+  const lim=m.t+ih+4;if(ys.length&&ys[ys.length-1]>lim){ys[ys.length-1]=lim;for(let i=ys.length-2;i>=0;i--)ys[i]=Math.min(ys[i],ys[i+1]-15)}
+  ends.forEach((e,i)=>{g+=`<text x="${W-m.r+6}" y="${ys[i]+4}" font-size="${nw?11:13}" fill="${e.s.color}">${esc(e.s.name)} ${pct(e.v)}</text>`});
+  el.innerHTML=`<svg role="img" aria-label="Validation success against training steps">${g}</svg>`};const ro=new ResizeObserver(draw);ro.observe(el)}
+chart($("cA"),D.curves_expA||[],0.5,2000000);
+chart($("cB1"),(D.curves_expB||{}).double_dqn||[],0.25,2000000);
+chart($("cB2"),(D.curves_expB||{}).ppo_tuned||[],0.5,2000000);
+chart($("c3"),(D.recipe||{}).ppo_tuned||[],0.5,1000000);
+chart($("c4"),(D.recipe||{}).double_dqn||[],0.5,1000000);
+}
+</script>
+</body>
+</html>

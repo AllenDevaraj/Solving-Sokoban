@@ -1,0 +1,10 @@
+start diag_per_weights_double_dqn_per_buffer_s0
+end   diag_per_weights_double_dqn_per_buffer_s0 ok after 30s
+{"elapsed_s": 30, "failed": []}
+start diag_per_weights_double_dqn_per_batch_s0
+end   diag_per_weights_double_dqn_per_batch_s0 ok after 30s
+{"elapsed_s": 30, "failed": []}
+start diag_per_weights_double_dqn_s0
+end   diag_per_weights_double_dqn_s0 ok after 30s
+{"elapsed_s": 30, "failed": []}
+PER_DONE

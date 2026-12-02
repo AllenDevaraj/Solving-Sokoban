@@ -1,0 +1,45 @@
+{
+  "args": {
+    "env": "pushworld",
+    "dataset": "v1",
+    "split": "test",
+    "budget": 50000,
+    "weight": 1.0,
+    "action_limit": 200,
+    "workers": 16
+  },
+  "summary": {
+    "in_range": {
+      "n": 360,
+      "success_rate": 0.9888888888888889,
+      "unresolved": 4,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0012,
+      "median_expanded": 48.0
+    },
+    "ALL": {
+      "n": 510,
+      "success_rate": 0.9764705882352941,
+      "unresolved": 12,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0016,
+      "median_expanded": 67.0
+    },
+    "larger": {
+      "n": 100,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0015,
+      "median_expanded": 64.5
+    },
+    "level1": {
+      "n": 50,
+      "success_rate": 0.84,
+      "unresolved": 8,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.04265,
+      "median_expanded": 1399.0
+    }
+  }
+}

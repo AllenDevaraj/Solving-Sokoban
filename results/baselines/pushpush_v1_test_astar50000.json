@@ -1,0 +1,37 @@
+{
+  "args": {
+    "env": "pushpush",
+    "dataset": "v1",
+    "split": "test",
+    "budget": 50000,
+    "weight": 1.0,
+    "action_limit": 120,
+    "workers": 8
+  },
+  "summary": {
+    "in_range": {
+      "n": 300,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0003,
+      "median_expanded": 42.0
+    },
+    "ALL": {
+      "n": 500,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0011,
+      "median_expanded": 142.0
+    },
+    "gen_large": {
+      "n": 200,
+      "success_rate": 1.0,
+      "unresolved": 0,
+      "mean_len_ratio_to_opt": 1.0,
+      "median_seconds": 0.0087,
+      "median_expanded": 927.5
+    }
+  }
+}

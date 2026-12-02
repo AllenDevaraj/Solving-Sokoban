@@ -1,0 +1,105 @@
+{
+ "run": "expA_sokoban_v2_dueling_double_dqn_s0",
+ "algo": "dueling_double_dqn",
+ "seed": 0,
+ "split": "test",
+ "checkpoint_step": 250000,
+ "val_success": 0.08333333333333333,
+ "greedy": {
+  "in_range": {
+   "n": 300,
+   "success_rate": 0.07
+  },
+  "gen_large": {
+   "n": 100,
+   "success_rate": 0.0
+  },
+  "boxoban_unfiltered": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_medium": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_hard": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "ALL": {
+   "n": 550,
+   "success_rate": 0.038181818181818185
+  }
+ },
+ "stochastic": {
+  "in_range": {
+   "n": 300,
+   "success_rate": 0.14333333333333334
+  },
+  "gen_large": {
+   "n": 100,
+   "success_rate": 0.0
+  },
+  "boxoban_unfiltered": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_medium": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "boxoban_hard": {
+   "n": 50,
+   "success_rate": 0.0
+  },
+  "ALL": {
+   "n": 550,
+   "success_rate": 0.07818181818181819
+  }
+ },
+ "greedy_summary": {
+  "n": 550,
+  "success_rate": 0.038181818181818185,
+  "timeout_rate": 0.9618181818181818,
+  "mean_steps_success": 6.0476190476190474,
+  "mean_pushes_success": 3.761904761904762,
+  "by_tier": {
+   "boxoban_hard": {
+    "n": 50,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "boxoban_medium": {
+    "n": 50,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "boxoban_unfiltered": {
+    "n": 50,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "gen_large": {
+    "n": 100,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "in_range": {
+    "n": 300,
+    "success_rate": 0.07,
+    "timeout_rate": 0.93,
+    "mean_steps_success": 6.0476190476190474,
+    "mean_pushes_success": 3.761904761904762
+   }
+  }
+ },
+ "seconds": 6.553199196001515
+}
