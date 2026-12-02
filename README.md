@@ -31,7 +31,32 @@ Same recipe for every method (box-count curriculum + random rotations/reflection
 * Most failures are loops on still-solvable puzzles, not dead ends (Double DQN: 89% of episodes, 76% no-op moves).
 * Per-run numbers: `results/expA_sokoban_v2_test_best.csv`, `results/expB_sokoban_v2_test_best.csv`;
   every decision and negative result: `LOG.md`.
-* Model checkpoints (`*.pt`, 13.8 GB) are not in git; they are kept locally under `results/*/checkpoints/`.
+* The 27 frozen checkpoints behind these numbers are a release download (see *Trained models* below);
+  the other checkpoints (13 GB of intermediate snapshots and preliminary runs) are not published.
+
+## Trained models
+
+[Release `v1.0-results`](https://github.com/AllenDevaraj/Solving-Sokoban/releases/tag/v1.0-results):
+`sokoban-checkpoints-v1.tar` (786 MB) holds the best-validation checkpoint of every Experiment A run
+(7 methods x 3 seeds, shaped reward) and Experiment B sparse-reward run (Double DQN, PPO x 3 seeds),
+plus `MODELS.csv` / `MODELS.json` listing each file's method, seed, reward, checkpoint step,
+validation and test success, and SHA-256. Built by `scripts/pack_checkpoints.py`.
+
+```bash
+# from the repository root: files land at results/<run>/checkpoints/best.pt
+curl -LO https://github.com/AllenDevaraj/Solving-Sokoban/releases/download/v1.0-results/sokoban-checkpoints-v1.tar
+tar -xf sokoban-checkpoints-v1.tar
+.venv/bin/python scripts/eval_test.py expA_sokoban_v2 --force     # re-runs the test evaluation
+```
+
+```python
+import sys, torch
+sys.path.insert(0, "scripts")
+from eval_test import load_agent  # rebuilds the agent from the config stored in the checkpoint
+
+agent, cfg, step, val = load_agent("results/expA_sokoban_v2_ppo_tuned_s0/checkpoints/best.pt", torch.device("cpu"))
+act = agent.policy_fn()           # greedy policy used for every reported number
+```
 
 **PushPush rules used here:** Sokoban layout and goal (every box on a target), but a
 pushed box slides until the next cell is a wall or another box. The player moves one

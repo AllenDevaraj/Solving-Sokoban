@@ -10,3 +10,6 @@ __pycache__/
 # model checkpoints (13.8 GB; kept locally, see README)
 *.pt
 checkpoints/
+
+# release bundles (uploaded as GitHub release assets, not committed)
+release/

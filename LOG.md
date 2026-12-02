@@ -390,3 +390,37 @@ Best greedy val (step of best) / final, Sokoban v2 val 300, curriculum + rotatio
   archive, all per-run metrics/evals/logs, LOG.md, final report. Excluded via .gitignore: .venv,
   caches, and all model checkpoints (*.pt, 13.8 GB; largest 56 MB). README gained a scope note and a
   final results table; pyproject description fixed (said PushWorld).
+
+## 2026-12-02 15:30 - Review of the teammate's PushWorld repo (Arvind-Balajee/pushworld) for salvage
+- Read-only review of a clone (81 commits, last 2026-12-01; MIT; CPU-only, Python 3.10). Separate
+  project on DeepMind PushWorld Level 0: DQN / Double DQN, discrete TD3-ST, NEAT, Eureka-style search.
+  Their result: 0/20 validation for every method (38 Level 0 runs, up to 200k steps); Double DQN
+  memorises small training sets (16/20) but not 60+; TD3-ST collapsed; NEAT below random; Eureka built
+  but never called a real LLM.
+- **Directly useful here:**
+  1. Their shaping potential is normalised so idling never earns more than the 0.01 step cost
+     (Phi in [-1, 0], beta = 1). Ours is not (idle nets +0.03 to +0.05), which is our leading
+     explanation for DQN dithering. Candidate follow-up: an "idle-safe" shaped reward arm for Double DQN.
+  2. Eureka safety: bounded formula DSL (never executed), interval-arithmetic bounds, and a cycle check
+     that rejects any reward positive around a loop of moves on toy puzzles; a hard pre-charged spend
+     cap. Ours runs Python in a sandbox, has no loop-farming check and only logs cost.
+  3. A size-agnostic global-pool (max + mean) head, built but never trained by them. Our heads flatten
+     the 10x10 feature map; relevant to the Experiment C collapse on larger rooms and Boxoban.
+- **Corroborating (cross-game) for the write-up:** most failures end on moves with no effect; DQN vs
+  Double DQN unresolved at 3 seeds; shaping did not help Double DQN (worse on all 3 seeds on their
+  20-puzzle task); without many puzzles and augmentation nothing generalises. Their "next steps" (far
+  more puzzles, rotations/reflections, global pooling) are what our recipe did for the first two.
+- Not reusable: their env adapter, PushWorld data, learners and infrastructure (game-specific or
+  duplicated by ours); TD3-ST and NEAT (negative results only).
+
+## 2026-12-02 15:45 - Checkpoint release prepared (upload pending GitHub CLI)
+- User chose a GitHub release for the important checkpoints (over Git LFS / Google Drive).
+  scripts/pack_checkpoints.py packed the 27 best-validation checkpoints of Experiment A and the B
+  sparse arm into release/sokoban-checkpoints-v1.tar (786 MB; repo-relative paths; MODELS.csv/json
+  with method, seed, reward, step, val/test success, SHA-256). Archive SHA-256 4a814f38...6c0f.
+  release/ is git-ignored. README gained a "Trained models" section pointing at release v1.0-results.
+- Not verified by loading the checkpoints (the NVIDIA driver crash makes any torch/CUDA call risky);
+  checksums tie each file to the run that produced the reported numbers.
+- 16:05: gh 2.106.0 installed to ~/.local/bin (checksum-verified; user logged in). Release
+  v1.0-results created on the public repo with sokoban-checkpoints-v1.tar and MODELS.csv; a fresh
+  download of the public asset matched SHA-256 4a814f38...6c0f.
