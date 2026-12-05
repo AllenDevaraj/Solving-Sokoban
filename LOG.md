@@ -424,3 +424,298 @@ Best greedy val (step of best) / final, Sokoban v2 val 300, curriculum + rotatio
 - 16:05: gh 2.106.0 installed to ~/.local/bin (checksum-verified; user logged in). Release
   v1.0-results created on the public repo with sokoban-checkpoints-v1.tar and MODELS.csv; a fresh
   download of the public asset matched SHA-256 4a814f38...6c0f.
+
+## 2026-12-04 23:42 - Nitpick self-check (requested by the admin session)
+- The machine was rebooted 2026-12-02 12:23 (uptime), after the 07:59 driver crash, so the "reboot
+  needed" note above is out of date. GPU use still waits for Allen's go-ahead.
+- Release check: PPO s0 and Double DQN s0 extracted from release/sokoban-checkpoints-v1.tar and
+  re-evaluated on the test split on CPU (CUDA hidden, never initialised). Every tier matched the reported
+  numbers exactly (in_range 0.4867 and 0.07). The other 25 checkpoints are tied to their runs by SHA-256.
+- Nit: MODELS.csv inside the tar has mtime 0; cosmetic, release not reissued.
+- Report: .nitpick/reports/2026-12-04-2342.md; ledger: .nitpick/ledger.md. Verdict ESCALATE (next steps
+  need the GPU or an API key).
+
+## 2026-12-05 00:20 - README scoped to the protocol after the admin's nitpick verdict (no GPU)
+- Admin verdict (the goat): ESCALATE confirmed; numbers reproduce (it recomputed every README mean and
+  interval); wording overclaims slightly. Saved in .nitpick/admin.md.
+- README changes: (a) "Same recipe for every method" now says what was tuned and where: both families on
+  1-box / 200k / seed 0 only, where Double DQN and PPO tied (0.22 vs 0.20); nothing tuned at 2M on
+  multi-box puzzles (epsilon schedule, n-step, reward scale never swept); gap = result for this protocol.
+  (b) Rainbow row gets a configuration note: C51 support [-10, 40] with 51 atoms (1.0 apart) against an
+  action-value gap of about 0.1 between a useful and a wasted move, plus noisy-net exploration.
+  (c) Datasets section now describes Sokoban v2 (550 test incl. boxoban_hard), not v1; 1,050 test
+  puzzles have proven optimal lengths (all 550 + 500 labelled solved). (d) No-op figure reconciled:
+  Double DQN seed 0 in-range is 0.7649 no-op moves and 0.8867 timeout-solvable; the "77%" in the entries
+  above is the same number (76.5%) rounded differently.
+- scripts/rainbow_toy_check.py: the tiny-puzzle Rainbow check from 2026-12-01 23:35. Its scratch copy was
+  lost in the reboot; recovered verbatim from the session transcript, plus a --quick smoke mode (ran on
+  CPU: corridor, hand reward, Double+Dueling+PER+C51, 2k steps -> 0.0, as expected). Full run not repeated.
+- scripts/ci_compare.py: t-interval over seeds vs seed+puzzle bootstrap vs pooled Wilson. Same conclusions
+  under all three; the bootstrap is bounded (Rainbow 0.0-5.6 instead of -4.7 to 9.1) but with 3 seeds it
+  understates seed variance; PPO's bootstrap interval is wider (42.7-53.3) because puzzle sampling counts.
+- Not changed: the project page still uses the old wording (its limits section already says Rainbow's
+  value range and exploration were untuned and PPO was still improving). Nothing committed.
+
+## 2026-12-05 08:05 - Rainbow 1-box configuration check prepared (GPU, waiting for a lease slot)
+- Allen's standing order (12-05, typed in the admin session; checked in its log): GPU jobs need no
+  per-job approval; keep the GPU busy. GPU use goes through the machine `lease` queue
+  (~/.claude/nitpick/RESOURCES.md); this project is "drl".
+- scripts/rainbow_1box_gpu.sh: 1-box diagnostic, 200k, seed 0, sparse reward, support [0, 1]:
+  (1) Rainbow, (2) Rainbow with epsilon instead of noisy nets, (3) Double DQN control. Prediction if C51
+  support + noisy nets are the cause: (1) weak, (2) learns; > 15% greedy val changes the README Rainbow row.
+- Runs beside opt2vla's real-time CPU chain under its allow-gpu: 2 cores (taskset 22,23, nice 19),
+  MemoryMax 4G (measured peak RSS 0.83 GB on a CPU probe + CUDA context estimate), checkpoints every 50k,
+  stops on deny-gpu.
+
+## 2026-12-05 08:25 - Rainbow 1-box check, first slot (07:59-08:11, GPU, beside opt2vla's CPU work)
+- **Prediction failed.** Rainbow, sparse reward, support [0, 1], 200k, seed 0: greedy val 0% at every eval
+  (25k steps apart), with noisy nets and with epsilon (noisy=false). So "C51 support width + noisy nets"
+  does not explain Rainbow's failure; the README note blaming support resolution needs softening.
+- Double DQN sparse control stopped at 75k for opt2vla's control block (0% so far; Double DQN with the
+  hand reward was 3% at 75k and 13% at 100k). The registry marks it failed (killed on purpose); it
+  resumes from its 50k checkpoint.
+- **New lead (from the training logs, not yet tested):** C51's output starts uniform (loss = ln 51 =
+  3.93 at the start) so its mean starts at the support midpoint, and it decays slowly: sparse 0.50 ->
+  0.38-0.44 at 200k while Double DQN's Q is ~0.045; hand 15 -> 9 at 200k (Experiment A: ~4 at 2M) while
+  Double+Dueling+PER (no C51) rises 0 -> 3.1. A large, slowly fading optimistic bias would favour
+  rarely tried actions (dithering). The tiny-puzzle runs where C51 worked used lr 5e-4 and target sync
+  250, versus 1e-4 and 2000 here.
+- Queued (allow-gpu slot, after lunar): finish the control; Double+Dueling+PER+C51 sparse at default
+  settings and at lr 5e-4 / target 250. Peak RSS of a GPU run measured 1.65 GB.
+
+## 2026-12-05 08:45 - Why C51 does not learn on the 1-box diagnostic (CPU probe of saved checkpoints)
+- scripts/c51_probe.py on 592 fixed states (1-box val starts + random-walk states), checkpoints 50k-200k:
+  * **The C51 output stays almost uniform.** Largest atom probability 0.025-0.055 (uniform 0.020); mass on
+    the 0 atom only 0.02-0.035 although nearly every sparse return is 0; mass on the 1 atom 0.000-0.006.
+    No pile-up at either edge, so the projection is not clipping badly (it also passes its unit tests:
+    mass conserved, mean preserved inside the support, terminal and clamped cases).
+  * **The falling training loss was mostly PER weights shrinking.** Unweighted cross-entropy (loss / mean
+    IS weight): 3.93 -> 3.33 over 200k (uniform = ln 51 = 3.93); the weighted loss fell to ~1.1.
+  * **The bias shrinks only by the n-step discount per target sync.** With sparse reward the only terminal
+    is success (time-outs bootstrap), so a never-solved state loses its initial mean (0.5 = support
+    midpoint) only by gamma^3 = 0.97 per target sync. 45k gradient updates / sync every 2,000 = 22 syncs
+    -> 0.97^22 = 0.51 of the bias left -> predicted mean ~0.26; measured 0.27-0.32 at 200k. Same story under
+    the hand reward (midpoint 15; 9 at 200k; ~4 at 2M, when the bias is finally gone).
+  * **Action gaps are lost under it.** Rainbow gap between best and second-best action ~0.001 (Double DQN
+    with the hand reward: 0.12 at 100k, 0.35 at 200k). Rainbow's greedy action agrees with the previous
+    checkpoint on only 36-45% of states (Double DQN hand 45%, so agreement alone is not diagnostic).
+- Reading: optimistic initialisation usually helps exploration, but here the bias is the same for all
+  actions and dwarfs the true action gaps, so greedy choices are close to arbitrary for the first ~1M
+  steps of a 2M run. Prediction for the queued run: C51 with target sync 250 (8x more syncs) and lr 5e-4
+  learns; C51 at default settings stays near uniform. Not tested yet.
+- 08:55: admin asked for a sync-only arm to separate the two knobs: C51 at sync 250 with the default lr
+  1e-4 added to the queued job (order: sync 250 + lr 5e-4, sync 250 only, Double DQN control, C51 default).
+  If the sync-only arm learns, the number of syncs is the cause; if only the lr 5e-4 arm learns, the
+  mechanism needs revising. README Rainbow note rewritten to the interim finding (support-resolution
+  explanation withdrawn; no "Rainbow fails" claim), pending the run.
+- **Mistake (08:25):** the CPU probe (scripts/c51_probe.py, 1 thread, nice 19, cores 20-21, ~1-2 min)
+  started at 08:11:55, during the first minutes of opt2vla's real-time MPC control block, and most likely
+  is the "extra niced process" that halved its planner rate and voided the control (redone 4 runs, slot
+  moved to ~09:05). Lesson: no CPU work at all, even short scripts, while another session's cpu-rt lease
+  is ACTIVE. Reported to opt2vla and the admin.
+
+## 2026-12-05 10:50 - C51 arms, second slot (10:27-10:38, GPU; also opt2vla's neighbour trial)
+- Neighbour trial (opt2vla): its planner ran 35/33/33 plans/s beside this job vs 36-37 alone, dips to 26,
+  2 of 3 runs fell -> no GPU job beside its MPC chain blocks; this project uses the gaps between blocks.
+- **sync 250 + lr 5e-4: did not run.** My error: the override `algo.lr=5e-4` is parsed by YAML as the string
+  "5e-4" (YAML 1.1 needs a dot), so Adam refused it. Fixed to 5.0e-4; failed run dir renamed
+  *.failed_yaml_lr_string.
+- **sync 250, lr 1e-4 (Double+Dueling+PER+C51, 1-step): 0% greedy val at every eval through 200k.** The
+  decay-per-sync model predicted the bias would be gone (190 syncs x gamma 0.99 -> ~0.07); the logged mean
+  stayed 0.41-0.56. Caveat: the logged q is the mean over a PER-sampled batch (skewed toward success
+  transitions); the fixed-state probe, which read lower before, is pending (needs a quiet CPU window).
+  Unweighted CE at 190k: 3.0 (default sync: 3.7; uniform 3.93). **Prediction failed; the sync-count
+  mechanism is withdrawn.** Revised (untested) reading: the C51 head fits its targets too slowly at lr 1e-4.
+- **C51 at default settings: 0-1%.**
+- **Double DQN control: resume crashed - a real bug.** torch.load(map_location=cuda) moved the CPU RNG state
+  (ByteTensor) to the GPU and torch.set_rng_state rejected it, so every resume of a GPU run failed
+  (earlier "preemptible" claims were untrue for GPU runs). Fixed in pushbench/training/train.py
+  (.cpu() before set_rng_state / set_rng_state_all); to be verified by the control's resume on GPU.
+  Its failed summary.json was renamed so the sweep resumes it.
+- README Rainbow note rewritten again: describes what was measured and ruled out, no mechanism claimed.
+- Queued for the next gap: C51 at lr 5e-4 with sync 250 and 2000, then the Double DQN control resume.
+  If C51 learns at lr 5e-4, the follow-up is Rainbow at lr 5e-4 on the Exp A protocol; if not, Rainbow is
+  written up as unresolved and GPU time moves to the idle-safe Double DQN arm.
+- 10:45 config audit (admin request, after the "5e-4"-as-string crash): scientific notation without a dot
+  appears only in comments; every past override in results/registry.jsonl is in decimal form (lr 0.00025,
+  0.0005, 0.001; ent_coef 0.001) and saved run configs hold floats, so no reported row used a misread
+  value. Silent path found elsewhere: DQNConfig/PPOConfig.from_dict drop unknown keys without warning;
+  every key in configs/algos, experiment algo sections and the 14 registry override keys is a real field,
+  so nothing was dropped.
+- **Rule slip (10:42):** that audit (a ~3 s one-core Python script) ran while opt2vla's cpu-rt lease was
+  ACTIVE. Reported to opt2vla and the admin. Now checking `lease status` before any command.
+- 10:55 correction to the audit above: there is no silent path. DQNConfig/PPOConfig.from_dict already raise
+  KeyError on unknown keys (only "type"/"name" exempt); I misread a partial grep. Added the missing test
+  (tests/test_agents_components.py::test_config_from_dict_rejects_unknown_keys); runs in the next gap.
+- 10:55 (opt2vla's CPU gap): new config test + projection tests pass (4/4). Fixed-state probe
+  (scripts/c51_probe.py) confirms the failed prediction: C51 sync 250 value mean 0.52 -> 0.285 at 200k
+  (decay model: ~0.07); default sync 0.49 -> 0.44 (model ~0.40). More syncs speed the decay only a little,
+  consistent with the online network not fitting its target between syncs. Largest atom probability
+  0.06 -> 0.10 (sync 250) vs 0.03 -> 0.04 (default); action gaps 0.0013-0.0024. Learning rate is the
+  remaining lever (queued arms).
+
+## 2026-12-05 11:15 - lr 5e-4 arms and the sparse control (GPU 11:00-11:12; opt2vla's 2nd neighbour trial: no)
+- opt2vla's second trial (16 planner threads): median held at 36 but dips to 25-27 and both runs fell;
+  today 4/4 of its runs fell beside a GPU job vs 1/5 alone. Final: no GPU job during its chain blocks.
+- 1-box diagnostic, sparse reward, support [0, 1], 200k, seed 0, greedy val (100 puzzles):
+  * C51 (Double+Dueling+PER+C51) lr 5e-4, sync 250: best 2% (100k), final 2%.
+  * C51 lr 5e-4, sync 2000: rising late: 1% (75k) -> 4% (125k) -> 6% (150k) -> 7% (175k), final 6%.
+  * **Double DQN control: 0% at every eval through 200k** (resumed from its 50k checkpoint on GPU: the
+    resume fix works).
+- **Consequence (my design error):** every sparse-reward arm since 08:00 (Rainbow, Rainbow+eps, C51 at
+  default / sync 250) ran in a setting where plain Double DQN also scores 0% at 200k, so their 0% says
+  nothing about C51 or Rainbow. The control should have run first. The one positive signal: C51 at lr 5e-4
+  (6-7%) beats the scalar control (0%) here. The informative test is the hand reward, where the scalar
+  learner (Double+Dueling+PER) reaches 15%: scripts/c51_hand_1box_gpu.sh (C51 at lr 1e-4 and 5e-4) runs
+  in the next gap.
+- Wording correction (admin): the control ran at lr 1e-4, so "C51 at lr 5e-4 beats the control" mixes
+  learner and learning rate; and 6/100 vs 0/100 from one seed is suggestive only. Not a finding.
+- **Rule slip (11:14):** a Python one-liner edit (~50 ms) and a bash dry-run ran during opt2vla's ACTIVE
+  lease. Every shell command now goes through `lease quiet || <cmd>`.
+
+## 2026-12-05 11:35 - Hand-reward arms (GPU 11:20-11:30): C51 is the component that fails
+- 1-box diagnostic, hand reward, 200k, seed 0, greedy val (100 puzzles), all Double+Dueling+PER (n=1):
+  * scalar, lr 1e-4 (reference, 2026-12-01): best 15% (125k), final 5%
+  * scalar, lr 5e-4: best 13% (100k), final 4%
+  * + C51 (support [-10, 40], 51 atoms), lr 1e-4: 0% until 1% at 200k
+  * + C51, lr 5e-4: 0% throughout
+- Adding C51 alone takes the same learner from 13-15% to 0-1% at both learning rates (single seed; same
+  as the toy check, where Double+Dueling+PER+C51 failed both toy puzzles under the hand reward). By the
+  decision rule set at 10:50, no Rainbow lr 5e-4 runs. Cause still open.
+- Admin check before the README row is final: C51 with the support fitted to the scalar learner's actual
+  Q range (atoms ~0.3 apart instead of 1.0): `FIT_SUPPORT=... scripts/c51_hand_1box_gpu.sh`, next gap.
+  If it learns: "C51 needs a support matched to the return scale"; if not, the row stands.
+- README Rainbow note rewritten to this result (cause open, fitted-support test pending, single seed).
+- Next GPU work after that: the idle-safe shaped reward for Double DQN (code first).
+- 11:40 (opt2vla's CPU gap): new tests pass (idle-safe reward + config keys + existing shaping tests, 6/6).
+  Scalar learner's Q on the 592 fixed 1-box states (diag_sokoban_1box_double_dueling_per_s0): percentiles
+  0/1/50/99/100 = -3.4/-0.3/1.9/7.2/9.8 (best.pt), -2.0/-0.1/3.3/11.9/16.4 (final.pt). Fitted C51 support for
+  the admin's check: [-2, 14] (51 atoms, 0.32 apart vs 1.0), clipping only the top 1%.
+- Idle-safe arm implemented: `shaping_gamma` option in PotentialShapedReward (1.0 = an idle move gets 0
+  shaping and nets -0.01; total shaping keeps its size; no longer exactly potential-based, adds at most
+  0.01 x remaining push distance as a per-step penalty). Chosen over normalising Phi to [-1, 0] (the
+  teammate's version), which would also shrink the total shaping 4-10x and mix two changes.
+  configs/experiments/expB_idlesafe_sokoban_v2.yaml, scripts/idlesafe_gpu.sh (resumable across gaps,
+  deadline via UNTIL).
+- Next laptop GPU gap ~12:30 (opt2vla's long block 11:47-12:30): fitted-support C51 arm, then idle-safe seeds.
+
+## 2026-12-05 12:30 - laptop GPU gap (12:28-~12:50) and Alpine
+- 12:29: fitted-support C51 arm started on the laptop GPU (1-box, hand reward, Double+Dueling+PER+C51,
+  support [-2, 14], 51 atoms, lr 1e-4, seed 0): `FIT_SUPPORT="[-2.0,14.0]" scripts/c51_hand_1box_gpu.sh`.
+- Alpine (the user's CU account, recipe from the lekiwi_lift project; ControlMaster connection opened by the
+  user at 07:18, BatchMode only): cluster/alpine/push.sh copied 22 MB (code, configs, datasets; no venv,
+  results, git) under a cpu-bg lease, which was then released. Setup job 36885816 (acompile, uv + Python 3.12 +
+  laptop's pinned packages incl. torch 2.11.0+cu128) and GPU job 36885817 (cluster/alpine/idlesafe.sbatch: one
+  rtx_pro_6000_2g.48gb slice, Exp B idle-safe Double DQN seeds 0-2 in parallel, 3 h wall, afterok on setup).
+  Both pending; the account's GPU caps are mostly held by other projects' jobs.
+- Rule set before any result: if a seed finishes on both the laptop and Alpine, keep the first to finish and
+  log the other as a duplicate. Once the Alpine job runs, the laptop stops its idle-safe run.
+- **12:31 fitted-support result: C51 still fails.** Support [-2, 14] (atoms 0.32 apart, fitted to the scalar
+  learner's measured Q range; config.yaml confirms value_range [-2.0, 14.0], distributional true, lr 1e-4):
+  greedy val 0% at every eval 0-200k (stochastic 1-7%), train success 5%. Same as the default support
+  ([-10, 40]: 0% until 1% at 200k). By the rule agreed with the admin, the README row stands: C51 is the
+  component that fails in this setup; it is not the coarse atom spacing. Cause still open. Single seed.
+- GPU released 12:31; opt2vla's retrain heads the queue, asked whether it is ready before taking the rest of
+  the gap for idle-safe seed 0 (queued behind it).
+- 12:33: the Alpine GPU job 36885817 started at 12:30:56 on a 2g.48gb MIG slice (RTX PRO 6000 Blackwell; torch
+  2.11.0+cu128, CUDA 12.8). All three idle-safe seeds were at 40k steps after ~2 min (~20k steps/min each, so
+  ~100 min per 2M run). By the rule above, the laptop does not run idle-safe; it never started (a first try
+  failed on a missing exec bit, a second was refused because opt2vla's retrain headed the gpu queue).
+- 12:33: opt2vla left the gpu queue (retrain has no clips yet and will go to Alpine). Laptop GPU: seeds 1-2 of
+  the decisive 1-box pair (scalar Double+Dueling+PER vs + C51, hand reward, lr 1e-4), run seed by seed so a
+  cut-off still leaves matched pairs: `PAIR=1 SEEDS="1 2" scripts/c51_hand_1box_gpu.sh`.
+
+## 2026-12-05 12:50 - Admin verdict PIVOT (12:37 sweep): Rainbow diagnosis frozen, README corrected, DQN re-tune
+- Verdict checked against the artifacts before acting:
+  1. Correct: the 12-01 ablation (LOG above, 2026-12-01 23:05 and 23:35 entries) has Rainbow at 0-1% with
+     noisy nets, C51 or 3-step returns removed, and 0% without PER or without dueling. Today's runs show only
+     that adding C51 is enough to break Double+Dueling+PER; they do not show C51 is why Rainbow fails. The
+     README said "Rainbow's row reflects its C51 value head failing": an overclaim, now rewritten ("Rainbow
+     failed in this setup, cause not isolated"; C51-breaks-the-scalar-learner reported separately, with a
+     best/final/seeds table).
+  2. Correct: "best 15%" is the best of 9 evals (final 5%); scalar seed 1 is best = final = 5%. Component
+     claims held until the pair has 3 seeds (seeds 1-2 finish ~12:50; already running when the verdict came).
+  3. Correct: shaping_gamma 1 adds exactly 0.01 x remaining push distance per step (I wrote "at most").
+     README fixed, and it now cites the 1M screen: step_cost 0.1 gave Double DQN no better peak (5.7 vs
+     7.0%) but removed the late decline (final 4.2 vs 0.5%). Alpine idle-safe seeds finish as planned;
+     expected outcome stated in advance: likely unclear (n=3, overlapping sparse-vs-shaped intervals).
+- Pattern check (mine): today 13 laptop GPU runs (49 GPU-min) + ~4.5 h of my time were one idea family
+  (Rainbow/C51); 6 of those runs (the sparse arms) were uninformative by design error. Rainbow is 1 of 7
+  rows and already caveated, so further diagnosis has low value for the benchmark. Frozen.
+- **Next laptop GPU work: matched 2M re-tune of Double DQN** (chosen over a 5M PPO extension, because it tests
+  the stated caveat directly: DQN was never tuned at 2M multi-box; more PPO steps would not say whether DQN
+  was under-tuned). `scripts/retune_ddqn_gpu.sh`. Rule fixed now, before any run:
+  * Stage 1, validation only, seed 0, Exp A protocol: n_step 3 / eps_fraction 0.5 (default 0.2) / both.
+    The Exp A Double DQN seed-0 run is the default arm. Winner = highest best val (Exp A's best.pt rule),
+    ties to higher final val.
+  * Stage 2: the winner on fresh seeds 1-3 (the selection seed is not reused), best.pt tested once on the
+    300 in-range test puzzles.
+  * Mean in-range test >= 28% (closes half of the 39.6-point gap to PPO's 47.8%): most of the gap is
+    protocol, headline changes; <= 14%: the gap survives a matched re-tune of these two knobs; between:
+    partly protocol. Asymmetry recorded: this gives Double DQN 3 extra configs at 2M while PPO was tuned
+    only at 1-box/200k, which favours DQN, the conservative direction for this question.
+  * Runs split across opt2vla's gaps save replay in checkpoints (train.save_replay=true) for an exact resume.
+- After that: PushPush (zero runs on the README's stated second question; configs/experiments/expA_pushpush_v1.yaml
+  is ready), on Alpine when a slice is free.
+- Outside help: web search for Sokoban/Boxoban DQN settings found nothing specific; Hernandez-Garcia &
+  Sutton 2019 (arXiv 1901.07510) show n-step length and target update frequency matter for DQN, consistent
+  with the two knobs chosen. The independent critic's review (via the admin) supplied the outside view.
+- **12:48 three-seed pair done (last C51-family runs; family now frozen).** 1-box, shaped reward, lr 1e-4,
+  200k, greedy val on 100 puzzles, best / final / training success:
+  * Double+Dueling+PER: s0 15/5/14.9%, s1 5/5/12.3%, s2 7/4/13.4% (best 7% at 175k)
+  * + C51 [-10, 40]: s0 1/1/3.3%, s1 0/0/2.3%, s2 1/1/2.6%
+  Scalar ahead on every seed and every measure (final +4, +5, +3 points; training success 12-15% vs 2-3%
+  over ~1,700 episodes per run). "C51 alone breaks this learner on the 1-box diagnostic" now holds at n=3;
+  it still does not explain Rainbow (Rainbow minus C51 also fails, 12-01). README table updated.
+  GPU released 12:47; nothing started before opt2vla's 13:00 block.
+- 13:13 re-tune stage 1 started on the laptop GPU (opt2vla's gap 13:13 to >= 13:45): arm n3 first
+  (config.yaml confirms n_step 3, eps_fraction 0.2, save_replay true, checkpoint every 200k), ~1.7k sps;
+  hard stop 13:40, later arms resume in the next gap.
+- 13:38 laptop slot ended (stopped for opt2vla's 13:45-14:19 block; GPU released, no trainer left). Arm n3 reached
+  ~1.95M; last checkpoint 1.8M with replay (latest.pt 183 MB), resumes in the next gap. Its val curve (full val
+  set, every 50k) rises late instead of peaking early: <1% to 550k, 3-6% by 1M, best 10% at 1.65M, 5% at 1.9M.
+  Selection waits for all arms at 2M (rule in LOG 12:50).
+
+## 2026-12-05 13:40 - Exp B idle-safe finished on Alpine (job 36885817, 49 min, 13:20); PushPush queued
+- Double DQN, Sokoban v2, 2M, greedy val (300 puzzles), best (step) / final, 3 seeds:
+  * shaped (Exp A):      9.3% (1.85M) / 6.0%,  7.0% (200k) / 4.3%,  10.3% (200k) / 5.0%  -> mean 8.9 / 5.1
+  * idle-safe (Exp B):  10.7% (200k) / 8.7%,  9.7% (200k) / 9.0%,   9.7% (200k) / 9.3%  -> mean 10.0 / 9.0
+  * sparse (Exp B):     13.7% (1.75M) / 11.3%, 11.0% (2M) / 11.0%, 17.7% (2M) / 17.7%  -> mean 14.1 / 13.3
+- Reading (validation only; test pending): removing the idle reward stops the late decline (final 9.0 vs
+  5.1) but does not raise the peak (10.0 vs 8.9), and every seed still peaks at 200k. The same pattern as the
+  12-01 step_cost 0.1 screen. Sparse stays ahead. So the idle reward explains the decline, not the low level.
+  best.pt is the 200k checkpoint on all three seeds, so the test numbers will reflect the 200k policy.
+- Test evaluation: Alpine CPU job 36889347 (scripts/eval_test.py expB_idlesafe_sokoban_v2).
+- PushPush Exp A (tuned PPO + Double DQN, 3 seeds, then test eval): Alpine job 36889344 on the slot idle-safe
+  freed (admin agreed drl keeps one 2g.48gb slot; re-tune stage 2 queues behind it, no second slot).
+
+## 2026-12-05 14:25 - Idle-safe test result; PushPush PPO done; re-tune resumed
+- Idle-safe test (Alpine CPU job 36889347; best.pt = 200k on all seeds), greedy in-range (300 puzzles):
+  9.0 / 11.7 / 12.3% -> **11.0 ± 4.4%** (t, n=3), vs shaped 8.2 ± 3.9% and sparse 14.2 ± 7.0%. All overlap:
+  no clear effect, as predicted at 12:50. Boxoban and gen_large 0% on every seed. Results pulled to the laptop
+  (cluster/alpine/pull.sh, 63 MB per run, no resume checkpoints). README idle-safe bullet updated.
+- PushPush Exp A (Alpine job 36889344, since 13:39): tuned PPO seeds 0-2 finished in ~22 min each, final val
+  49.7 / 49.7 / 50.3% (interim, validation). Double DQN seeds at 1.15M, val 4.0-7.7%. The PPO-over-DQN gap
+  looks similar on the second game. Test evaluation runs in the same job after training.
+- Re-tune stage 1 resumed 14:18 on the laptop GPU: arm n3 from its 1.8M checkpoint, replay restored
+  ("replay_restored": true), then eps05 and n3_eps05; safety stop 15:12.
+
+## 2026-12-05 15:30 - Re-tune stage 1 result; PushPush Exp A test result; stage 2 started
+- **Re-tune stage 1** (Double DQN, Sokoban v2, Exp A protocol, seed 0, greedy val on 300 puzzles), best (step) / final:
+  * default (Exp A s0):  9.33% (1.85M) / 6.0%
+  * n3 (n_step 3):      10.0% (1.65M) / 4.3%   (resumed once at 1.8M with replay restored)
+  * eps05 (eps 0.5):    11.0% (1.65M) / 8.3%
+  * n3_eps05:            6.0% (1.95M) / 5.3%
+  Winner by the 12:50 rule (highest best val): **eps05**. The margin over the default is 5 of 300 puzzles,
+  within selection noise; logged as such. Both new single knobs moved the peak late (1.65M), unlike the
+  default's seeds 1-2 (200k).
+- **Stage 2** started 15:25 on the laptop GPU (opt2vla: no chain before ~15:17+, exact start promised):
+  eps05 on fresh seeds 1-3, safety stop 16:55. Not on Alpine: per the user via the admin, Alpine priority is
+  h12 first, likiwi second; likiwi has jobs pending.
+- **PushPush Exp A** (Alpine job 36889344, 59 min, then test eval; 300 in-range + 200 gen_large test puzzles),
+  greedy test success, t-interval over 3 seeds:
+  * tuned PPO:  in-range 48.3 / 52.0 / 51.7% -> **50.7 ± 5.0%**; gen_large 1.5 ± 1.2%
+  * Double DQN: in-range  8.3 /  6.0 / 10.7% -> **8.3 ± 5.8%**;  gen_large 0%
+  Same picture as Sokoban (PPO 47.8 ± 2.5 vs Double DQN 8.2 ± 3.9): the algorithm gap holds on the second game.
+  The other methods (DQN, Dueling, PER, Rainbow) and the sparse arm were not run on PushPush. Results pulled to
+  the laptop.
