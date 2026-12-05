@@ -93,6 +93,14 @@ def test_double_dqn_target_uses_online_argmax_and_target_value(double, expected_
 
 
 # ----------------------------------------------------------------------------- C51
+@pytest.mark.parametrize("cfg_cls", [DQNConfig, PPOConfig])
+def test_config_from_dict_rejects_unknown_keys(cfg_cls):
+    # a misspelled key must fail loudly, never fall back to the default
+    with pytest.raises(KeyError, match="learning_rate"):
+        cfg_cls.from_dict({"type": "x", "name": "y", "learning_rate": 1e-3})
+    assert cfg_cls.from_dict({"type": "x", "name": "y", "lr": 1e-3}).lr == 1e-3
+
+
 def test_categorical_projection_hand_cases():
     support = torch.tensor([0.0, 1.0, 2.0])
     p = torch.tensor([[0.0, 1.0, 0.0], [0.0, 1.0, 0.0], [0.2, 0.3, 0.5]])
