@@ -71,6 +71,8 @@ def main(argv=None):
     ap.add_argument("--split", default="test")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--seeds", type=int, nargs="*", default=None,
+                    help="only these seeds (e.g. a re-tune's test seeds; selection seeds stay validation-only)")
     a = ap.parse_args(argv)
     device = torch.device(a.device)
     torch.set_num_threads(4)
@@ -80,6 +82,8 @@ def main(argv=None):
         run = Path(d)
         ck = run / "checkpoints" / "best.pt"
         if not m or not (run / "summary.json").exists() or not ck.exists():
+            continue
+        if a.seeds is not None and int(m.group(2)) not in a.seeds:
             continue
         out_json = run / f"{a.split}_best.json"
         if out_json.exists() and not a.force:
