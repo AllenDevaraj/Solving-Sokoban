@@ -719,3 +719,18 @@ Best greedy val (step of best) / final, Sokoban v2 val 300, curriculum + rotatio
   Same picture as Sokoban (PPO 47.8 ± 2.5 vs Double DQN 8.2 ± 3.9): the algorithm gap holds on the second game.
   The other methods (DQN, Dueling, PER, Rainbow) and the sparse arm were not run on PushPush. Results pulled to
   the laptop.
+- 15:35 local commits (the user's WhatsApp reply 15:22, "Local commits yes"; never push): 13466dca..d292eae2,
+  7 commits on main via the /commit plan (replayed in a throwaway worktree first). Comment clean-up before
+  committing: dated notes and session names removed from code comments, absolute home paths replaced
+  (c51_probe.py, idlesafe_gpu.sh), hand.py docstring corrected ("exactly" 0.01 x distance; the idle reward
+  explains the decline, not the level). Not committed: .nitpick/, wrapper logs, the running stage-2 run and
+  scripts/retune_ddqn_gpu.sh (executing; edits wait until it ends).
+- **Deviation logged:** the PushPush runs (12:50 plan, 13:39 submit) went against the user's 2026-12-01
+  decision to focus on Sokoban and drop PushPush training; I did not re-check that decision before queuing
+  them as Alpine filler. Asked the user (via the admin's WhatsApp batch) whether to keep or drop the results;
+  the public project page will not show them until the user answers. The README has them in an unpushed commit.
+- 15:45 (admin, taking responsibility for the suggestion): the user's 12-01 decision stands, no question sent.
+  PushPush results stay here only, as a dated note: **run as Alpine filler on 2026-12-05 against the 12-01
+  Sokoban-only call; not part of the benchmark** (tuned PPO 50.7 ± 5.0%, Double DQN 8.3 ± 5.8% test in-range;
+  run folders committed under results/expA_pushpush_v1_*). Removed from the README's results and kept off the
+  public page.

@@ -6,10 +6,10 @@ game; the question is whether algorithm and reward-design effects hold in both.
 Every run, including failures and negative results, is recorded: `LOG.md` (lab
 notebook) and `results/registry.jsonl` (one record per run attempt).
 
-**Scope as run:** the full comparison (7 methods, two reward designs) is on Sokoban (dataset `v2`).
-PushPush was trained with two methods only (tuned PPO and Double DQN, shaped reward; see *PushPush* below);
-the LLM reward-search arm (Eureka-style) is implemented and tested but was not run (needs an API key and
-spend approval).
+**Scope as run:** all training and results are on Sokoban (dataset `v2`). PushPush is fully
+implemented (env, generator, dataset, A* baseline) but is not part of the benchmark (a one-off filler run
+is noted in LOG.md, 2026-12-05); the LLM reward-search arm (Eureka-style) is implemented and tested but was
+not run (needs an API key and spend approval).
 
 ## Results (final, 2026-12-02)
 
@@ -84,21 +84,7 @@ gap as a result for this protocol, not a general ranking of the algorithms.
   every decision and negative result: `LOG.md`.
 * The 27 frozen checkpoints behind these numbers are a release download (see *Trained models* below);
   the other checkpoints (13 GB of intermediate snapshots and preliminary runs) are not published. The
-  2026-12-05 runs (idle-safe, PushPush, Double DQN re-tune) are not in the release yet.
-
-### PushPush (2026-12-05)
-
-Same protocol as Sokoban (curriculum + rotations, shaped reward, 2M steps, 3 seeds, best-validation
-checkpoint tested once), two methods only, trained on CU Alpine (`cluster/alpine/pushpush.sbatch`):
-
-| Method | Test in-range (300 unseen, 1-3 boxes) | Larger 10x10 rooms (200) |
-|---|---:|---:|
-| PPO (tuned) | **50.7 ± 5.0%** | 1.5 ± 1.2% |
-| Double DQN | 8.3 ± 5.8% | 0% |
-
-The gap between PPO and Double DQN on Sokoban (47.8% vs 8.2%) shows up again on the second game. DQN,
-Dueling, PER, Rainbow and the sparse reward were not run on PushPush. Per-run numbers:
-`results/expA_pushpush_v1_test_best.csv`.
+  2026-12-05 runs (idle-safe, Double DQN re-tune) are not in the release yet.
 
 ### Double DQN re-tune at 2M (running, 2026-12-05)
 
@@ -177,7 +163,7 @@ Datasets are committed as manifests under `datasets/`; rebuild (bit-identical) w
 | | train | val | test (tiers) |
 |---|---:|---:|---|
 | Sokoban `v2` (every result above) | 26,904 | 300 | 550: in_range 300, gen_large 100, boxoban_unfiltered 50, boxoban_medium 50, boxoban_hard 50 |
-| PushPush `v1` (trained: tuned PPO + Double DQN) | 15,659 | 300 | 500: in_range 300, gen_large 200 |
+| PushPush `v1` (built, not part of the benchmark) | 15,659 | 300 | 500: in_range 300, gen_large 200 |
 
 * Sokoban `v2` is `v1` plus the boxoban_hard tier: train, val and the first 500 test puzzles are
   byte-identical to `v1`.
