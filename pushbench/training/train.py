@@ -210,9 +210,11 @@ def rng_state() -> dict:
 def set_rng_state(d: dict) -> None:
     random.setstate(d["python"])
     np.random.set_state(d["numpy"])
-    torch.set_rng_state(d["torch"])
+    # RNG states must be CPU ByteTensors; torch.load(map_location="cuda") moves them to the GPU, which made
+    # every resume of a GPU run fail with "RNG state must be a torch.ByteTensor".
+    torch.set_rng_state(d["torch"].cpu())
     if d.get("cuda") is not None and torch.cuda.is_available():
-        torch.cuda.set_rng_state_all(d["cuda"])
+        torch.cuda.set_rng_state_all([s.cpu() for s in d["cuda"]])
 
 
 # ----------------------------------------------------------------------------- logging
