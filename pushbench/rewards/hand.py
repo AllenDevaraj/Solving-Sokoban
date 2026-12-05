@@ -84,10 +84,23 @@ class PushPushPotential:
 
 
 class PotentialShapedReward:
+    """``shaping_gamma`` (default: ``gamma``) is the discount inside the shaping term.
+
+    With the default, a move that changes nothing earns ``(1 - gamma) * (-Phi(s))`` of shaping, which
+    for gamma 0.99 and a few pushes left is +0.03 to +0.05, more than the 0.01 step cost, so idling
+    nets a small positive reward. In Experiment B, removing it stopped Double DQN's late decline but did not
+    raise its peak (LOG.md).
+    ``shaping_gamma=1.0`` ("idle-safe") makes that term exactly 0, so an idle move nets ``-step_cost``
+    and the total shaping keeps its size. The price: the shaping is no longer exactly potential-based
+    for a discounted learner; it adds ``(1 - gamma) * Phi(s')`` per step, a penalty of exactly
+    0.01 x (remaining push distance) that favours states close to the goal.
+    """
+
     def __init__(self, potential, gamma: float, success_bonus: float = 10.0, step_cost: float = 0.01,
-                 scale: float = 1.0, name: str = "hand"):
+                 scale: float = 1.0, name: str = "hand", shaping_gamma: float | None = None):
         self.potential = potential
         self.gamma = float(gamma)
+        self.shaping_gamma = self.gamma if shaping_gamma is None else float(shaping_gamma)
         self.success_bonus = float(success_bonus)
         self.step_cost = float(step_cost)
         self.scale = float(scale)
@@ -107,7 +120,7 @@ class PotentialShapedReward:
     def __call__(self, env, prev_state, next_state, event):
         phi_prev = self.phi(prev_state)
         phi_next = 0.0 if event.success else self.phi(next_state)
-        shaping = self.scale * (self.gamma * phi_next - phi_prev)
+        shaping = self.scale * (self.shaping_gamma * phi_next - phi_prev)
         success = self.success_bonus if event.success else 0.0
         r = success - self.step_cost + shaping
         return r, {"success": success, "step": -self.step_cost, "shaping": shaping}

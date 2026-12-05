@@ -30,6 +30,27 @@ def test_sokoban_potential_values():
     assert te and r == pytest.approx(10 - 0.01 + 0 + 1)
 
 
+def test_idle_safe_shaping_makes_idle_moves_cost_the_step():
+    # shaping_gamma=1: a move that changes nothing gets 0 shaping (nets -step_cost); pushes and the
+    # solve keep the same shaping size as the default hand reward
+    text = "########\n#@ $  .#\n########"
+    rf = make_reward("hand", "sokoban", gamma=0.97, shaping_gamma=1.0)
+    env = make_env("sokoban", [PuzzleSpec("c", "sokoban", "t", text)], obs_hw=OBS["sokoban"], max_steps=60,
+                   reward_fn=rf)
+    env.reset()
+    _, r, *_ = env.step(RIGHT)  # walk: potential unchanged
+    assert r == pytest.approx(-0.01)
+    _, r, *_ = env.step(RIGHT)  # push: potential -3 -> -2
+    assert r == pytest.approx(-0.01 + 1.0)
+    env.step(RIGHT)
+    _, r, te, _, _ = env.step(RIGHT)  # solved: phi(next) := 0
+    assert te and r == pytest.approx(10 - 0.01 + 1.0)
+    from pushbench.environments.base import LEFT
+    env.reset()
+    _, r, *_ = env.step(LEFT)  # bump into the wall: nothing changes
+    assert r == pytest.approx(-0.01)
+
+
 def test_assignment_uses_min_cost_matching():
     import itertools
 
