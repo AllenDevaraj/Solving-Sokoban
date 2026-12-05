@@ -1,0 +1,31 @@
+{
+  "python": "3.12.13",
+  "platform": "Linux-6.8.0-111-generic-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "cpu_count": 24,
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "cudnn": 91900,
+  "numpy": "2.5.5",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "argv": [
+    "/home/the2xman/Desktop/drl/pushbench/training/train.py",
+    "--config",
+    "configs/experiments/diag_sokoban_1box.yaml",
+    "--algo",
+    "double_dueling_per",
+    "--run-name",
+    "diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0",
+    "--override",
+    "train.seed=0",
+    "checkpoint.every=50000",
+    "train.device=cuda",
+    "algo.distributional=true",
+    "env.value_range=[-2.0,14.0]"
+  ],
+  "gymnasium": "1.4.0",
+  "git_commit": "04fbfe4780e7008aff8efc937dc002653042f499",
+  "num_parameters": 1780415,
+  "device": "cuda"
+}

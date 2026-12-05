@@ -1,0 +1,92 @@
+{
+  "status": "failed",
+  "error": "TypeError('RNG state must be a torch.ByteTensor')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/the2xman/Desktop/drl/pushbench/training/train.py\", line 667, in main\n    trainer = Trainer(cfg, resume=args.resume, use_tb=not args.no_tb)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/the2xman/Desktop/drl/pushbench/training/train.py\", line 366, in __init__\n    self._load(latest)\n  File \"/home/the2xman/Desktop/drl/pushbench/training/train.py\", line 422, in _load\n    set_rng_state(d[\"rng\"])\n  File \"/home/the2xman/Desktop/drl/pushbench/training/train.py\", line 213, in set_rng_state\n    torch.set_rng_state(d[\"torch\"])\n  File \"/home/the2xman/Desktop/drl/.venv/lib/python3.12/site-packages/torch/random.py\", line 19, in set_rng_state\n    default_generator.set_state(new_state)\nTypeError: RNG state must be a torch.ByteTensor\n",
+  "time": "2026-12-05 10:33:24",
+  "env_steps": 0,
+  "config": {
+    "run_name": "diag_sokoban_1box_double_dqn_sparse_s0",
+    "results_dir": "results",
+    "algo_preset": "double_dqn",
+    "algo": {
+      "type": "dqn",
+      "name": "double_dqn",
+      "double": true,
+      "dueling": false,
+      "prioritized": false,
+      "n_step": 1,
+      "distributional": false,
+      "noisy": false,
+      "gamma": 0.99,
+      "lr": 0.0001,
+      "adam_eps": 0.00015,
+      "batch_size": 64,
+      "buffer_size": 200000,
+      "learning_starts": 10000,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update": 2000,
+      "grad_clip": 10.0,
+      "eps_start": 1.0,
+      "eps_end": 0.05,
+      "eps_fraction": 0.2,
+      "conv_channels": [
+        64,
+        64,
+        64
+      ],
+      "hidden": 256,
+      "num_envs": 8
+    },
+    "env": {
+      "name": "sokoban",
+      "obs_hw": [
+        10,
+        10
+      ],
+      "max_steps": 120,
+      "reward": "sparse",
+      "reward_kwargs": {},
+      "value_range": [
+        0.0,
+        1.0
+      ],
+      "env_kwargs": {},
+      "train_puzzles": {
+        "dataset": "v1",
+        "split": "train",
+        "meta_filter": {
+          "n_boxes": [
+            1
+          ]
+        }
+      },
+      "eval_puzzles": {
+        "dataset": "v1",
+        "split": "val",
+        "meta_filter": {
+          "n_boxes": [
+            1
+          ]
+        }
+      }
+    },
+    "train": {
+      "total_steps": 200000,
+      "seed": 0,
+      "device": "cuda",
+      "log_every": 10000,
+      "save_replay": false
+    },
+    "eval": {
+      "every": 25000,
+      "action_limit": 120,
+      "batch": 100,
+      "max_puzzles": null
+    },
+    "checkpoint": {
+      "every": 50000
+    },
+    "experiment": "diag_sokoban_1box"
+  }
+}

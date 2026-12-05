@@ -1,0 +1,95 @@
+{
+  "status": "failed",
+  "error": "TypeError(\"'<=' not supported between instances of 'float' and 'str'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/the2xman/Desktop/drl/pushbench/training/train.py\", line 667, in main\n    trainer = Trainer(cfg, resume=args.resume, use_tb=not args.no_tb)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/the2xman/Desktop/drl/pushbench/training/train.py\", line 347, in __init__\n    self.agent = Agent(self.algo_cfg, obs_shape, self.vec.single_action_space.n, self.device,\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/the2xman/Desktop/drl/pushbench/agents/dqn.py\", line 122, in __init__\n    self.optimizer = torch.optim.Adam(self.online.parameters(), lr=cfg.lr, eps=cfg.adam_eps)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/the2xman/Desktop/drl/.venv/lib/python3.12/site-packages/torch/optim/adam.py\", line 58, in __init__\n    if not 0.0 <= lr:\n           ^^^^^^^^^\nTypeError: '<=' not supported between instances of 'float' and 'str'\n",
+  "time": "2026-12-05 10:27:37",
+  "env_steps": 0,
+  "config": {
+    "run_name": "diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0",
+    "results_dir": "results",
+    "algo_preset": "double_dueling_per",
+    "algo": {
+      "type": "dqn",
+      "name": "double_dueling_per",
+      "double": true,
+      "dueling": true,
+      "prioritized": true,
+      "per_weight_norm": "batch",
+      "n_step": 1,
+      "distributional": true,
+      "noisy": false,
+      "gamma": 0.99,
+      "lr": "5e-4",
+      "adam_eps": 0.00015,
+      "batch_size": 64,
+      "buffer_size": 200000,
+      "learning_starts": 10000,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "target_update": 250,
+      "grad_clip": 10.0,
+      "eps_start": 1.0,
+      "eps_end": 0.05,
+      "eps_fraction": 0.2,
+      "conv_channels": [
+        64,
+        64,
+        64
+      ],
+      "hidden": 256,
+      "num_envs": 8,
+      "per_alpha": 0.6,
+      "per_beta0": 0.4
+    },
+    "env": {
+      "name": "sokoban",
+      "obs_hw": [
+        10,
+        10
+      ],
+      "max_steps": 120,
+      "reward": "sparse",
+      "reward_kwargs": {},
+      "value_range": [
+        0.0,
+        1.0
+      ],
+      "env_kwargs": {},
+      "train_puzzles": {
+        "dataset": "v1",
+        "split": "train",
+        "meta_filter": {
+          "n_boxes": [
+            1
+          ]
+        }
+      },
+      "eval_puzzles": {
+        "dataset": "v1",
+        "split": "val",
+        "meta_filter": {
+          "n_boxes": [
+            1
+          ]
+        }
+      }
+    },
+    "train": {
+      "total_steps": 200000,
+      "seed": 0,
+      "device": "cuda",
+      "log_every": 10000,
+      "save_replay": false
+    },
+    "eval": {
+      "every": 25000,
+      "action_limit": 120,
+      "batch": 100,
+      "max_puzzles": null
+    },
+    "checkpoint": {
+      "every": 50000
+    },
+    "experiment": "diag_sokoban_1box"
+  }
+}

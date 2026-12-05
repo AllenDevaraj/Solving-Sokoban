@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/diag_sokoban_1box_double_dueling_per_hand_c51_s2",
+  "final_val_success": 0.01,
+  "best_val_success": 0.01,
+  "best_val_step": 200000,
+  "env_steps": 200000,
+  "grad_updates": 47501,
+  "wall_time": 221.14229305798654,
+  "eval_time": 2.370923284033779,
+  "sps": 904.3950717629452,
+  "episodes": 1690,
+  "train_success_rate": 0.02603550295857988,
+  "train_components_mean": {
+    "success": 0.2603550295857988,
+    "step": -1.1806863905325753,
+    "shaping": 4.7289112426035835
+  },
+  "final_eval": {
+    "n": 100,
+    "success_rate": 0.01,
+    "timeout_rate": 0.99,
+    "mean_steps_success": 6.0,
+    "mean_pushes_success": 4.0,
+    "success_rate_stochastic": 0.01
+  },
+  "best_eval": {
+    "n": 100,
+    "success_rate": 0.01,
+    "timeout_rate": 0.99,
+    "mean_steps_success": 6.0,
+    "mean_pushes_success": 4.0,
+    "success_rate_stochastic": 0.01
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.03
+    },
+    {
+      "env_steps": 25000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.01
+    },
+    {
+      "env_steps": 50000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.01
+    },
+    {
+      "env_steps": 75000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.01
+    },
+    {
+      "env_steps": 100000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.01
+    },
+    {
+      "env_steps": 125000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.01
+    },
+    {
+      "env_steps": 150000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.01
+    },
+    {
+      "env_steps": 175000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.0
+    },
+    {
+      "env_steps": 200000,
+      "success_rate": 0.01,
+      "success_rate_stochastic": 0.01
+    }
+  ],
+  "num_parameters": 1780415,
+  "max_gpu_mem_mb": 61.9443359375
+}

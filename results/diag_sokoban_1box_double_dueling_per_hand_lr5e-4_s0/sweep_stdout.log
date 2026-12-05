@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "run_dir": "/home/the2xman/Desktop/drl/results/diag_sokoban_1box_double_dueling_per_hand_lr5e-4_s0",
+  "final_val_success": 0.04,
+  "best_val_success": 0.13,
+  "best_val_step": 100000,
+  "env_steps": 200000,
+  "grad_updates": 47501,
+  "wall_time": 182.3112710250134,
+  "eval_time": 2.2062095870205667,
+  "sps": 1097.0248787995101,
+  "episodes": 1901,
+  "train_success_rate": 0.1804313519200421,
+  "train_components_mean": {
+    "success": 1.804313519200421,
+    "step": -1.0500631246712497,
+    "shaping": 4.640052603892697
+  },
+  "final_eval": {
+    "n": 100,
+    "success_rate": 0.04,
+    "timeout_rate": 0.96,
+    "mean_steps_success": 6.0,
+    "mean_pushes_success": 4.0,
+    "success_rate_stochastic": 0.13
+  },
+  "best_eval": {
+    "n": 100,
+    "success_rate": 0.13,
+    "timeout_rate": 0.87,
+    "mean_steps_success": 6.0,
+    "mean_pushes_success": 4.0,
+    "success_rate_stochastic": 0.18
+  },
+  "eval_curve": [
+    {
+      "env_steps": 0,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.03
+    },
+    {
+      "env_steps": 25000,
+      "success_rate": 0.0,
+      "success_rate_stochastic": 0.02
+    },
+    {
+      "env_steps": 50000,
+      "success_rate": 0.03,
+      "success_rate_stochastic": 0.1
+    },
+    {
+      "env_steps": 75000,
+      "success_rate": 0.11,
+      "success_rate_stochastic": 0.2
+    },
+    {
+      "env_steps": 100000,
+      "success_rate": 0.13,
+      "success_rate_stochastic": 0.18
+    },
+    {
+      "env_steps": 125000,
+      "success_rate": 0.07,
+      "success_rate_stochastic": 0.14
+    },
+    {
+      "env_steps": 150000,
+      "success_rate": 0.05,
+      "success_rate_stochastic": 0.14
+    },
+    {
+      "env_steps": 175000,
+      "success_rate": 0.04,
+      "success_rate_stochastic": 0.11
+    },
+    {
+      "env_steps": 200000,
+      "success_rate": 0.04,
+      "success_rate_stochastic": 0.13
+    }
+  ],
+  "num_parameters": 1716165,
+  "max_gpu_mem_mb": 60.6953125
+}

@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/the2xman/Desktop/drl/pushbench/training/train.py", line 680, in <module>
+    main()
+  File "/home/the2xman/Desktop/drl/pushbench/training/train.py", line 667, in main
+    trainer = Trainer(cfg, resume=args.resume, use_tb=not args.no_tb)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/the2xman/Desktop/drl/pushbench/training/train.py", line 347, in __init__
+    self.agent = Agent(self.algo_cfg, obs_shape, self.vec.single_action_space.n, self.device,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/the2xman/Desktop/drl/pushbench/agents/dqn.py", line 122, in __init__
+    self.optimizer = torch.optim.Adam(self.online.parameters(), lr=cfg.lr, eps=cfg.adam_eps)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/the2xman/Desktop/drl/.venv/lib/python3.12/site-packages/torch/optim/adam.py", line 58, in __init__
+    if not 0.0 <= lr:
+           ^^^^^^^^^
+TypeError: '<=' not supported between instances of 'float' and 'str'

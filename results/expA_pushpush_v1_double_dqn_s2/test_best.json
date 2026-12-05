@@ -1,0 +1,60 @@
+{
+ "run": "expA_pushpush_v1_double_dqn_s2",
+ "algo": "double_dqn",
+ "seed": 2,
+ "split": "test",
+ "checkpoint_step": 2000000,
+ "val_success": 0.10333333333333333,
+ "greedy": {
+  "in_range": {
+   "n": 300,
+   "success_rate": 0.10666666666666667
+  },
+  "gen_large": {
+   "n": 200,
+   "success_rate": 0.0
+  },
+  "ALL": {
+   "n": 500,
+   "success_rate": 0.064
+  }
+ },
+ "stochastic": {
+  "in_range": {
+   "n": 300,
+   "success_rate": 0.19666666666666666
+  },
+  "gen_large": {
+   "n": 200,
+   "success_rate": 0.0
+  },
+  "ALL": {
+   "n": 500,
+   "success_rate": 0.118
+  }
+ },
+ "greedy_summary": {
+  "n": 500,
+  "success_rate": 0.064,
+  "timeout_rate": 0.936,
+  "mean_steps_success": 5.15625,
+  "mean_pushes_success": 2.03125,
+  "by_tier": {
+   "gen_large": {
+    "n": 200,
+    "success_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_steps_success": NaN,
+    "mean_pushes_success": NaN
+   },
+   "in_range": {
+    "n": 300,
+    "success_rate": 0.10666666666666667,
+    "timeout_rate": 0.8933333333333333,
+    "mean_steps_success": 5.15625,
+    "mean_pushes_success": 2.03125
+   }
+  }
+ },
+ "seconds": 4.298619704088196
+}
