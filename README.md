@@ -21,9 +21,11 @@ over the 3 seed means.
 **What was tuned, and where.** Each family's hyperparameters were tuned on one diagnostic only: 1-box
 puzzles, 200k steps, seed 0. There Double DQN and PPO tied (final greedy val 0.22 vs 0.20). The recipe
 (curriculum + rotations) was screened with Double DQN and PPO at 1M steps. The DQN failure modes reported
-below (an early peak then decline, and looping) appear only at 2M steps on multi-box puzzles, and nothing
-was tuned in that regime (epsilon schedule, n-step returns and reward scale were never swept). Read the
-gap as a result for this protocol, not a general ranking of the algorithms.
+below (an early peak then decline, and looping) appear only at 2M steps on multi-box puzzles. A later
+matched re-tune in that regime (epsilon schedule and n-step returns, 3 configs, fresh test seeds; see
+*Double DQN re-tune* below) left Double DQN at 9.1 ± 5.3%, so the gap survives it; reward scale, learning
+rate and target sync were not swept at 2M. Read the gap as a result for this protocol, not a general
+ranking of the algorithms.
 
 | Method | Test in-range (300 unseen, 1-3 boxes) | 1 / 2 / 3 boxes | Boxoban (150) |
 |---|---:|---:|---:|
@@ -86,14 +88,16 @@ gap as a result for this protocol, not a general ranking of the algorithms.
   the other checkpoints (13 GB of intermediate snapshots and preliminary runs) are not published. The
   2026-12-05 runs (idle-safe, Double DQN re-tune) are not in the release yet.
 
-### Double DQN re-tune at 2M (running, 2026-12-05)
+### Double DQN re-tune at 2M (2026-12-05): the gap survives
 
 Tests whether the gap to PPO comes from Double DQN never being tuned at 2M multi-box. Thresholds and seeds
-were fixed before any run (LOG.md, 2026-12-05 12:50). Stage 1 (seed 0, validation only) picked the longer
-epsilon schedule (`eps_fraction` 0.5 instead of 0.2): best validation 11.0% vs 9.3% for the default, 10.0%
-for 3-step returns and 6.0% for both, a margin within selection noise. Stage 2 tests it on three fresh
-seeds; a mean of 28% or more on the in-range test would mean most of the gap is the protocol, 14% or less
-that the gap survives this re-tune.
+were fixed before any run (LOG.md, 2026-12-05 12:50): 28% or more on the in-range test would mean most of
+the gap is the protocol, 14% or less that it survives. Stage 1 (seed 0, validation only) picked the longer
+epsilon schedule (`eps_fraction` 0.5 instead of 0.2) over 3-step returns and both together (best validation
+11.0% vs 9.3% default, 10.0% and 6.0%; a margin within selection noise). On three fresh seeds it scores
+**9.1 ± 5.3%** on the in-range test (default Double DQN 8.2 ± 3.9%, PPO 47.8 ± 2.5%), so the gap survives a
+matched re-tune of these two knobs. A PPO re-tune was prepared but not run: with Double DQN under the bar,
+tuning PPO could only widen the gap. Per-run numbers: `results/expA_sokoban_v2_double_dqn_rt_test_best.csv`.
 
 ## Trained models
 

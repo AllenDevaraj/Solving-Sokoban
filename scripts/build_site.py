@@ -54,7 +54,7 @@ def experiment_table(prefix):
     rows = collections.defaultdict(list)
     for d in sorted(glob.glob(str(ROOT / "results" / f"{prefix}_*_s*"))):
         m = re.match(rf".*/{re.escape(prefix)}_(.+)_s(\d+)$", d)
-        if not m:
+        if not m or "_rt" in m.group(1):  # re-tune variants are reported separately
             continue
         f = Path(d) / "summary.json"
         if not f.exists():
@@ -77,7 +77,7 @@ def test_table(prefix, split="test"):
     for d in sorted(glob.glob(str(ROOT / "results" / f"{prefix}_*_s*"))):
         m = re.match(rf".*/{re.escape(prefix)}_(.+)_s(\d+)$", d)
         f = Path(d) / f"{split}_best.json"
-        if m and f.exists():
+        if m and "_rt" not in m.group(1) and f.exists():
             runs[m.group(1)].append((json.loads(f.read_text()), Path(d) / "eval" / f"{split}_best.jsonl"))
     out = []
     tval = {2: 12.706, 3: 4.303, 4: 3.182, 5: 2.776}

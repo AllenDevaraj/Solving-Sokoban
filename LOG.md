@@ -734,3 +734,37 @@ Best greedy val (step of best) / final, Sokoban v2 val 300, curriculum + rotatio
   Sokoban-only call; not part of the benchmark** (tuned PPO 50.7 ± 5.0%, Double DQN 8.3 ± 5.8% test in-range;
   run folders committed under results/expA_pushpush_v1_*). Removed from the README's results and kept off the
   public page.
+
+## 2026-12-05 15:55 - Next laptop job ready: matched PPO re-tune at 2M (rule fixed before any run)
+- Removes the asymmetry recorded at 12:50 (Double DQN got 3 extra configs at 2M, PPO none). Same budget and
+  rule as the DQN re-tune: `scripts/retune_ppo_gpu.sh`. Knobs are the PPO analogues of DQN's: exploration
+  (ent_coef 0.01 instead of the tuned 0.001) and credit-assignment horizon (gae_lambda 0.98 instead of 0.95,
+  the analogue of n-step returns).
+  * Stage 1, seed 0, validation only: ent01 / lam98 / ent01_lam98; default arm = Exp A PPO seed 0 (best val
+    47.7% at 2M). Winner = highest best val, ties to higher final.
+  * Stage 2: a new winner runs on fresh seeds 1-3, best.pt tested once; if the default wins, Exp A's PPO
+    seeds are the matched result.
+  * Reading: the headline compares the re-tuned PPO with the re-tuned Double DQN, each family with the same
+    extra budget.
+- Queued for the laptop GPU right behind DQN stage 2 (~9 min per PPO run). Not on Alpine (user's priority).
+- 15:50 DQN re-tune stage 2, seed 1 (eps05) done: best val 10.0% (200k) / final 8.7%. Paused at the seed boundary
+  (stop file, nothing killed) for opt2vla's requested 15-min quiet window; seeds 2-3 resume after it.
+
+## 2026-12-05 16:55 - Re-tune result: the gap survives; project closed
+- DQN re-tune stage 2 (eps_fraction 0.5, fresh seeds 1-3, Exp A protocol; laptop GPU 15:24-16:48 with a
+  15-min pause for opt2vla's bench), validation best (step) / final: s1 10.0% (200k) / 8.7%, s2 12.7% (1.9M) /
+  9.0%, s3 11.3% (200k) / 8.7%. Test once (best.pt, `scripts/eval_test.py expA_sokoban_v2_double_dqn_rt --seeds
+  1 2 3`; seed 0 stays validation-only): in-range 6.7 / 10.0 / 10.7% -> **9.1 ± 5.3%** (default Double DQN
+  8.2 ± 3.9%, PPO 47.8 ± 2.5%); sampled 16.1 ± 3.1%; gen_large and Boxoban 0%.
+- By the 12:50 rule (<= 14%): **the PPO-over-DQN gap survives a matched re-tune of epsilon schedule and
+  n-step returns.** The PPO re-tune (15:55 plan) was not run: with Double DQN under the bar, tuning PPO could
+  only widen the gap, so it cannot change the headline.
+- The user's priority (typed 16:47): drl only if meaningful work is possible within ~2 days, otherwise finish
+  enough to complete the project and stop. No remaining experiment would change a headline claim by Dec 7
+  (Eureka needs spend approval; more seeds would not separate the overlapping reward arms), so the project is
+  closed: final README, page and local commits; no further compute queued. Laptop GPU handed to lunar 16:48.
+- 16:58 project page republished (public, version 1796514676-6930): Rainbow wording corrected (cause not
+  isolated; C51 alone breaks the scalar learner), idle-safe and Double DQN re-tune rows added, tuning limitation
+  updated, PushPush described as not part of the benchmark, re-tune runs kept out of the Exp A tables
+  (scripts/build_site.py). Final local commits follow; nothing pushed. GitHub push and a release with the
+  2026-12-05 checkpoints are left to the user. **Project closed.**
