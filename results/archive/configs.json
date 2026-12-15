@@ -1,0 +1,10501 @@
+{
+ "diag_per_weights_double_dqn_per_batch_s0": {
+  "run_name": "diag_per_weights_double_dqn_per_batch_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn_per",
+   "double": true,
+   "dueling": false,
+   "prioritized": true,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4,
+   "per_weight_norm": "batch"
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 40000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 5000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 40000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 40000
+  },
+  "experiment": "diag_per_weights"
+ },
+ "diag_per_weights_double_dqn_per_buffer_s0": {
+  "run_name": "diag_per_weights_double_dqn_per_buffer_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn_per",
+   "double": true,
+   "dueling": false,
+   "prioritized": true,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4,
+   "per_weight_norm": "buffer"
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 40000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 5000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 40000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 40000
+  },
+  "experiment": "diag_per_weights"
+ },
+ "diag_per_weights_double_dqn_s0": {
+  "run_name": "diag_per_weights_double_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 40000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 5000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 40000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 40000
+  },
+  "experiment": "diag_per_weights"
+ },
+ "diag_sokoban_1box_double_dqn_bs128_s0": {
+  "run_name": "diag_sokoban_1box_double_dqn_bs128_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 128,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dqn_lr2.5e-4_s0": {
+  "run_name": "diag_sokoban_1box_double_dqn_lr2.5e-4_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.00025,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dqn_lr2.5e-4_tu1000_s0": {
+  "run_name": "diag_sokoban_1box_double_dqn_lr2.5e-4_tu1000_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.00025,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 1000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dqn_lr5e-4_s0": {
+  "run_name": "diag_sokoban_1box_double_dqn_lr5e-4_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0005,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dqn_s0": {
+  "run_name": "diag_sokoban_1box_double_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dqn_sparse_s0": {
+  "run_name": "diag_sokoban_1box_double_dqn_sparse_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    0.0,
+    1.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dqn_tf2_s0": {
+  "run_name": "diag_sokoban_1box_double_dqn_tf2_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 2,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dqn_tu1000_s0": {
+  "run_name": "diag_sokoban_1box_double_dqn_tu1000_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 1000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -2.0,
+    14.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_hand_c51_lr5e-4_s0": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_hand_c51_lr5e-4_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0005,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_hand_c51_s0": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_hand_c51_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_hand_c51_s1": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_hand_c51_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 1,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_hand_c51_s2": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_hand_c51_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 2,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_hand_lr5e-4_s0": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_hand_lr5e-4_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0005,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_s0": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_s1": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 1,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_s2": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 2,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0005,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 250,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    0.0,
+    1.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0.failed_yaml_lr_string": {},
+ "diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0005,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    0.0,
+    1.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_sparse_c51_s0": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_sparse_c51_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    0.0,
+    1.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0": {
+  "run_name": "diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 250,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    0.0,
+    1.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_ppo_ep8mb8_s0": {
+  "run_name": "diag_sokoban_1box_ppo_ep8mb8_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.00025,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.1,
+   "clip_vloss": true,
+   "ent_coef": 0.01,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_ppo_lr1e-3_ent001_s0": {
+  "run_name": "diag_sokoban_1box_ppo_lr1e-3_ent001_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 4,
+   "num_minibatches": 4,
+   "clip_coef": 0.1,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_ent001_s0": {
+  "run_name": "diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_ent001_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_s0": {
+  "run_name": "diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.01,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_ppo_lr1e-3_gn10_s0": {
+  "run_name": "diag_sokoban_1box_ppo_lr1e-3_gn10_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 4,
+   "num_minibatches": 4,
+   "clip_coef": 0.1,
+   "clip_vloss": true,
+   "ent_coef": 0.01,
+   "vf_coef": 0.5,
+   "max_grad_norm": 10.0,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_ppo_lr1e-3_s0": {
+  "run_name": "diag_sokoban_1box_ppo_lr1e-3_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 4,
+   "num_minibatches": 4,
+   "clip_coef": 0.1,
+   "clip_vloss": true,
+   "ent_coef": 0.01,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_ppo_s0": {
+  "run_name": "diag_sokoban_1box_ppo_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.00025,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 4,
+   "num_minibatches": 4,
+   "clip_coef": 0.1,
+   "clip_vloss": true,
+   "ent_coef": 0.01,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_rainbow_n1_s0": {
+  "run_name": "diag_sokoban_1box_rainbow_n1_s0",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cpu",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_rainbow_noc51_s0": {
+  "run_name": "diag_sokoban_1box_rainbow_noc51_s0",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 3,
+   "distributional": false,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cpu",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_rainbow_nodueling_s0": {
+  "run_name": "diag_sokoban_1box_rainbow_nodueling_s0",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": false,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 3,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_rainbow_nonoisy_s0": {
+  "run_name": "diag_sokoban_1box_rainbow_nonoisy_s0",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 3,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cpu",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_rainbow_noper_s0": {
+  "run_name": "diag_sokoban_1box_rainbow_noper_s0",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": false,
+   "per_weight_norm": "batch",
+   "n_step": 3,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_rainbow_s0": {
+  "run_name": "diag_sokoban_1box_rainbow_s0",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 3,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cpu",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 100000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_rainbow_sparse_eps_s0": {
+  "run_name": "diag_sokoban_1box_rainbow_sparse_eps_s0",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 3,
+   "distributional": true,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    0.0,
+    1.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "diag_sokoban_1box_rainbow_sparse_s0": {
+  "run_name": "diag_sokoban_1box_rainbow_sparse_s0",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 3,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    0.0,
+    1.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val",
+    "meta_filter": {
+     "n_boxes": [
+      1
+     ]
+    }
+   }
+  },
+  "train": {
+   "total_steps": 200000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "diag_sokoban_1box"
+ },
+ "expA_pushpush_v1_double_dqn_s0": {
+  "run_name": "expA_pushpush_v1_double_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "pushpush",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_pushpush_v1",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_pushpush_v1_double_dqn_s1": {
+  "run_name": "expA_pushpush_v1_double_dqn_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "pushpush",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_pushpush_v1",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_pushpush_v1_double_dqn_s2": {
+  "run_name": "expA_pushpush_v1_double_dqn_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "pushpush",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_pushpush_v1",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_pushpush_v1_ppo_tuned_s0": {
+  "run_name": "expA_pushpush_v1_ppo_tuned_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "pushpush",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_pushpush_v1",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_pushpush_v1_ppo_tuned_s1": {
+  "run_name": "expA_pushpush_v1_ppo_tuned_s1",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "pushpush",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_pushpush_v1",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_pushpush_v1_ppo_tuned_s2": {
+  "run_name": "expA_pushpush_v1_ppo_tuned_s2",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "pushpush",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_pushpush_v1",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_per_s0": {
+  "run_name": "expA_sokoban_v2_double_dqn_per_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn_per",
+   "double": true,
+   "dueling": false,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_per_s1": {
+  "run_name": "expA_sokoban_v2_double_dqn_per_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn_per",
+   "double": true,
+   "dueling": false,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_per_s2": {
+  "run_name": "expA_sokoban_v2_double_dqn_per_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dqn_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn_per",
+   "double": true,
+   "dueling": false,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_rt_eps05_s0": {
+  "run_name": "expA_sokoban_v2_double_dqn_rt_eps05_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.5,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": true
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_rt_eps05_s1": {
+  "run_name": "expA_sokoban_v2_double_dqn_rt_eps05_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.5,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": true
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_rt_eps05_s2": {
+  "run_name": "expA_sokoban_v2_double_dqn_rt_eps05_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.5,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": true
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_rt_eps05_s3": {
+  "run_name": "expA_sokoban_v2_double_dqn_rt_eps05_s3",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.5,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 3,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": true
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_rt_n3_eps05_s0": {
+  "run_name": "expA_sokoban_v2_double_dqn_rt_n3_eps05_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 3,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.5,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": true
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_rt_n3_s0": {
+  "run_name": "expA_sokoban_v2_double_dqn_rt_n3_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 3,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": true
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_s0": {
+  "run_name": "expA_sokoban_v2_double_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_s1": {
+  "run_name": "expA_sokoban_v2_double_dqn_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dqn_s2": {
+  "run_name": "expA_sokoban_v2_double_dqn_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dueling_per_s0": {
+  "run_name": "expA_sokoban_v2_double_dueling_per_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dueling_per_s1": {
+  "run_name": "expA_sokoban_v2_double_dueling_per_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_double_dueling_per_s2": {
+  "run_name": "expA_sokoban_v2_double_dueling_per_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_dqn_s0": {
+  "run_name": "expA_sokoban_v2_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dqn",
+   "double": false,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_dqn_s1": {
+  "run_name": "expA_sokoban_v2_dqn_s1",
+  "results_dir": "results",
+  "algo_preset": "dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dqn",
+   "double": false,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_dqn_s2": {
+  "run_name": "expA_sokoban_v2_dqn_s2",
+  "results_dir": "results",
+  "algo_preset": "dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dqn",
+   "double": false,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_dueling_double_dqn_s0": {
+  "run_name": "expA_sokoban_v2_dueling_double_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "dueling_double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dueling_double_dqn",
+   "double": true,
+   "dueling": true,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_dueling_double_dqn_s1": {
+  "run_name": "expA_sokoban_v2_dueling_double_dqn_s1",
+  "results_dir": "results",
+  "algo_preset": "dueling_double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dueling_double_dqn",
+   "double": true,
+   "dueling": true,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_dueling_double_dqn_s2": {
+  "run_name": "expA_sokoban_v2_dueling_double_dqn_s2",
+  "results_dir": "results",
+  "algo_preset": "dueling_double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dueling_double_dqn",
+   "double": true,
+   "dueling": true,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_ppo_tuned_s0": {
+  "run_name": "expA_sokoban_v2_ppo_tuned_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_ppo_tuned_s1": {
+  "run_name": "expA_sokoban_v2_ppo_tuned_s1",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_ppo_tuned_s2": {
+  "run_name": "expA_sokoban_v2_ppo_tuned_s2",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_rainbow_s0": {
+  "run_name": "expA_sokoban_v2_rainbow_s0",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 3,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_rainbow_s1": {
+  "run_name": "expA_sokoban_v2_rainbow_s1",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 3,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expA_sokoban_v2_rainbow_s2": {
+  "run_name": "expA_sokoban_v2_rainbow_s2",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "per_weight_norm": "batch",
+   "n_step": 3,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expA_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expB_idlesafe_sokoban_v2_double_dqn_s0": {
+  "run_name": "expB_idlesafe_sokoban_v2_double_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {
+    "shaping_gamma": 1.0
+   },
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expB_idlesafe_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expB_idlesafe_sokoban_v2_double_dqn_s1": {
+  "run_name": "expB_idlesafe_sokoban_v2_double_dqn_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {
+    "shaping_gamma": 1.0
+   },
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expB_idlesafe_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expB_idlesafe_sokoban_v2_double_dqn_s2": {
+  "run_name": "expB_idlesafe_sokoban_v2_double_dqn_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {
+    "shaping_gamma": 1.0
+   },
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "cuda",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 200000
+  },
+  "experiment": "expB_idlesafe_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expB_sokoban_v2_double_dqn_s0": {
+  "run_name": "expB_sokoban_v2_double_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expB_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expB_sokoban_v2_double_dqn_s1": {
+  "run_name": "expB_sokoban_v2_double_dqn_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expB_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expB_sokoban_v2_double_dqn_s2": {
+  "run_name": "expB_sokoban_v2_double_dqn_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expB_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expB_sokoban_v2_ppo_tuned_s0": {
+  "run_name": "expB_sokoban_v2_ppo_tuned_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expB_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expB_sokoban_v2_ppo_tuned_s1": {
+  "run_name": "expB_sokoban_v2_ppo_tuned_s1",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expB_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "expB_sokoban_v2_ppo_tuned_s2": {
+  "run_name": "expB_sokoban_v2_ppo_tuned_s2",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "sparse",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 50000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "expB_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "pilot_sokoban_v1_double_dqn_per_s0": {
+  "run_name": "pilot_sokoban_v1_double_dqn_per_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn_per",
+   "double": true,
+   "dueling": false,
+   "prioritized": true,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_double_dqn_per_s1": {
+  "run_name": "pilot_sokoban_v1_double_dqn_per_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn_per",
+   "double": true,
+   "dueling": false,
+   "prioritized": true,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_double_dqn_per_s2": {
+  "run_name": "pilot_sokoban_v1_double_dqn_per_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dqn_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn_per",
+   "double": true,
+   "dueling": false,
+   "prioritized": true,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_double_dqn_s0": {
+  "run_name": "pilot_sokoban_v1_double_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_double_dqn_s1": {
+  "run_name": "pilot_sokoban_v1_double_dqn_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_double_dqn_s2": {
+  "run_name": "pilot_sokoban_v1_double_dqn_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_double_dueling_per_s0": {
+  "run_name": "pilot_sokoban_v1_double_dueling_per_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_double_dueling_per_s1": {
+  "run_name": "pilot_sokoban_v1_double_dueling_per_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_double_dueling_per_s2": {
+  "run_name": "pilot_sokoban_v1_double_dueling_per_s2",
+  "results_dir": "results",
+  "algo_preset": "double_dueling_per",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dueling_per",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.6,
+   "per_beta0": 0.4
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_dqn_s0": {
+  "run_name": "pilot_sokoban_v1_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dqn",
+   "double": false,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_dqn_s1": {
+  "run_name": "pilot_sokoban_v1_dqn_s1",
+  "results_dir": "results",
+  "algo_preset": "dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dqn",
+   "double": false,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_dqn_s2": {
+  "run_name": "pilot_sokoban_v1_dqn_s2",
+  "results_dir": "results",
+  "algo_preset": "dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dqn",
+   "double": false,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_dueling_double_dqn_s0": {
+  "run_name": "pilot_sokoban_v1_dueling_double_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "dueling_double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dueling_double_dqn",
+   "double": true,
+   "dueling": true,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_dueling_double_dqn_s1": {
+  "run_name": "pilot_sokoban_v1_dueling_double_dqn_s1",
+  "results_dir": "results",
+  "algo_preset": "dueling_double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dueling_double_dqn",
+   "double": true,
+   "dueling": true,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_dueling_double_dqn_s2": {
+  "run_name": "pilot_sokoban_v1_dueling_double_dqn_s2",
+  "results_dir": "results",
+  "algo_preset": "dueling_double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "dueling_double_dqn",
+   "double": true,
+   "dueling": true,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_ppo_s0": {
+  "run_name": "pilot_sokoban_v1_ppo_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.00025,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 4,
+   "num_minibatches": 4,
+   "clip_coef": 0.1,
+   "clip_vloss": true,
+   "ent_coef": 0.01,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_ppo_s1": {
+  "run_name": "pilot_sokoban_v1_ppo_s1",
+  "results_dir": "results",
+  "algo_preset": "ppo",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.00025,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 4,
+   "num_minibatches": 4,
+   "clip_coef": 0.1,
+   "clip_vloss": true,
+   "ent_coef": 0.01,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_ppo_s2": {
+  "run_name": "pilot_sokoban_v1_ppo_s2",
+  "results_dir": "results",
+  "algo_preset": "ppo",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.00025,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 4,
+   "num_minibatches": 4,
+   "clip_coef": 0.1,
+   "clip_vloss": true,
+   "ent_coef": 0.01,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_rainbow_s0": {
+  "run_name": "pilot_sokoban_v1_rainbow_s0",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "n_step": 3,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_rainbow_s1": {
+  "run_name": "pilot_sokoban_v1_rainbow_s1",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "n_step": 3,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "pilot_sokoban_v1_rainbow_s2": {
+  "run_name": "pilot_sokoban_v1_rainbow_s2",
+  "results_dir": "results",
+  "algo_preset": "rainbow",
+  "algo": {
+   "type": "dqn",
+   "name": "rainbow",
+   "double": true,
+   "dueling": true,
+   "prioritized": true,
+   "n_step": 3,
+   "distributional": true,
+   "noisy": true,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8,
+   "per_alpha": 0.5,
+   "per_beta0": 0.4,
+   "n_atoms": 51,
+   "v_min": null,
+   "v_max": null,
+   "noisy_sigma0": 0.5
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v1",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v1",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 100000,
+   "seed": 2,
+   "device": "auto",
+   "log_every": 10000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 25000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 50000
+  },
+  "experiment": "pilot_sokoban_v1"
+ },
+ "probe_sokoban_v2_double_dqn_s0": {
+  "run_name": "probe_sokoban_v2_double_dqn_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "probe_sokoban_v2"
+ },
+ "probe_sokoban_v2_ppo_tuned_s0": {
+  "run_name": "probe_sokoban_v2_ppo_tuned_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   }
+  },
+  "train": {
+   "total_steps": 2000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "probe_sokoban_v2"
+ },
+ "recipe_screen_sokoban_v2_double_dqn_base_s0": {
+  "run_name": "recipe_screen_sokoban_v2_double_dqn_base_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_double_dqn_base_s1": {
+  "run_name": "recipe_screen_sokoban_v2_double_dqn_base_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_double_dqn_cur_s0": {
+  "run_name": "recipe_screen_sokoban_v2_double_dqn_cur_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_double_dqn_cur_s1": {
+  "run_name": "recipe_screen_sokoban_v2_double_dqn_cur_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_double_dqn_d4_s0": {
+  "run_name": "recipe_screen_sokoban_v2_double_dqn_d4_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_double_dqn_d4_s1": {
+  "run_name": "recipe_screen_sokoban_v2_double_dqn_d4_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_double_dqn_d4cur_s0": {
+  "run_name": "recipe_screen_sokoban_v2_double_dqn_d4cur_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_double_dqn_d4cur_s1": {
+  "run_name": "recipe_screen_sokoban_v2_double_dqn_d4cur_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_double_dqn_step_s0": {
+  "run_name": "recipe_screen_sokoban_v2_double_dqn_step_s0",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {
+    "step_cost": 0.1
+   },
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_double_dqn_step_s1": {
+  "run_name": "recipe_screen_sokoban_v2_double_dqn_step_s1",
+  "results_dir": "results",
+  "algo_preset": "double_dqn",
+  "algo": {
+   "type": "dqn",
+   "name": "double_dqn",
+   "double": true,
+   "dueling": false,
+   "prioritized": false,
+   "n_step": 1,
+   "distributional": false,
+   "noisy": false,
+   "gamma": 0.99,
+   "lr": 0.0001,
+   "adam_eps": 0.00015,
+   "batch_size": 64,
+   "buffer_size": 200000,
+   "learning_starts": 10000,
+   "train_freq": 4,
+   "gradient_steps": 1,
+   "target_update": 2000,
+   "grad_clip": 10.0,
+   "eps_start": 1.0,
+   "eps_end": 0.05,
+   "eps_fraction": 0.2,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256,
+   "num_envs": 8
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {
+    "step_cost": 0.1
+   },
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_ppo_tuned_base_s0": {
+  "run_name": "recipe_screen_sokoban_v2_ppo_tuned_base_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_ppo_tuned_base_s1": {
+  "run_name": "recipe_screen_sokoban_v2_ppo_tuned_base_s1",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_ppo_tuned_cur_s0": {
+  "run_name": "recipe_screen_sokoban_v2_ppo_tuned_cur_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_ppo_tuned_cur_s1": {
+  "run_name": "recipe_screen_sokoban_v2_ppo_tuned_cur_s1",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_ppo_tuned_d4_s0": {
+  "run_name": "recipe_screen_sokoban_v2_ppo_tuned_d4_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_ppo_tuned_d4_s1": {
+  "run_name": "recipe_screen_sokoban_v2_ppo_tuned_d4_s1",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_ppo_tuned_d4cur_s0": {
+  "run_name": "recipe_screen_sokoban_v2_ppo_tuned_d4cur_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_ppo_tuned_d4cur_s1": {
+  "run_name": "recipe_screen_sokoban_v2_ppo_tuned_d4cur_s1",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {},
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": true
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": true,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_ppo_tuned_step_s0": {
+  "run_name": "recipe_screen_sokoban_v2_ppo_tuned_step_s0",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {
+    "step_cost": 0.1
+   },
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 0,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ },
+ "recipe_screen_sokoban_v2_ppo_tuned_step_s1": {
+  "run_name": "recipe_screen_sokoban_v2_ppo_tuned_step_s1",
+  "results_dir": "results",
+  "algo_preset": "ppo_tuned",
+  "algo": {
+   "type": "ppo",
+   "name": "ppo_tuned",
+   "gamma": 0.99,
+   "gae_lambda": 0.95,
+   "lr": 0.001,
+   "adam_eps": 1e-05,
+   "anneal_lr": true,
+   "num_envs": 16,
+   "num_steps": 128,
+   "update_epochs": 8,
+   "num_minibatches": 8,
+   "clip_coef": 0.2,
+   "clip_vloss": true,
+   "ent_coef": 0.001,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5,
+   "norm_adv": true,
+   "target_kl": null,
+   "eval_sample": false,
+   "conv_channels": [
+    64,
+    64,
+    64
+   ],
+   "hidden": 256
+  },
+  "env": {
+   "name": "sokoban",
+   "obs_hw": [
+    10,
+    10
+   ],
+   "max_steps": 120,
+   "reward": "hand",
+   "reward_kwargs": {
+    "step_cost": 0.1
+   },
+   "value_range": [
+    -10.0,
+    40.0
+   ],
+   "env_kwargs": {},
+   "train_puzzles": {
+    "dataset": "v2",
+    "split": "train"
+   },
+   "eval_puzzles": {
+    "dataset": "v2",
+    "split": "val"
+   },
+   "augment_d4": false
+  },
+  "train": {
+   "total_steps": 1000000,
+   "seed": 1,
+   "device": "auto",
+   "log_every": 20000,
+   "save_replay": false
+  },
+  "eval": {
+   "every": 100000,
+   "action_limit": 120,
+   "batch": 100,
+   "max_puzzles": null
+  },
+  "checkpoint": {
+   "every": 500000
+  },
+  "experiment": "recipe_screen_sokoban_v2",
+  "curriculum": {
+   "enabled": false,
+   "key": "n_boxes",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "threshold": 0.5,
+   "window": 200
+  }
+ }
+}

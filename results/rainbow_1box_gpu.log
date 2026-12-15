@@ -1,0 +1,70 @@
+GRANTED gpu to drl. Release it the moment the job ends: lease release gpu drl
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos rainbow --tag _sparse --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda
+start diag_sokoban_1box_rainbow_sparse_s0
+end   diag_sokoban_1box_rainbow_sparse_s0 ok after 280s
+{"elapsed_s": 280, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos rainbow --tag _sparse_eps --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda algo.noisy=false
+start diag_sokoban_1box_rainbow_sparse_eps_s0
+end   diag_sokoban_1box_rainbow_sparse_eps_s0 ok after 220s
+{"elapsed_s": 220, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dqn --tag _sparse --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda
+start diag_sokoban_1box_double_dqn_sparse_s0
+end   diag_sokoban_1box_double_dqn_sparse_s0 FAILED exit -15 after 60s
+{"elapsed_s": 60, "failed": ["diag_sokoban_1box_double_dqn_sparse_s0"]}
+RAINBOW_1BOX_DONE
+released gpu.
+NEXT in the gpu queue: lunar (night15: baseline+spectrum 20 min, self-training 2.8 h, checks 20 min, +1.5 h test search if s1 clears (~5 h, 6.3 GB VRAM)). Tell them now with SendMessage to "lunar", and tell the admin ("the goat").
+GRANTED gpu to drl. Release it the moment the job ends: lease release gpu drl
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dueling_per --tag _sparse_c51_fast --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda algo.distributional=true algo.lr=5e-4 algo.target_update=250
+start diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0
+end   diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0 FAILED exit 1 after 5s
+{"elapsed_s": 5, "failed": ["diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0"]}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dueling_per --tag _sparse_c51_sync250 --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda algo.distributional=true algo.target_update=250
+start diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0
+end   diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0 ok after 335s
+{"elapsed_s": 335, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos rainbow --tag _sparse --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda
+skip diag_sokoban_1box_rainbow_sparse_s0 (done)
+{"elapsed_s": 0, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos rainbow --tag _sparse_eps --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda algo.noisy=false
+skip diag_sokoban_1box_rainbow_sparse_eps_s0 (done)
+{"elapsed_s": 0, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dqn --tag _sparse --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda
+start diag_sokoban_1box_double_dqn_sparse_s0
+end   diag_sokoban_1box_double_dqn_sparse_s0 FAILED exit 1 after 10s
+{"elapsed_s": 10, "failed": ["diag_sokoban_1box_double_dqn_sparse_s0"]}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dueling_per --tag _sparse_c51 --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda algo.distributional=true
+start diag_sokoban_1box_double_dueling_per_sparse_c51_s0
+end   diag_sokoban_1box_double_dueling_per_sparse_c51_s0 ok after 385s
+{"elapsed_s": 385, "failed": []}
+RAINBOW_1BOX_DONE
+released gpu.
+NEXT in the gpu queue: opt2vla (h12 Q4 grasp-policy retrain on the new teacher clips (G8 or G9 recipe, 15 M steps, ~75 min, 13 GB host RAM, 1 core, checkpoints every 5 M); ready when the chain window's clips exist, about 11:30). Tell them now with SendMessage to "opt2vla", and tell the admin ("the goat").
+GRANTED gpu to drl. Release it the moment the job ends: lease release gpu drl
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dueling_per --tag _sparse_c51_fast --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda algo.distributional=true algo.lr=5.0e-4 algo.target_update=250
+start diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0
+end   diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0 ok after 365s
+{"elapsed_s": 365, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dueling_per --tag _sparse_c51_sync250 --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda algo.distributional=true algo.target_update=250
+skip diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0 (done)
+{"elapsed_s": 0, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dueling_per --tag _sparse_c51_lr5e-4 --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda algo.distributional=true algo.lr=5.0e-4
+start diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0
+end   diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0 ok after 250s
+{"elapsed_s": 250, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos rainbow --tag _sparse --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda
+skip diag_sokoban_1box_rainbow_sparse_s0 (done)
+{"elapsed_s": 0, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos rainbow --tag _sparse_eps --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda algo.noisy=false
+skip diag_sokoban_1box_rainbow_sparse_eps_s0 (done)
+{"elapsed_s": 0, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dqn --tag _sparse --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda
+start diag_sokoban_1box_double_dqn_sparse_s0
+end   diag_sokoban_1box_double_dqn_sparse_s0 ok after 115s
+{"elapsed_s": 115, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dueling_per --tag _sparse_c51 --override env.reward=sparse env.value_range=[0.0,1.0] checkpoint.every=50000 train.device=cuda algo.distributional=true
+skip diag_sokoban_1box_double_dueling_per_sparse_c51_s0 (done)
+{"elapsed_s": 0, "failed": []}
+RAINBOW_1BOX_DONE
+released gpu.
+NEXT in the gpu queue: opt2vla (h12 Q4 grasp-policy retrain on the new teacher clips (G8 or G9 recipe, 15 M steps, ~75 min, 13 GB host RAM, 1 core, checkpoints every 5 M); ready when the chain window's clips exist, about 11:30). Tell them now with SendMessage to "opt2vla", and tell the admin ("the goat").

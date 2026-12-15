@@ -1,0 +1,13 @@
+{
+  "puzzle_id": "sok-train-000124",
+  "dataset": "sokoban/v2",
+  "split": "train",
+  "text": "########\n##  .  #\n##@$ .$#\n### ## #\n###    #\n###$   #\n###  #.#\n########",
+  "n_boxes": 3,
+  "size": [
+    8,
+    8
+  ],
+  "optimal_moves": 20,
+  "verified_solution": "RRURRDDDDLLDLUUUULUR"
+}

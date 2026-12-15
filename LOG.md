@@ -768,3 +768,12 @@ Best greedy val (step of best) / final, Sokoban v2 val 300, curriculum + rotatio
   updated, PushPush described as not part of the benchmark, re-tune runs kept out of the Exp A tables
   (scripts/build_site.py). Final local commits follow; nothing pushed. GitHub push and a release with the
   2026-12-05 checkpoints are left to the user. **Project closed.**
+
+## 2026-12-07 13:45 - Disk cleanup: periodic and resume checkpoints deleted
+- The laptop disk was at 97%. On the user's instruction (typed in the admin session 2026-12-07: "keep the best ones ig
+  and convert everything else to data and delete old models") I deleted 449 checkpoint files (14.07 GB): every
+  `latest.pt` (resume state; all runs had finished) and every periodic `step_*.pt`. Every run keeps `best.pt` (the
+  validation-selected model used for all test numbers) and `final.pt` (244 files, 6.43 GB).
+- Archived first in `results/archive/`: `runs.csv` (125 runs: algo, seed, validation, train and test metrics),
+  `curves.csv` (2411 validation points), `configs.json` (each run's config) and `checkpoint_manifest.csv` (every
+  checkpoint with its size and whether it was kept or deleted). Per-run logs, eval records and metrics are untouched.

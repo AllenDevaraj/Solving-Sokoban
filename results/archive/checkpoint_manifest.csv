@@ -1,0 +1,694 @@
+path,bytes,action,reason
+results/diag_per_weights_double_dqn_per_batch_s0/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/diag_per_weights_double_dqn_per_batch_s0/checkpoints/final.pt,27470813,keep,final model
+results/diag_per_weights_double_dqn_per_batch_s0/checkpoints/latest.pt,27488187,delete,resume state (run finished)
+results/diag_per_weights_double_dqn_per_batch_s0/checkpoints/step_000040000.pt,27473621,delete,periodic snapshot; curve kept in curves.csv
+results/diag_per_weights_double_dqn_per_buffer_s0/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/diag_per_weights_double_dqn_per_buffer_s0/checkpoints/final.pt,27470813,keep,final model
+results/diag_per_weights_double_dqn_per_buffer_s0/checkpoints/latest.pt,27488187,delete,resume state (run finished)
+results/diag_per_weights_double_dqn_per_buffer_s0/checkpoints/step_000040000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_per_weights_double_dqn_s0/checkpoints/best.pt,13736537,keep,"best (val-selected, used for test) "
+results/diag_per_weights_double_dqn_s0/checkpoints/final.pt,27470749,keep,final model
+results/diag_per_weights_double_dqn_s0/checkpoints/latest.pt,27488123,delete,resume state (run finished)
+results/diag_per_weights_double_dqn_s0/checkpoints/step_000040000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_bs128_s0/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dqn_bs128_s0/checkpoints/final.pt,27470877,keep,final model
+results/diag_sokoban_1box_double_dqn_bs128_s0/checkpoints/latest.pt,27488955,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dqn_bs128_s0/checkpoints/step_000100000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_bs128_s0/checkpoints/step_000200000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_lr2.5e-4_s0/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dqn_lr2.5e-4_s0/checkpoints/final.pt,27470877,keep,final model
+results/diag_sokoban_1box_double_dqn_lr2.5e-4_s0/checkpoints/latest.pt,27488955,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dqn_lr2.5e-4_s0/checkpoints/step_000100000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_lr2.5e-4_s0/checkpoints/step_000200000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_lr2.5e-4_tu1000_s0/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dqn_lr2.5e-4_tu1000_s0/checkpoints/final.pt,27470877,keep,final model
+results/diag_sokoban_1box_double_dqn_lr2.5e-4_tu1000_s0/checkpoints/latest.pt,27489019,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dqn_lr2.5e-4_tu1000_s0/checkpoints/step_000100000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_lr2.5e-4_tu1000_s0/checkpoints/step_000200000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_lr5e-4_s0/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dqn_lr5e-4_s0/checkpoints/final.pt,27470877,keep,final model
+results/diag_sokoban_1box_double_dqn_lr5e-4_s0/checkpoints/latest.pt,27489019,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dqn_lr5e-4_s0/checkpoints/step_000100000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_lr5e-4_s0/checkpoints/step_000200000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_s0/checkpoints/best.pt,27470885,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dqn_s0/checkpoints/final.pt,27470813,keep,final model
+results/diag_sokoban_1box_double_dqn_s0/checkpoints/latest.pt,27488763,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dqn_s0/checkpoints/step_000100000.pt,27473621,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_s0/checkpoints/step_000200000.pt,27473621,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_sparse_s0/checkpoints/best.pt,13736665,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dqn_sparse_s0/checkpoints/final.pt,27471005,keep,final model
+results/diag_sokoban_1box_double_dqn_sparse_s0/checkpoints/latest.pt,27489275,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dqn_sparse_s0/checkpoints/step_000050000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_sparse_s0/checkpoints/step_000050008.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_sparse_s0/checkpoints/step_000100000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_sparse_s0/checkpoints/step_000150000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_sparse_s0/checkpoints/step_000200000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_tf2_s0/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dqn_tf2_s0/checkpoints/final.pt,27470877,keep,final model
+results/diag_sokoban_1box_double_dqn_tf2_s0/checkpoints/latest.pt,27488955,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dqn_tf2_s0/checkpoints/step_000100000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_tf2_s0/checkpoints/step_000200000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_tu1000_s0/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dqn_tu1000_s0/checkpoints/final.pt,27470877,keep,final model
+results/diag_sokoban_1box_double_dqn_tu1000_s0/checkpoints/latest.pt,27488955,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dqn_tu1000_s0/checkpoints/step_000100000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dqn_tu1000_s0/checkpoints/step_000200000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0/checkpoints/best.pt,14254837,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0/checkpoints/final.pt,28506593,keep,final model
+results/diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0/checkpoints/latest.pt,28525039,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0/checkpoints/step_000050000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0/checkpoints/step_000100000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0/checkpoints/step_000150000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0/checkpoints/step_000200000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_lr5e-4_s0/checkpoints/best.pt,14254837,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_hand_c51_lr5e-4_s0/checkpoints/final.pt,28506593,keep,final model
+results/diag_sokoban_1box_double_dueling_per_hand_c51_lr5e-4_s0/checkpoints/latest.pt,28525039,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_hand_c51_lr5e-4_s0/checkpoints/step_000050000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_lr5e-4_s0/checkpoints/step_000100000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_lr5e-4_s0/checkpoints/step_000150000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_lr5e-4_s0/checkpoints/step_000200000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s0/checkpoints/best.pt,28506717,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s0/checkpoints/final.pt,28506593,keep,final model
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s0/checkpoints/latest.pt,28525039,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s0/checkpoints/step_000050000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s0/checkpoints/step_000100000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s0/checkpoints/step_000150000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s0/checkpoints/step_000200000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s1/checkpoints/best.pt,14254837,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s1/checkpoints/final.pt,28506593,keep,final model
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s1/checkpoints/latest.pt,28525103,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s1/checkpoints/step_000050000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s1/checkpoints/step_000100000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s1/checkpoints/step_000150000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s1/checkpoints/step_000200000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s2/checkpoints/best.pt,28506717,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s2/checkpoints/final.pt,28506593,keep,final model
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s2/checkpoints/latest.pt,28525103,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s2/checkpoints/step_000050000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s2/checkpoints/step_000100000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s2/checkpoints/step_000150000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_c51_s2/checkpoints/step_000200000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_lr5e-4_s0/checkpoints/best.pt,27477929,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_hand_lr5e-4_s0/checkpoints/final.pt,27477739,keep,final model
+results/diag_sokoban_1box_double_dueling_per_hand_lr5e-4_s0/checkpoints/latest.pt,27496241,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_hand_lr5e-4_s0/checkpoints/step_000050000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_lr5e-4_s0/checkpoints/step_000100000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_lr5e-4_s0/checkpoints/step_000150000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_hand_lr5e-4_s0/checkpoints/step_000200000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_s0/checkpoints/best.pt,27477929,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_s0/checkpoints/final.pt,27477739,keep,final model
+results/diag_sokoban_1box_double_dueling_per_s0/checkpoints/latest.pt,27496241,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_s0/checkpoints/step_000100000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_s0/checkpoints/step_000200000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_s1/checkpoints/best.pt,27477865,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_s1/checkpoints/final.pt,27477739,keep,final model
+results/diag_sokoban_1box_double_dueling_per_s1/checkpoints/latest.pt,27496305,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_s1/checkpoints/step_000050000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_s1/checkpoints/step_000100000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_s1/checkpoints/step_000150000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_s1/checkpoints/step_000200000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_s2/checkpoints/best.pt,27477865,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_s2/checkpoints/final.pt,27477739,keep,final model
+results/diag_sokoban_1box_double_dueling_per_s2/checkpoints/latest.pt,27496305,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_s2/checkpoints/step_000050000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_s2/checkpoints/step_000100000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_s2/checkpoints/step_000150000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_s2/checkpoints/step_000200000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0/checkpoints/best.pt,28506717,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0/checkpoints/final.pt,28506593,keep,final model
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0/checkpoints/latest.pt,28525039,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0/checkpoints/step_000050000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0/checkpoints/step_000100000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0/checkpoints/step_000150000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_fast_s0/checkpoints/step_000200000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0/checkpoints/best.pt,28506717,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0/checkpoints/final.pt,28506593,keep,final model
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0/checkpoints/latest.pt,28525039,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0/checkpoints/step_000050000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0/checkpoints/step_000100000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0/checkpoints/step_000150000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_lr5e-4_s0/checkpoints/step_000200000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_s0/checkpoints/best.pt,28506717,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_s0/checkpoints/final.pt,28506593,keep,final model
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_s0/checkpoints/latest.pt,28525039,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_s0/checkpoints/step_000050000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_s0/checkpoints/step_000100000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_s0/checkpoints/step_000150000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_s0/checkpoints/step_000200000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0/checkpoints/best.pt,14254837,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0/checkpoints/final.pt,28506593,keep,final model
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0/checkpoints/latest.pt,28525039,delete,resume state (run finished)
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0/checkpoints/step_000050000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0/checkpoints/step_000100000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0/checkpoints/step_000150000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_double_dueling_per_sparse_c51_sync250_s0/checkpoints/step_000200000.pt,28509765,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_ppo_ep8mb8_s0/checkpoints/best.pt,20609265,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_ppo_ep8mb8_s0/checkpoints/final.pt,20609127,keep,final model
+results/diag_sokoban_1box_ppo_ep8mb8_s0/checkpoints/latest.pt,20627645,delete,resume state (run finished)
+results/diag_sokoban_1box_ppo_ep8mb8_s0/checkpoints/step_000100352.pt,20611533,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_ppo_lr1e-3_ent001_s0/checkpoints/best.pt,6871433,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_ppo_lr1e-3_ent001_s0/checkpoints/final.pt,20609127,keep,final model
+results/diag_sokoban_1box_ppo_lr1e-3_ent001_s0/checkpoints/latest.pt,20627645,delete,resume state (run finished)
+results/diag_sokoban_1box_ppo_lr1e-3_ent001_s0/checkpoints/step_000100352.pt,20611533,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_ent001_s0/checkpoints/best.pt,20609265,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_ent001_s0/checkpoints/final.pt,20609127,keep,final model
+results/diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_ent001_s0/checkpoints/latest.pt,20627645,delete,resume state (run finished)
+results/diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_ent001_s0/checkpoints/step_000100352.pt,20611533,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_s0/checkpoints/best.pt,20609265,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_s0/checkpoints/final.pt,20609127,keep,final model
+results/diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_s0/checkpoints/latest.pt,20627645,delete,resume state (run finished)
+results/diag_sokoban_1box_ppo_lr1e-3_ep8mb8_clip02_s0/checkpoints/step_000100352.pt,20611533,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_ppo_lr1e-3_gn10_s0/checkpoints/best.pt,6871369,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_ppo_lr1e-3_gn10_s0/checkpoints/final.pt,20609127,keep,final model
+results/diag_sokoban_1box_ppo_lr1e-3_gn10_s0/checkpoints/latest.pt,20627517,delete,resume state (run finished)
+results/diag_sokoban_1box_ppo_lr1e-3_gn10_s0/checkpoints/step_000100352.pt,20611533,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_ppo_lr1e-3_s0/checkpoints/best.pt,20609201,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_ppo_lr1e-3_s0/checkpoints/final.pt,20609127,keep,final model
+results/diag_sokoban_1box_ppo_lr1e-3_s0/checkpoints/latest.pt,20627517,delete,resume state (run finished)
+results/diag_sokoban_1box_ppo_lr1e-3_s0/checkpoints/step_000100352.pt,20611533,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_ppo_s0/checkpoints/best.pt,6871369,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_ppo_s0/checkpoints/final.pt,20609127,keep,final model
+results/diag_sokoban_1box_ppo_s0/checkpoints/latest.pt,20627453,delete,resume state (run finished)
+results/diag_sokoban_1box_ppo_s0/checkpoints/step_000100352.pt,20611533,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_n1_s0/checkpoints/best.pt,27952997,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_rainbow_n1_s0/checkpoints/latest.pt,55861771,delete,resume state (run finished)
+results/diag_sokoban_1box_rainbow_n1_s0/checkpoints/step_000100000.pt,55847153,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_noc51_s0/checkpoints/best.pt,53783599,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_rainbow_noc51_s0/checkpoints/latest.pt,53803275,delete,resume state (run finished)
+results/diag_sokoban_1box_rainbow_noc51_s0/checkpoints/step_000100000.pt,53788583,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_nodueling_s0/checkpoints/best.pt,27738349,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_rainbow_nodueling_s0/checkpoints/final.pt,55415239,keep,final model
+results/diag_sokoban_1box_rainbow_nodueling_s0/checkpoints/latest.pt,55434717,delete,resume state (run finished)
+results/diag_sokoban_1box_rainbow_nodueling_s0/checkpoints/step_000100000.pt,55419469,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_nodueling_s0/checkpoints/step_000200000.pt,55419469,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_nonoisy_s0/checkpoints/best.pt,14254517,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_rainbow_nonoisy_s0/checkpoints/latest.pt,28523951,delete,resume state (run finished)
+results/diag_sokoban_1box_rainbow_nonoisy_s0/checkpoints/step_000100000.pt,28509061,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_noper_s0/checkpoints/best.pt,27953701,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_rainbow_noper_s0/checkpoints/final.pt,55843283,keep,final model
+results/diag_sokoban_1box_rainbow_noper_s0/checkpoints/latest.pt,55863499,delete,resume state (run finished)
+results/diag_sokoban_1box_rainbow_noper_s0/checkpoints/step_000100000.pt,55848369,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_noper_s0/checkpoints/step_000200000.pt,55848369,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_s0/checkpoints/best.pt,27952997,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_rainbow_s0/checkpoints/latest.pt,55861771,delete,resume state (run finished)
+results/diag_sokoban_1box_rainbow_s0/checkpoints/step_000100000.pt,55847153,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_sparse_eps_s0/checkpoints/best.pt,14254901,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_rainbow_sparse_eps_s0/checkpoints/final.pt,28506593,keep,final model
+results/diag_sokoban_1box_rainbow_sparse_eps_s0/checkpoints/latest.pt,28525103,delete,resume state (run finished)
+results/diag_sokoban_1box_rainbow_sparse_eps_s0/checkpoints/step_000050000.pt,28509829,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_sparse_eps_s0/checkpoints/step_000100000.pt,28509829,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_sparse_eps_s0/checkpoints/step_000150000.pt,28509829,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_sparse_eps_s0/checkpoints/step_000200000.pt,28509829,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_sparse_s0/checkpoints/best.pt,27953701,keep,"best (val-selected, used for test) "
+results/diag_sokoban_1box_rainbow_sparse_s0/checkpoints/final.pt,55843283,keep,final model
+results/diag_sokoban_1box_rainbow_sparse_s0/checkpoints/latest.pt,55863499,delete,resume state (run finished)
+results/diag_sokoban_1box_rainbow_sparse_s0/checkpoints/step_000050000.pt,55848369,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_sparse_s0/checkpoints/step_000100000.pt,55848369,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_sparse_s0/checkpoints/step_000150000.pt,55848369,delete,periodic snapshot; curve kept in curves.csv
+results/diag_sokoban_1box_rainbow_sparse_s0/checkpoints/step_000200000.pt,55848369,delete,periodic snapshot; curve kept in curves.csv
+results/expA_pushpush_v1_double_dqn_s0/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_pushpush_v1_double_dqn_s0/checkpoints/final.pt,27470941,keep,final model
+results/expA_pushpush_v1_double_dqn_s1/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_pushpush_v1_double_dqn_s1/checkpoints/final.pt,27470941,keep,final model
+results/expA_pushpush_v1_double_dqn_s2/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_pushpush_v1_double_dqn_s2/checkpoints/final.pt,27470941,keep,final model
+results/expA_pushpush_v1_ppo_tuned_s0/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/expA_pushpush_v1_ppo_tuned_s0/checkpoints/final.pt,20609191,keep,final model
+results/expA_pushpush_v1_ppo_tuned_s1/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/expA_pushpush_v1_ppo_tuned_s1/checkpoints/final.pt,20609191,keep,final model
+results/expA_pushpush_v1_ppo_tuned_s2/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/expA_pushpush_v1_ppo_tuned_s2/checkpoints/final.pt,20609191,keep,final model
+results/expA_sokoban_v2_double_dqn_per_s0/checkpoints/best.pt,27471141,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_per_s0/checkpoints/final.pt,27471005,keep,final model
+results/expA_sokoban_v2_double_dqn_per_s0/checkpoints/latest.pt,27492923,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_per_s0/checkpoints/step_000500000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s0/checkpoints/step_001000000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s0/checkpoints/step_001500000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s0/checkpoints/step_002000000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s1/checkpoints/best.pt,27471141,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_per_s1/checkpoints/final.pt,27471005,keep,final model
+results/expA_sokoban_v2_double_dqn_per_s1/checkpoints/latest.pt,27492987,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_per_s1/checkpoints/step_000500000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s1/checkpoints/step_001000000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s1/checkpoints/step_001500000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s1/checkpoints/step_002000000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s2/checkpoints/best.pt,27471141,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_per_s2/checkpoints/final.pt,27471005,keep,final model
+results/expA_sokoban_v2_double_dqn_per_s2/checkpoints/latest.pt,27492987,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_per_s2/checkpoints/step_000500000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s2/checkpoints/step_001000000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s2/checkpoints/step_001500000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_per_s2/checkpoints/step_002000000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/final.pt,27470941,keep,final model
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/latest.pt,191201339,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/step_000200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/step_000400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/step_000600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/step_000800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/step_001200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/step_001400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/step_001600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/step_001800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s0/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/final.pt,27470941,keep,final model
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/latest.pt,191207419,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/step_000200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/step_000400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/step_000600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/step_000800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/step_001200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/step_001400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/step_001600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/step_001800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s1/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/final.pt,27470941,keep,final model
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/latest.pt,191204027,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/step_000200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/step_000400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/step_000600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/step_000800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/step_001200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/step_001400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/step_001600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/step_001800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s2/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/final.pt,27470941,keep,final model
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/latest.pt,191202043,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/step_000200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/step_000400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/step_000600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/step_000800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/step_001200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/step_001400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/step_001600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/step_001800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_eps05_s3/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/final.pt,27470941,keep,final model
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/latest.pt,191253819,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/step_000200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/step_000400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/step_000600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/step_000800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/step_001200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/step_001400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/step_001600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/step_001800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_eps05_s0/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/final.pt,27471069,keep,final model
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/latest.pt,191245051,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_000200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_000400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_000600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_000800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_001200000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_001400000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_001600000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_001800000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_001800008.pt,27473877,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_rt_n3_s0/checkpoints/step_002000000.pt,27473877,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s0/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_s0/checkpoints/final.pt,27470941,keep,final model
+results/expA_sokoban_v2_double_dqn_s0/checkpoints/latest.pt,27492795,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_s0/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s0/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s0/checkpoints/step_001500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s0/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s1/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_s1/checkpoints/final.pt,27470941,keep,final model
+results/expA_sokoban_v2_double_dqn_s1/checkpoints/latest.pt,27492859,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_s1/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s1/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s1/checkpoints/step_001500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s1/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s2/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dqn_s2/checkpoints/final.pt,27470941,keep,final model
+results/expA_sokoban_v2_double_dqn_s2/checkpoints/latest.pt,27492859,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dqn_s2/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s2/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s2/checkpoints/step_001500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dqn_s2/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s0/checkpoints/best.pt,27477993,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dueling_per_s0/checkpoints/final.pt,27477803,keep,final model
+results/expA_sokoban_v2_double_dueling_per_s0/checkpoints/latest.pt,27500081,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dueling_per_s0/checkpoints/step_000500000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s0/checkpoints/step_001000000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s0/checkpoints/step_001500000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s0/checkpoints/step_002000000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s1/checkpoints/best.pt,27477993,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dueling_per_s1/checkpoints/final.pt,27477803,keep,final model
+results/expA_sokoban_v2_double_dueling_per_s1/checkpoints/latest.pt,27500145,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dueling_per_s1/checkpoints/step_000500000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s1/checkpoints/step_001000000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s1/checkpoints/step_001500000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s1/checkpoints/step_002000000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s2/checkpoints/best.pt,27477993,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_double_dueling_per_s2/checkpoints/final.pt,27477803,keep,final model
+results/expA_sokoban_v2_double_dueling_per_s2/checkpoints/latest.pt,27500145,delete,resume state (run finished)
+results/expA_sokoban_v2_double_dueling_per_s2/checkpoints/step_000500000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s2/checkpoints/step_001000000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s2/checkpoints/step_001500000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_double_dueling_per_s2/checkpoints/step_002000000.pt,27480957,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s0/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_dqn_s0/checkpoints/final.pt,27470877,keep,final model
+results/expA_sokoban_v2_dqn_s0/checkpoints/latest.pt,27492795,delete,resume state (run finished)
+results/expA_sokoban_v2_dqn_s0/checkpoints/step_000500000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s0/checkpoints/step_001000000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s0/checkpoints/step_001500000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s0/checkpoints/step_002000000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s1/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_dqn_s1/checkpoints/final.pt,27470877,keep,final model
+results/expA_sokoban_v2_dqn_s1/checkpoints/latest.pt,27492859,delete,resume state (run finished)
+results/expA_sokoban_v2_dqn_s1/checkpoints/step_000500000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s1/checkpoints/step_001000000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s1/checkpoints/step_001500000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s1/checkpoints/step_002000000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s2/checkpoints/best.pt,27471013,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_dqn_s2/checkpoints/final.pt,27470877,keep,final model
+results/expA_sokoban_v2_dqn_s2/checkpoints/latest.pt,27492859,delete,resume state (run finished)
+results/expA_sokoban_v2_dqn_s2/checkpoints/step_000500000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s2/checkpoints/step_001000000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s2/checkpoints/step_001500000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dqn_s2/checkpoints/step_002000000.pt,27473685,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s0/checkpoints/best.pt,27477865,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_dueling_double_dqn_s0/checkpoints/final.pt,27477739,keep,final model
+results/expA_sokoban_v2_dueling_double_dqn_s0/checkpoints/latest.pt,27500017,delete,resume state (run finished)
+results/expA_sokoban_v2_dueling_double_dqn_s0/checkpoints/step_000500000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s0/checkpoints/step_001000000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s0/checkpoints/step_001500000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s0/checkpoints/step_002000000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s1/checkpoints/best.pt,27477865,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_dueling_double_dqn_s1/checkpoints/final.pt,27477739,keep,final model
+results/expA_sokoban_v2_dueling_double_dqn_s1/checkpoints/latest.pt,27500081,delete,resume state (run finished)
+results/expA_sokoban_v2_dueling_double_dqn_s1/checkpoints/step_000500000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s1/checkpoints/step_001000000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s1/checkpoints/step_001500000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s1/checkpoints/step_002000000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s2/checkpoints/best.pt,27477865,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_dueling_double_dqn_s2/checkpoints/final.pt,27477739,keep,final model
+results/expA_sokoban_v2_dueling_double_dqn_s2/checkpoints/latest.pt,27500017,delete,resume state (run finished)
+results/expA_sokoban_v2_dueling_double_dqn_s2/checkpoints/step_000500000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s2/checkpoints/step_001000000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s2/checkpoints/step_001500000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_dueling_double_dqn_s2/checkpoints/step_002000000.pt,27480893,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_ppo_tuned_s0/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_ppo_tuned_s0/checkpoints/final.pt,20609191,keep,final model
+results/expA_sokoban_v2_ppo_tuned_s0/checkpoints/latest.pt,20631293,delete,resume state (run finished)
+results/expA_sokoban_v2_ppo_tuned_s0/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_ppo_tuned_s0/checkpoints/step_001001472.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_ppo_tuned_s0/checkpoints/step_001501184.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_ppo_tuned_s1/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_ppo_tuned_s1/checkpoints/final.pt,20609191,keep,final model
+results/expA_sokoban_v2_ppo_tuned_s1/checkpoints/latest.pt,20631357,delete,resume state (run finished)
+results/expA_sokoban_v2_ppo_tuned_s1/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_ppo_tuned_s1/checkpoints/step_001001472.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_ppo_tuned_s1/checkpoints/step_001501184.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_ppo_tuned_s2/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_ppo_tuned_s2/checkpoints/final.pt,20609191,keep,final model
+results/expA_sokoban_v2_ppo_tuned_s2/checkpoints/latest.pt,20631357,delete,resume state (run finished)
+results/expA_sokoban_v2_ppo_tuned_s2/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_ppo_tuned_s2/checkpoints/step_001001472.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_ppo_tuned_s2/checkpoints/step_001501184.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s0/checkpoints/best.pt,55843429,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_rainbow_s0/checkpoints/final.pt,55843347,keep,final model
+results/expA_sokoban_v2_rainbow_s0/checkpoints/latest.pt,55867339,delete,resume state (run finished)
+results/expA_sokoban_v2_rainbow_s0/checkpoints/step_000500000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s0/checkpoints/step_001000000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s0/checkpoints/step_001500000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s0/checkpoints/step_002000000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s1/checkpoints/best.pt,55843429,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_rainbow_s1/checkpoints/final.pt,55843347,keep,final model
+results/expA_sokoban_v2_rainbow_s1/checkpoints/latest.pt,55867403,delete,resume state (run finished)
+results/expA_sokoban_v2_rainbow_s1/checkpoints/step_000500000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s1/checkpoints/step_001000000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s1/checkpoints/step_001500000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s1/checkpoints/step_002000000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s2/checkpoints/best.pt,55843429,keep,"best (val-selected, used for test) "
+results/expA_sokoban_v2_rainbow_s2/checkpoints/final.pt,55843347,keep,final model
+results/expA_sokoban_v2_rainbow_s2/checkpoints/latest.pt,55867339,delete,resume state (run finished)
+results/expA_sokoban_v2_rainbow_s2/checkpoints/step_000500000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s2/checkpoints/step_001000000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s2/checkpoints/step_001500000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expA_sokoban_v2_rainbow_s2/checkpoints/step_002000000.pt,55848433,delete,periodic snapshot; curve kept in curves.csv
+results/expB_idlesafe_sokoban_v2_double_dqn_s0/checkpoints/best.pt,27471141,keep,"best (val-selected, used for test) "
+results/expB_idlesafe_sokoban_v2_double_dqn_s0/checkpoints/final.pt,27470941,keep,final model
+results/expB_idlesafe_sokoban_v2_double_dqn_s1/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expB_idlesafe_sokoban_v2_double_dqn_s1/checkpoints/final.pt,27470941,keep,final model
+results/expB_idlesafe_sokoban_v2_double_dqn_s2/checkpoints/best.pt,27471141,keep,"best (val-selected, used for test) "
+results/expB_idlesafe_sokoban_v2_double_dqn_s2/checkpoints/final.pt,27470941,keep,final model
+results/expB_sokoban_v2_double_dqn_s0/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expB_sokoban_v2_double_dqn_s0/checkpoints/final.pt,27470941,keep,final model
+results/expB_sokoban_v2_double_dqn_s0/checkpoints/latest.pt,27492795,delete,resume state (run finished)
+results/expB_sokoban_v2_double_dqn_s0/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s0/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s0/checkpoints/step_001500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s0/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s1/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expB_sokoban_v2_double_dqn_s1/checkpoints/final.pt,27470941,keep,final model
+results/expB_sokoban_v2_double_dqn_s1/checkpoints/latest.pt,27492859,delete,resume state (run finished)
+results/expB_sokoban_v2_double_dqn_s1/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s1/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s1/checkpoints/step_001500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s1/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s2/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/expB_sokoban_v2_double_dqn_s2/checkpoints/final.pt,27470941,keep,final model
+results/expB_sokoban_v2_double_dqn_s2/checkpoints/latest.pt,27492859,delete,resume state (run finished)
+results/expB_sokoban_v2_double_dqn_s2/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s2/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s2/checkpoints/step_001500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_double_dqn_s2/checkpoints/step_002000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_ppo_tuned_s0/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/expB_sokoban_v2_ppo_tuned_s0/checkpoints/final.pt,20609191,keep,final model
+results/expB_sokoban_v2_ppo_tuned_s0/checkpoints/latest.pt,20631293,delete,resume state (run finished)
+results/expB_sokoban_v2_ppo_tuned_s0/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_ppo_tuned_s0/checkpoints/step_001001472.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_ppo_tuned_s0/checkpoints/step_001501184.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_ppo_tuned_s1/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/expB_sokoban_v2_ppo_tuned_s1/checkpoints/final.pt,20609191,keep,final model
+results/expB_sokoban_v2_ppo_tuned_s1/checkpoints/latest.pt,20631357,delete,resume state (run finished)
+results/expB_sokoban_v2_ppo_tuned_s1/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_ppo_tuned_s1/checkpoints/step_001001472.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_ppo_tuned_s1/checkpoints/step_001501184.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_ppo_tuned_s2/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/expB_sokoban_v2_ppo_tuned_s2/checkpoints/final.pt,20609191,keep,final model
+results/expB_sokoban_v2_ppo_tuned_s2/checkpoints/latest.pt,20631357,delete,resume state (run finished)
+results/expB_sokoban_v2_ppo_tuned_s2/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_ppo_tuned_s2/checkpoints/step_001001472.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/expB_sokoban_v2_ppo_tuned_s2/checkpoints/step_001501184.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_per_s0/checkpoints/best.pt,13736537,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_double_dqn_per_s0/checkpoints/final.pt,27470749,keep,final model
+results/pilot_sokoban_v1_double_dqn_per_s0/checkpoints/latest.pt,27488379,delete,resume state (run finished)
+results/pilot_sokoban_v1_double_dqn_per_s0/checkpoints/step_000050000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_per_s0/checkpoints/step_000100000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_per_s1/checkpoints/best.pt,27470885,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_double_dqn_per_s1/checkpoints/final.pt,27470749,keep,final model
+results/pilot_sokoban_v1_double_dqn_per_s1/checkpoints/latest.pt,27488443,delete,resume state (run finished)
+results/pilot_sokoban_v1_double_dqn_per_s1/checkpoints/step_000050000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_per_s1/checkpoints/step_000100000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_per_s2/checkpoints/best.pt,27470885,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_double_dqn_per_s2/checkpoints/final.pt,27470749,keep,final model
+results/pilot_sokoban_v1_double_dqn_per_s2/checkpoints/latest.pt,27488443,delete,resume state (run finished)
+results/pilot_sokoban_v1_double_dqn_per_s2/checkpoints/step_000050000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_per_s2/checkpoints/step_000100000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_s0/checkpoints/best.pt,27470821,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_double_dqn_s0/checkpoints/final.pt,27470685,keep,final model
+results/pilot_sokoban_v1_double_dqn_s0/checkpoints/latest.pt,27488315,delete,resume state (run finished)
+results/pilot_sokoban_v1_double_dqn_s0/checkpoints/step_000050000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_s0/checkpoints/step_000100000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_s1/checkpoints/best.pt,27470821,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_double_dqn_s1/checkpoints/final.pt,27470685,keep,final model
+results/pilot_sokoban_v1_double_dqn_s1/checkpoints/latest.pt,27488379,delete,resume state (run finished)
+results/pilot_sokoban_v1_double_dqn_s1/checkpoints/step_000050000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_s1/checkpoints/step_000100000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_s2/checkpoints/best.pt,27470821,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_double_dqn_s2/checkpoints/final.pt,27470685,keep,final model
+results/pilot_sokoban_v1_double_dqn_s2/checkpoints/latest.pt,27488379,delete,resume state (run finished)
+results/pilot_sokoban_v1_double_dqn_s2/checkpoints/step_000050000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dqn_s2/checkpoints/step_000100000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dueling_per_s0/checkpoints/best.pt,13739713,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_double_dueling_per_s0/checkpoints/final.pt,27477611,keep,final model
+results/pilot_sokoban_v1_double_dueling_per_s0/checkpoints/latest.pt,27495537,delete,resume state (run finished)
+results/pilot_sokoban_v1_double_dueling_per_s0/checkpoints/step_000050000.pt,27480765,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dueling_per_s0/checkpoints/step_000100000.pt,27480765,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dueling_per_s1/checkpoints/best.pt,13739713,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_double_dueling_per_s1/checkpoints/final.pt,27477611,keep,final model
+results/pilot_sokoban_v1_double_dueling_per_s1/checkpoints/latest.pt,27495601,delete,resume state (run finished)
+results/pilot_sokoban_v1_double_dueling_per_s1/checkpoints/step_000050000.pt,27480765,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dueling_per_s1/checkpoints/step_000100000.pt,27480765,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dueling_per_s2/checkpoints/best.pt,13739713,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_double_dueling_per_s2/checkpoints/final.pt,27477611,keep,final model
+results/pilot_sokoban_v1_double_dueling_per_s2/checkpoints/latest.pt,27495601,delete,resume state (run finished)
+results/pilot_sokoban_v1_double_dueling_per_s2/checkpoints/step_000050000.pt,27480765,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_double_dueling_per_s2/checkpoints/step_000100000.pt,27480765,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dqn_s0/checkpoints/best.pt,27470757,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_dqn_s0/checkpoints/final.pt,27470685,keep,final model
+results/pilot_sokoban_v1_dqn_s0/checkpoints/latest.pt,27488251,delete,resume state (run finished)
+results/pilot_sokoban_v1_dqn_s0/checkpoints/step_000050000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dqn_s0/checkpoints/step_000100000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dqn_s1/checkpoints/best.pt,27470757,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_dqn_s1/checkpoints/final.pt,27470685,keep,final model
+results/pilot_sokoban_v1_dqn_s1/checkpoints/latest.pt,27488379,delete,resume state (run finished)
+results/pilot_sokoban_v1_dqn_s1/checkpoints/step_000050000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dqn_s1/checkpoints/step_000100000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dqn_s2/checkpoints/best.pt,27470757,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_dqn_s2/checkpoints/final.pt,27470685,keep,final model
+results/pilot_sokoban_v1_dqn_s2/checkpoints/latest.pt,27488315,delete,resume state (run finished)
+results/pilot_sokoban_v1_dqn_s2/checkpoints/step_000050000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dqn_s2/checkpoints/step_000100000.pt,27473493,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dueling_double_dqn_s0/checkpoints/best.pt,27477609,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_dueling_double_dqn_s0/checkpoints/final.pt,27477547,keep,final model
+results/pilot_sokoban_v1_dueling_double_dqn_s0/checkpoints/latest.pt,27495473,delete,resume state (run finished)
+results/pilot_sokoban_v1_dueling_double_dqn_s0/checkpoints/step_000050000.pt,27480701,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dueling_double_dqn_s0/checkpoints/step_000100000.pt,27480701,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dueling_double_dqn_s1/checkpoints/best.pt,27477609,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_dueling_double_dqn_s1/checkpoints/final.pt,27477547,keep,final model
+results/pilot_sokoban_v1_dueling_double_dqn_s1/checkpoints/latest.pt,27495537,delete,resume state (run finished)
+results/pilot_sokoban_v1_dueling_double_dqn_s1/checkpoints/step_000050000.pt,27480701,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dueling_double_dqn_s1/checkpoints/step_000100000.pt,27480701,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dueling_double_dqn_s2/checkpoints/best.pt,27477609,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_dueling_double_dqn_s2/checkpoints/final.pt,27477547,keep,final model
+results/pilot_sokoban_v1_dueling_double_dqn_s2/checkpoints/latest.pt,27495537,delete,resume state (run finished)
+results/pilot_sokoban_v1_dueling_double_dqn_s2/checkpoints/step_000050000.pt,27480701,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_dueling_double_dqn_s2/checkpoints/step_000100000.pt,27480701,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_ppo_s0/checkpoints/best.pt,6871241,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_ppo_s0/checkpoints/final.pt,20608999,keep,final model
+results/pilot_sokoban_v1_ppo_s0/checkpoints/latest.pt,20627005,delete,resume state (run finished)
+results/pilot_sokoban_v1_ppo_s0/checkpoints/step_000051200.pt,20611405,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_ppo_s1/checkpoints/best.pt,6871241,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_ppo_s1/checkpoints/final.pt,20608999,keep,final model
+results/pilot_sokoban_v1_ppo_s1/checkpoints/latest.pt,20627069,delete,resume state (run finished)
+results/pilot_sokoban_v1_ppo_s1/checkpoints/step_000051200.pt,20611405,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_ppo_s2/checkpoints/best.pt,6871241,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_ppo_s2/checkpoints/final.pt,20608999,keep,final model
+results/pilot_sokoban_v1_ppo_s2/checkpoints/latest.pt,20627005,delete,resume state (run finished)
+results/pilot_sokoban_v1_ppo_s2/checkpoints/step_000051200.pt,20611405,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_rainbow_s0/checkpoints/best.pt,27953445,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_rainbow_s0/checkpoints/final.pt,55843091,keep,final model
+results/pilot_sokoban_v1_rainbow_s0/checkpoints/latest.pt,55862795,delete,resume state (run finished)
+results/pilot_sokoban_v1_rainbow_s0/checkpoints/step_000050000.pt,55848177,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_rainbow_s0/checkpoints/step_000100000.pt,55848177,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_rainbow_s1/checkpoints/best.pt,27953445,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_rainbow_s1/checkpoints/final.pt,55843091,keep,final model
+results/pilot_sokoban_v1_rainbow_s1/checkpoints/latest.pt,55862859,delete,resume state (run finished)
+results/pilot_sokoban_v1_rainbow_s1/checkpoints/step_000050000.pt,55848177,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_rainbow_s1/checkpoints/step_000100000.pt,55848177,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_rainbow_s2/checkpoints/best.pt,27953445,keep,"best (val-selected, used for test) "
+results/pilot_sokoban_v1_rainbow_s2/checkpoints/final.pt,55843091,keep,final model
+results/pilot_sokoban_v1_rainbow_s2/checkpoints/latest.pt,55862859,delete,resume state (run finished)
+results/pilot_sokoban_v1_rainbow_s2/checkpoints/step_000050000.pt,55848177,delete,periodic snapshot; curve kept in curves.csv
+results/pilot_sokoban_v1_rainbow_s2/checkpoints/step_000100000.pt,55848177,delete,periodic snapshot; curve kept in curves.csv
+results/probe_sokoban_v2_double_dqn_s0/checkpoints/best.pt,27470885,keep,"best (val-selected, used for test) "
+results/probe_sokoban_v2_double_dqn_s0/checkpoints/final.pt,27470749,keep,final model
+results/probe_sokoban_v2_double_dqn_s0/checkpoints/latest.pt,27490171,delete,resume state (run finished)
+results/probe_sokoban_v2_double_dqn_s0/checkpoints/step_000500000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/probe_sokoban_v2_double_dqn_s0/checkpoints/step_001000000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/probe_sokoban_v2_double_dqn_s0/checkpoints/step_001500000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/probe_sokoban_v2_double_dqn_s0/checkpoints/step_002000000.pt,27473557,delete,periodic snapshot; curve kept in curves.csv
+results/probe_sokoban_v2_ppo_tuned_s0/checkpoints/best.pt,20609137,keep,"best (val-selected, used for test) "
+results/probe_sokoban_v2_ppo_tuned_s0/checkpoints/final.pt,20608999,keep,final model
+results/probe_sokoban_v2_ppo_tuned_s0/checkpoints/latest.pt,20628861,delete,resume state (run finished)
+results/probe_sokoban_v2_ppo_tuned_s0/checkpoints/step_000501760.pt,20611405,delete,periodic snapshot; curve kept in curves.csv
+results/probe_sokoban_v2_ppo_tuned_s0/checkpoints/step_001001472.pt,20611405,delete,periodic snapshot; curve kept in curves.csv
+results/probe_sokoban_v2_ppo_tuned_s0/checkpoints/step_001501184.pt,20611405,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_base_s0/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_double_dqn_base_s0/checkpoints/final.pt,27470941,keep,final model
+results/recipe_screen_sokoban_v2_double_dqn_base_s0/checkpoints/latest.pt,27489275,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_double_dqn_base_s0/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_base_s0/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_base_s1/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_double_dqn_base_s1/checkpoints/final.pt,27470941,keep,final model
+results/recipe_screen_sokoban_v2_double_dqn_base_s1/checkpoints/latest.pt,27489339,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_double_dqn_base_s1/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_base_s1/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_cur_s0/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_double_dqn_cur_s0/checkpoints/final.pt,27470941,keep,final model
+results/recipe_screen_sokoban_v2_double_dqn_cur_s0/checkpoints/latest.pt,27489595,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_double_dqn_cur_s0/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_cur_s0/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_cur_s1/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_double_dqn_cur_s1/checkpoints/final.pt,27470941,keep,final model
+results/recipe_screen_sokoban_v2_double_dqn_cur_s1/checkpoints/latest.pt,27489659,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_double_dqn_cur_s1/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_cur_s1/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_d4_s0/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_double_dqn_d4_s0/checkpoints/final.pt,27470941,keep,final model
+results/recipe_screen_sokoban_v2_double_dqn_d4_s0/checkpoints/latest.pt,27489275,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_double_dqn_d4_s0/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_d4_s0/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_d4_s1/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_double_dqn_d4_s1/checkpoints/final.pt,27470941,keep,final model
+results/recipe_screen_sokoban_v2_double_dqn_d4_s1/checkpoints/latest.pt,27489339,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_double_dqn_d4_s1/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_d4_s1/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_d4cur_s0/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_double_dqn_d4cur_s0/checkpoints/final.pt,27470941,keep,final model
+results/recipe_screen_sokoban_v2_double_dqn_d4cur_s0/checkpoints/latest.pt,27489595,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_double_dqn_d4cur_s0/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_d4cur_s0/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_d4cur_s1/checkpoints/best.pt,27471077,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_double_dqn_d4cur_s1/checkpoints/final.pt,27470941,keep,final model
+results/recipe_screen_sokoban_v2_double_dqn_d4cur_s1/checkpoints/latest.pt,27489659,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_double_dqn_d4cur_s1/checkpoints/step_000500000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_d4cur_s1/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_step_s0/checkpoints/best.pt,27471141,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_double_dqn_step_s0/checkpoints/final.pt,27470941,keep,final model
+results/recipe_screen_sokoban_v2_double_dqn_step_s0/checkpoints/latest.pt,27489339,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_double_dqn_step_s0/checkpoints/step_000500000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_step_s0/checkpoints/step_001000000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_step_s1/checkpoints/best.pt,27471141,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_double_dqn_step_s1/checkpoints/final.pt,27470941,keep,final model
+results/recipe_screen_sokoban_v2_double_dqn_step_s1/checkpoints/latest.pt,27489403,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_double_dqn_step_s1/checkpoints/step_000500000.pt,27473813,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_double_dqn_step_s1/checkpoints/step_001000000.pt,27473749,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_ppo_tuned_base_s0/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_ppo_tuned_base_s0/checkpoints/final.pt,20609191,keep,final model
+results/recipe_screen_sokoban_v2_ppo_tuned_base_s0/checkpoints/latest.pt,20627965,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_ppo_tuned_base_s0/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_ppo_tuned_base_s1/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_ppo_tuned_base_s1/checkpoints/final.pt,20609191,keep,final model
+results/recipe_screen_sokoban_v2_ppo_tuned_base_s1/checkpoints/latest.pt,20628029,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_ppo_tuned_base_s1/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_ppo_tuned_cur_s0/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_ppo_tuned_cur_s0/checkpoints/final.pt,20609191,keep,final model
+results/recipe_screen_sokoban_v2_ppo_tuned_cur_s0/checkpoints/latest.pt,20628221,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_ppo_tuned_cur_s0/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_ppo_tuned_cur_s1/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_ppo_tuned_cur_s1/checkpoints/final.pt,20609191,keep,final model
+results/recipe_screen_sokoban_v2_ppo_tuned_cur_s1/checkpoints/latest.pt,20628285,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_ppo_tuned_cur_s1/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_ppo_tuned_d4_s0/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_ppo_tuned_d4_s0/checkpoints/final.pt,20609191,keep,final model
+results/recipe_screen_sokoban_v2_ppo_tuned_d4_s0/checkpoints/latest.pt,20627965,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_ppo_tuned_d4_s0/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_ppo_tuned_d4_s1/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_ppo_tuned_d4_s1/checkpoints/final.pt,20609191,keep,final model
+results/recipe_screen_sokoban_v2_ppo_tuned_d4_s1/checkpoints/latest.pt,20628029,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_ppo_tuned_d4_s1/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_ppo_tuned_d4cur_s0/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_ppo_tuned_d4cur_s0/checkpoints/final.pt,20609191,keep,final model
+results/recipe_screen_sokoban_v2_ppo_tuned_d4cur_s0/checkpoints/latest.pt,20628221,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_ppo_tuned_d4cur_s0/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_ppo_tuned_d4cur_s1/checkpoints/best.pt,20609329,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_ppo_tuned_d4cur_s1/checkpoints/final.pt,20609191,keep,final model
+results/recipe_screen_sokoban_v2_ppo_tuned_d4cur_s1/checkpoints/latest.pt,20628285,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_ppo_tuned_d4cur_s1/checkpoints/step_000501760.pt,20611597,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_ppo_tuned_step_s0/checkpoints/best.pt,20609393,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_ppo_tuned_step_s0/checkpoints/final.pt,20609255,keep,final model
+results/recipe_screen_sokoban_v2_ppo_tuned_step_s0/checkpoints/latest.pt,20628029,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_ppo_tuned_step_s0/checkpoints/step_000501760.pt,20611661,delete,periodic snapshot; curve kept in curves.csv
+results/recipe_screen_sokoban_v2_ppo_tuned_step_s1/checkpoints/best.pt,20609393,keep,"best (val-selected, used for test) "
+results/recipe_screen_sokoban_v2_ppo_tuned_step_s1/checkpoints/final.pt,20609255,keep,final model
+results/recipe_screen_sokoban_v2_ppo_tuned_step_s1/checkpoints/latest.pt,20628029,delete,resume state (run finished)
+results/recipe_screen_sokoban_v2_ppo_tuned_step_s1/checkpoints/step_000501760.pt,20611661,delete,periodic snapshot; curve kept in curves.csv

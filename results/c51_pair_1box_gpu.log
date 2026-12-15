@@ -1,0 +1,20 @@
+GRANTED gpu to drl. Release it the moment the job ends: lease release gpu drl
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --workers 1 --algos double_dueling_per --seeds 1 --tag= --override checkpoint.every=50000 train.device=cuda
+start diag_sokoban_1box_double_dueling_per_s1
+end   diag_sokoban_1box_double_dueling_per_s1 ok after 195s
+{"elapsed_s": 195, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --workers 1 --algos double_dueling_per --seeds 1 --tag _hand_c51 --override checkpoint.every=50000 train.device=cuda algo.distributional=true
+start diag_sokoban_1box_double_dueling_per_hand_c51_s1
+end   diag_sokoban_1box_double_dueling_per_hand_c51_s1 ok after 230s
+{"elapsed_s": 230, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --workers 1 --algos double_dueling_per --seeds 2 --tag= --override checkpoint.every=50000 train.device=cuda
+start diag_sokoban_1box_double_dueling_per_s2
+end   diag_sokoban_1box_double_dueling_per_s2 ok after 195s
+{"elapsed_s": 195, "failed": []}
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --workers 1 --algos double_dueling_per --seeds 2 --tag _hand_c51 --override checkpoint.every=50000 train.device=cuda algo.distributional=true
+start diag_sokoban_1box_double_dueling_per_hand_c51_s2
+end   diag_sokoban_1box_double_dueling_per_hand_c51_s2 ok after 225s
+{"elapsed_s": 225, "failed": []}
+C51_HAND_DONE
+released gpu.
+NEXT in the gpu queue: drl (after opt2vla's 13:00-13:17 block: Double DQN 2M re-tune stage 1 (3 arms x 2M, resumable with replay saved; stops before each opt2vla block)). Tell them now with SendMessage to "drl", and tell the admin ("the goat").

@@ -1,0 +1,15 @@
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/expA_sokoban_v2.yaml --algos double_dqn --seeds 1 --workers 1 --tag _rt_eps05 --override train.device=cuda checkpoint.every=200000 train.save_replay=true algo.eps_fraction=0.5
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/expA_sokoban_v2.yaml --algos double_dqn --seeds 2 --workers 1 --tag _rt_eps05 --override train.device=cuda checkpoint.every=200000 train.save_replay=true algo.eps_fraction=0.5
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/expA_sokoban_v2.yaml --algos double_dqn --seeds 3 --workers 1 --tag _rt_eps05 --override train.device=cuda checkpoint.every=200000 train.save_replay=true algo.eps_fraction=0.5
+GRANTED gpu to drl. Release it the moment the job ends: lease release gpu drl
+skip expA_sokoban_v2_double_dqn_rt_eps05_s1 (done)
+{"elapsed_s": 0, "failed": []}
+start expA_sokoban_v2_double_dqn_rt_eps05_s2
+end   expA_sokoban_v2_double_dqn_rt_eps05_s2 ok after 1540s
+{"elapsed_s": 1540, "failed": []}
+start expA_sokoban_v2_double_dqn_rt_eps05_s3
+end   expA_sokoban_v2_double_dqn_rt_eps05_s3 ok after 1540s
+{"elapsed_s": 1540, "failed": []}
+RETUNE_SLOT_DONE
+released gpu.
+NEXT in the gpu queue: lunar (night24: finish crater-free matcher b4-fill-k4 (13,000 steps, ~2 h, 5 GB RAM, small VRAM, 2 cores; resumable/preemptible)). Tell them now with SendMessage to "lunar", and tell the admin ("the goat").

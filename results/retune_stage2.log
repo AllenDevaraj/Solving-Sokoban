@@ -1,0 +1,10 @@
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/expA_sokoban_v2.yaml --algos double_dqn --seeds 1 --workers 1 --tag _rt_eps05 --override train.device=cuda checkpoint.every=200000 train.save_replay=true algo.eps_fraction=0.5
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/expA_sokoban_v2.yaml --algos double_dqn --seeds 2 --workers 1 --tag _rt_eps05 --override train.device=cuda checkpoint.every=200000 train.save_replay=true algo.eps_fraction=0.5
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/expA_sokoban_v2.yaml --algos double_dqn --seeds 3 --workers 1 --tag _rt_eps05 --override train.device=cuda checkpoint.every=200000 train.save_replay=true algo.eps_fraction=0.5
+GRANTED gpu to drl. Release it the moment the job ends: lease release gpu drl
+start expA_sokoban_v2_double_dqn_rt_eps05_s1
+end   expA_sokoban_v2_double_dqn_rt_eps05_s1 ok after 1535s
+{"elapsed_s": 1535, "failed": []}
+STOPPED
+released gpu.
+NEXT in the gpu queue: drl (next: PPO 2M re-tune stage 1 (3 x ~9 min, after the DQN re-tune stage 2)). Tell them now with SendMessage to "drl", and tell the admin ("the goat").

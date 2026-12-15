@@ -1,0 +1,8 @@
+GRANTED gpu to drl. Release it the moment the job ends: lease release gpu drl
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/diag_sokoban_1box.yaml --seeds 0 --workers 1 --algos double_dueling_per --tag _hand_c51_fit --override checkpoint.every=50000 train.device=cuda algo.distributional=true env.value_range=[-2.0,14.0]
+start diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0
+end   diag_sokoban_1box_double_dueling_per_hand_c51_fit_s0 ok after 225s
+{"elapsed_s": 225, "failed": []}
+C51_HAND_DONE
+released gpu.
+NEXT in the gpu queue: opt2vla (h12 Q4 grasp-policy retrain on the new teacher clips (G8 or G9 recipe, 15 M steps, ~75 min, 13 GB host RAM, 1 core, checkpoints every 5 M); ready when the chain window's clips exist, about 11:30). Tell them now with SendMessage to "opt2vla", and tell the admin ("the goat").

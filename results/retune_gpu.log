@@ -1,0 +1,10 @@
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/expA_sokoban_v2.yaml --algos double_dqn --seeds 0 --workers 1 --tag _rt_n3 --override train.device=cuda checkpoint.every=200000 train.save_replay=true algo.n_step=3
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/expA_sokoban_v2.yaml --algos double_dqn --seeds 0 --workers 1 --tag _rt_eps05 --override train.device=cuda checkpoint.every=200000 train.save_replay=true algo.eps_fraction=0.5
++ .venv/bin/python scripts/run_sweep.py --config configs/experiments/expA_sokoban_v2.yaml --algos double_dqn --seeds 0 --workers 1 --tag _rt_n3_eps05 --override train.device=cuda checkpoint.every=200000 train.save_replay=true algo.n_step=3 algo.eps_fraction=0.5
+GRANTED gpu to drl. Release it the moment the job ends: lease release gpu drl
+start expA_sokoban_v2_double_dqn_rt_n3_s0
+Terminated
+JOB FAILED: n3 seed 0
+STOPPED
+released gpu.
+queue empty. Tell the admin ("the goat") the resource is free and queue your next GPU job if you have one: an idle GPU is wasted.
